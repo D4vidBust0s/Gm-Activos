@@ -1,0 +1,330 @@
+/* Colores y estilos (Default) */
+
+:root{
+    --PrimaryColor:  #890000;
+    --HoverColor: #6E0000;
+    --WhiteColor:#FFFFFF;
+    --Secondary: #EB464B;
+    --Base: #545454;
+    --Base2: #DADADA;
+    --Black: #000000;
+    --Especial: #7ED957;
+    --TextColor: #DADADA;
+  
+  
+    /* Fuentes y tipografia */
+  
+    --Big: 2.5rem;
+    --h1FontSize: 1.5rem;
+    --h2FontSize: 1.25rem;
+    --h3-FontSize: 1rem;
+    --normalFontSize: .938rem;
+    --smallFontSize: 813rem;
+    --smallestFonSize: .75rem;
+  }
+
+.container{
+    background: var(--Base);
+    position: absolute;
+    left: var(--panel-left, 14%);
+    width: auto;
+    top: 3.4%;
+    right: 0;
+    height: 80px;
+    border-radius: 5px 0 0 5px;
+    box-shadow: 4px 2px 15px var(--Base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;  /* 300 */
+    transition: left .3s ease;
+
+    .content-avatar{
+        position: absolute;
+        right: 2rem;
+        height: 110px;
+        width:  110px;
+        margin-top: -12px;
+    }
+
+    .avatar{
+        border-radius: 100%;
+        border: .4rem solid var(--Secondary);
+        box-shadow: 2px 2px 10px var(--Black);;
+        transition: border-color .25s ease;
+    }
+
+    .avatar:hover{
+        transform: scale(1.1);
+        cursor: pointer;
+    }
+
+    .avatar--activo{
+        border-color: var(--Especial);
+    }
+
+    .content-menu{
+        position: absolute;
+        left: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        color: var(--Base2);
+    }
+
+    .content-menu:focus-visible{
+        outline: 2px solid var(--Secondary);
+        outline-offset: 4px;
+        border-radius: 6px;
+    }
+
+    .menu{
+        width: 2.5rem;
+        height: 2.5rem;
+        object-fit: contain;
+        transition: transform .3s ease;
+    }
+
+    .menu:hover{
+        transform: scale(1.1);
+        cursor: pointer;
+    }
+
+    .menu--collapsed{
+        transform: rotate(180deg);
+    }
+
+    .menu--collapsed:hover{
+        transform: rotate(180deg) scale(1.1);
+    }
+
+    .nombre{
+        position: absolute;
+        left: 4rem;
+        color: var(--Base2);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .roll{
+        font-size: .8rem;
+    }
+
+    .fecha{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: var(--Base2);
+        font-weight:900;
+        font-size: 1.1rem;
+        gap: 3px;
+        
+    }
+
+    .fecha h5{
+        font-size: 1rem;
+    }
+
+    
+    
+}
+
+/* Aviso persistente de recordatorios en la barra superior */
+.top-reminder-indicator {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(126, 217, 87, 0.55);
+  background: rgba(137, 0, 0, 0.94);
+  color: var(--WhiteColor);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 0 rgba(126, 217, 87, 0.35);
+  animation: topReminderPulse 2.4s ease-in-out infinite;
+  z-index: 310;
+}
+
+.top-reminder-indicator:hover {
+  background: #6E0000;
+  border-color: var(--Especial);
+}
+
+.top-reminder-indicator:focus-visible {
+  outline: 2px solid var(--Especial);
+  outline-offset: 3px;
+}
+
+.top-reminder-icon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.top-reminder-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.top-reminder-text strong {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.top-reminder-detail {
+  max-width: 10.5rem;
+  overflow: hidden;
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.top-reminder-count {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--Secondary);
+  color: var(--WhiteColor);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+@keyframes topReminderPulse {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 0 rgba(126, 217, 87, 0.35);
+  }
+  50% {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 7px rgba(126, 217, 87, 0);
+  }
+}
+
+@media (max-width: 1200px) {
+  .top-reminder-indicator {
+    max-width: 18rem;
+  }
+
+  .top-reminder-detail {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-reminder-indicator {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .top-reminder-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-reminder-indicator {
+    animation: none;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 400px;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-content h3 {
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.modal-content .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+/* Rol de solo lectura: define el acceso al sistema */
+.modal-content .input-readonly {
+  margin: 0;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px dashed #444;
+  background: #111;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.modal-content input {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: #111;
+  color: #fff;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.btn-cancel {
+  background: #555;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-save {
+  background: #ffcc00;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
