@@ -1,0 +1,52 @@
+<section class="chapter" data-num="10" data-part="III" data-title="Casos especiales y novedades" data-summary="Qué ocurre con los equipos que vuelven con daño o pérdida: el caso especial, su seguimiento y cierre, la novedad vinculada del grupo y los vencimientos que obligan a resolverlos." data-highlights="Caso especial|Listado y filtros|Seguimiento|Cierre|Novedad vinculada|Vencimientos">
+  <h2>Qué es un caso especial</h2>
+  <p class="lead">Cuando un equipo vuelve del evento con daño, pérdida u otra novedad, el cierre de la Assignment no termina en el inventario: abre un expediente. Ese expediente es el caso especial, el registro donde el almacén documenta qué pasó, qué se hizo y en qué quedó el equipo.</p>
+  <p>El caso especial se crea automáticamente al cerrar una Assignment con novedad, cuando el almacenista elige la acción <b>Caso especial</b> para un equipo. En ese momento el equipo pasa a <b>Inactivo</b> por <b>Novedad</b>, deja de estar disponible y queda vinculado al caso, que conserva la placa, la descripción, el trabajador, el origin, el tipo de novedad y el texto que se escribió en el cierre. La alternativa es enviar el equipo a mantenimiento con seguimiento, que se controla desde Maintenance → Monitoring; el caso especial es para las situaciones que no se resuelven con una reparación ordinaria.</p>
+  <p>El caso no es un formato aparte: es la continuación del cierre. Por eso nace con el trabajo ya hecho —quién tenía el equipo, en qué evento y qué se reportó— y no obliga al almacenista a reconstruir la historia desde cero.</p>
+  <figure data-img="21-casos.png" data-caption="Listado de casos especiales con los indicadores, los filtros y las tarjetas de seguimiento."></figure>
+
+  <h2>Listado y filtros</h2>
+  <p>La pantalla <b>Assignments → Cases</b> reúne todos los casos. Arriba hay cuatro indicadores: <b>Total</b>, <b>Abiertos</b>, <b>En seguimiento</b> y <b>Cerrados</b>. La lista se actualiza sola cuando otro usuario crea, anota o cierra un caso.</p>
+  <ul class="bullets">
+    <li><b>Búsqueda</b>: texto libre, con un selector de campo para acotar dónde se busca: todo, placa, trabajador, origin, descripción o notas.</li>
+    <li><b>Estado</b>: todos, abiertos, en seguimiento o cerrados.</li>
+    <li><b>Tipo</b>: todos, Daño, Pérdida u Otro.</li>
+    <li><b>Origen</b>: todos, Programmer o Requirement.</li>
+    <li><b>Resultado</b>: todos, sin resolver, Disponible o Baja.</li>
+    <li><b>Fecha reportada</b>: rango con los atajos <b>Hoy</b> y <b>7 días</b>.</li>
+  </ul>
+  <p>Cada tarjeta muestra la placa, la descripción, el estado, el tipo, el trabajador, el origin, la fecha de reporte y las notas de seguimiento con su autor y su fecha. Las tarjetas abiertas o en seguimiento ofrecen las acciones; las cerradas muestran el resultado y la nota de cierre, sin botones.</p>
+
+  <h2>Detalle, notas y cierre</h2>
+  <p>Un caso abierto se atiende con dos acciones complementarias: dejar constancia del avance y, cuando el equipo ya tiene destino, cerrarlo.</p>
+  <ol class="steps">
+    <li><b>Ubique el caso</b> con los filtros o la búsqueda y revise sus datos: placa, tipo, trabajador, origin y fecha de reporte.</li>
+    <li><b>Escriba la nota de seguimiento</b> en el cuadro de la tarjeta y pulse <b>Agregar nota</b>. La nota queda firmada con su nombre y la fecha, y el caso pasa a <b>En seguimiento</b>.</li>
+    <li><b>Repita la anotación</b> cada vez que haya un avance: revisión del técnico, respuesta del trabajador, decisión del área. La suma de notas es el expediente.</li>
+    <li><b>Cuando el equipo tenga destino, pulse Cerrar caso.</b> Se abre un diálogo que pide el <b>Resultado del equipo</b> —<b>Disponible</b> o <b>Baja</b>— y una <b>Nota de cierre</b> obligatoria.</li>
+    <li><b>Elija Disponible</b> si el equipo vuelve al inventario; el sistema lo deja <b>Activo / Disponible</b> y registra el evento en su hoja de vida. <b>Elija Baja</b> si no volverá a prestar servicio; el equipo queda <b>Inactivo</b> por <b>Baja</b>, que es un estado terminal que conserva todo el registro.</li>
+    <li><b>Confirme con Cerrar caso.</b> El caso queda cerrado con resultado, nota, autor y fecha.</li>
+  </ol>
+  <p><b>Resultado esperado.</b> El caso desaparece de los abiertos, el indicador correspondiente se ajusta y el inventario refleja la decisión. Si el cierre se hizo como <b>Baja</b>, el equipo no podrá asignarse nunca más; si se hizo como <b>Disponible</b>, vuelve a estar en la bolsa de equipos elegibles.</p>
+  <p><b>Si algo falla</b>, revise estos mensajes: <b>Escribe la nota de cierre</b>, cuando el texto quedó vacío; <b>El resultado debe ser Disponible o Baja</b>, cuando no se eligió destino; <b>El caso ya está cerrado</b>, cuando otro almacenista se adelantó; y <b>El equipo tiene una Assignment activa; descárgala antes de cerrar el caso</b>, cuando el equipo sigue en custodia y primero debe volver con su cierre.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Mientras un equipo tenga un caso abierto está en estado Novedad y no se puede asignar ni enviar a mantenimiento. Cerrar el caso es el único camino para devolverlo a la operación o darlo de baja.</aside>
+
+  <h2>Relación con la novedad vinculada</h2>
+  <p>El cierre con novedad crea, además del caso, una novedad en el grupo del trabajador. Ambas piezas son el mismo hecho visto desde dos ángulos: la novedad es el reporte que ve el grupo y el caso es el expediente técnico del equipo. El sistema los mantiene sincronizados con una regla simple: la novedad no se puede dar por solucionada mientras quede un caso abierto, y el cierre del último caso la marca como <b>Solucionada</b> con el resultado aplicado.</p>
+  <p>Cuando una novedad agrupa varios casos, el resultado se decide una sola vez y se aplica a todos los casos abiertos vinculados. Si los casos terminaron con resultados distintos, la novedad se marca con resultado <b>Mixto</b>, que es la forma de decir que algunos equipos volvieron y otros se dieron de baja.</p>
+  <p>Las novedades del grupo se consultan desde el pie de página. El botón flotante muestra el número de novedades pendientes y abre un panel con las tarjetas de los grupos; al elegir un grupo se abre su listado de novedades, que se puede filtrar por estado, motivo, afectación —colaborador o grupo y equipos—, resultado del equipo y rango de fechas.</p>
+  <figure data-img="31-novedades.png" data-caption="Novedades por grupo, con los filtros, las tarjetas y la acción para registrar la solución."></figure>
+  <p>Para resolver una novedad con casos abiertos, escriba el texto de la solución y elija el resultado del equipo. Si intenta guardar sin ese dato, el sistema responde <b>Resultado del equipo requerido</b> y explica que la novedad tiene casos especiales abiertos. Al confirmar, la novedad queda <b>Solucionada</b>, los casos vinculados se cierran y el inventario se actualiza con el resultado elegido.</p>
+  <p>El orden inverso también funciona: si cierra el último caso desde <b>Cases</b>, la novedad se marca como solucionada con el resultado que se aplicó al equipo. Las dos vías llegan al mismo estado, y el historial conserva quién lo hizo y cuándo.</p>
+
+  <h2>Vencimientos</h2>
+  <p>Un caso especial no puede quedarse abierto indefinidamente: mientras dure, el equipo está fuera de la operación y el grupo tiene una novedad pendiente. Para que el seguimiento no se diluya, el sistema calcula el vencimiento desde la fecha de reporte.</p>
+  <ul class="bullets">
+    <li><b>Vencimiento</b>: 7 días después del reporte.</li>
+    <li><b>Crítico</b>: 3 días después del vencimiento, es decir, a los 10 días del reporte.</li>
+    <li>Antes del vencimiento el caso está <b>en tiempo</b>; en la última franja previa se muestra <b>por vencer</b>.</li>
+  </ul>
+  <p>Los plazos existen porque un equipo inmovilizado tiene costo y porque una novedad sin respuesta desgasta la confianza del grupo. El indicador de severidad no cierra nada por sí solo: es una señal para que el almacenista priorice el caso antes de que se vuelva crítico. Un caso crítico sigue siendo cerrable, pero ya está en mora con la operación.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Revise <b>Cases</b> con el filtro <b>Abiertos</b> al comenzar la semana. Los casos con más días son los que están frenando equipos que el próximo evento podría necesitar.</aside>
+  <p>Con esto se cierra el ciclo de la custodia: la Assignment entrega, la aceptación con cédula y PIN prueba quién recibió, el cierre devuelve los equipos al inventario y, cuando algo sale mal, el caso especial y la novedad del grupo dejan el hecho documentado hasta su resolución.</p>
+</section>

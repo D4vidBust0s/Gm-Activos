@@ -1,0 +1,78 @@
+<section class="chapter"
+         data-num="13"
+         data-part="IV"
+         data-title="Herramientas: tareas y chat"
+         data-summary="Notas personales con recordatorios y adjuntos, y el chat corporativo compartido con GM Citytv."
+         data-highlights="Tasks|Notas personales|Recordatorios|Adjuntos|Chat corporativo|No leídos|Alcance por rol">
+
+  <h2>Para qué sirven las herramientas</h2>
+  <p class="lead">El módulo Tools reúne dos utilidades de uso diario para el almacén: las notas personales con recordatorio y el chat corporativo. Ninguna de las dos reemplaza los registros formales del sistema; sirven para organizar el trabajo propio y para comunicarse con el resto del equipo.</p>
+  <p>Las tareas son privadas: cada usuario ve únicamente las suyas. El chat, en cambio, es el mismo chat corporativo de GM Citytv, compartido con el resto de la compañía, así que todo lo que se escribe allí lo ve el equipo y no debe usarse para información reservada del inventario.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Las tareas y el chat solo están disponibles para el rol Almacenista. El login de GM-Activos rechaza al Administrador o gestor de GM Citytv y no guarda su sesión, así que ese rol no ve Tasks, Chat ni ningún otro módulo de este sistema.</aside>
+
+  <h2>Notas personales: la lista de pendientes</h2>
+  <p>Al abrir <b>Tools → Tasks</b> se muestra un tablero con cuatro indicadores: total de tareas registradas, pendientes, completadas y de alta prioridad. Debajo aparece la lista personal de pendientes con sus filtros: por estado (todas, pendientes o completadas), por prioridad, por categoría y por fecha límite mediante un calendario que marca los días con tareas. El botón <b>+ Nueva Tarea</b> abre el formulario de creación.</p>
+  <figure data-img="28-tareas.png" data-caption="Tasks · lista personal de pendientes con indicadores, filtros y acciones por tarea."></figure>
+  <p>La tabla muestra el estado, el título con la descripción y el número de adjuntos, la prioridad, la categoría, la fecha límite, el recordatorio configurado y las acciones de editar y eliminar. Al marcar la casilla de estado, la tarea se marca como completada, el título se tacha y el recordatorio deja de generar avisos. Un doble clic sobre cualquier fila abre el detalle completo de la nota en modo lectura.</p>
+
+  <h2>Crear una nota paso a paso</h2>
+  <p><b>Propósito:</b> registrar un pendiente personal con su fecha límite y, si hace falta, un recordatorio semanal. <b>Prerrequisito:</b> tener sesión de almacén activa.</p>
+  <figure data-img="29-nueva-tarea.png" data-caption="Formulario de nueva tarea con título, descripción, adjuntos, prioridad, categoría, fecha límite y recordatorio."></figure>
+  <ol class="steps">
+    <li><b>Haga clic en + Nueva Tarea.</b> Se abre el formulario de tarea privada.</li>
+    <li><b>Escriba el título.</b> Es obligatorio y debe describir la acción concreta, por ejemplo “Revisar devolución del equipo 4120”.</li>
+    <li><b>Agregue la descripción.</b> Es opcional y sirve para dejar el contexto que no cabe en el título.</li>
+    <li><b>Adjunte archivos si los necesita.</b> Se aceptan imágenes y documentos, hasta tres archivos por nota y un máximo de 4 MB por archivo.</li>
+    <li><b>Elija la prioridad</b> entre baja, media y alta. La prioridad alta alimenta el indicador de pendientes urgentes.</li>
+    <li><b>Seleccione la categoría.</b> Las categorías se administran desde el mismo formulario y se guardan en el navegador del usuario.</li>
+    <li><b>Indique la fecha límite.</b> Es obligatoria; sin ella no se puede guardar la nota.</li>
+    <li><b>Active Recordar esta tarea si la necesita.</b> Seleccione al menos un día de la semana y una hora, y agregue tantas horas como requiera.</li>
+    <li><b>Haga clic en Guardar Tarea.</b> La nota aparece en la lista con su estado pendiente.</li>
+  </ol>
+  <p><b>Resultado esperado:</b> la tarea queda registrada a nombre del usuario, con su fecha límite, y el recordatorio muestra el horario configurado y la fecha del próximo aviso. <b>Si falla:</b> si no hay fecha límite, el sistema avisa que es obligatoria; si el recordatorio no tiene días, horas o repite una hora, indica el ajuste necesario; y si un adjunto supera el peso o el tipo permitido, lo rechaza con el nombre del archivo.</p>
+
+  <h2>Recordatorios y aviso superior</h2>
+  <p>Un recordatorio se ancla a la fecha límite de la tarea: el primer aviso nunca ocurre antes de esa fecha y, a partir de allí, se repite cada semana en los días y horas elegidos. Mientras la tarea siga pendiente, el aviso vuelve a aparecer en el horario configurado; al completarla, el recordatorio queda inactivo.</p>
+  <p>Cuando llega la hora, el sistema muestra un aviso emergente con el título de la tarea y su horario, reproduce un sonido y suma la nota a la lista de avisos pendientes que se muestra en la barra superior. Esa lista conserva los avisos aunque se cambie de pantalla y se descarta automáticamente cuando la tarea se completa o se elimina. Si coinciden varios recordatorios en el mismo minuto, se agrupan en un solo sonido para no saturar al usuario.</p>
+  <p>El sistema revisa los recordatorios cada 30 segundos y también al volver a la pestaña, de modo que un aviso no se pierde si el equipo estuvo suspendido. Cada aviso se registra una sola vez por día y hora, así que no se repite al recargar la página.</p>
+
+  <h2>Detalle, adjuntos y cierre de una nota</h2>
+  <p>El detalle se abre con doble clic sobre la fila y muestra el estado, la prioridad, la categoría, la fecha límite, la fecha de creación, el recordatorio configurado, la descripción completa y los adjuntos. Desde allí se puede abrir la vista previa de una imagen o de un documento, descargarlo, eliminar un adjunto con confirmación o pasar a la edición de la nota.</p>
+  <p>Para completar una tarea basta con marcar su casilla en la lista; para reabrirla, se desmarca. La eliminación es definitiva y exige confirmación: el sistema advierte que la acción borra la tarea de forma permanente y no se puede deshacer. Si la nota tenía adjuntos, se eliminan con ella.</p>
+  <table class="grid" data-caption="Límites y comportamientos de las notas personales.">
+    <thead>
+      <tr><th>Aspecto</th><th>Comportamiento</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Visibilidad</td><td>Cada usuario ve solo sus propias notas; no hay notas compartidas ni asignadas a otras personas.</td></tr>
+      <tr><td>Adjuntos</td><td>Hasta tres por nota, máximo 4 MB por archivo; imágenes y documentos PDF, Word, Excel, PowerPoint, TXT, CSV o ZIP.</td></tr>
+      <tr><td>Categorías</td><td>Se administran desde el formulario y se conservan en el navegador del usuario; siempre debe existir al menos una.</td></tr>
+      <tr><td>Recordatorio</td><td>Semanal, anclado a la fecha límite; requiere al menos un día y una hora, sin horas repetidas.</td></tr>
+      <tr><td>Eliminación</td><td>Definitiva, con confirmación previa.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Chat corporativo</h2>
+  <p>El chat de GM-Activos es el mismo chat de GM Citytv: comparte usuarios, conversaciones y mensajes. En la barra lateral se muestra el <b>Chat General Corporativo</b>, abierto para todo el personal, y la lista de usuarios del sistema con su rol, su foto cuando la tienen y un punto que indica si están en línea. Al elegir un usuario se abre una conversación privada.</p>
+  <figure data-img="30-chat.png" data-caption="Chat corporativo con el canal general, la lista de usuarios en línea y la conversación activa."></figure>
+  <ol class="steps">
+    <li><b>Abra Tools → Chat.</b> Se carga el canal general con los últimos mensajes.</li>
+    <li><b>Elija la conversación</b> en la barra lateral: el canal general o una persona de la lista.</li>
+    <li><b>Escriba el mensaje</b> en el campo inferior y presione Enviar. El mensaje aparece en la conversación con su hora.</li>
+    <li><b>Adjunte un archivo si lo necesita</b> con el botón de clip. Se aceptan imágenes y documentos de hasta 5 MB; antes de enviarlo se muestra el nombre del adjunto y se puede quitar.</li>
+    <li><b>Verifique la entrega.</b> El mensaje queda en el historial de la conversación y, si la otra persona está conectada, lo recibe al instante.</li>
+  </ol>
+  <p>Los mensajes nuevos de conversaciones que no están abiertas se cuentan como no leídos y se muestran como un indicador verde junto al nombre de la persona o del canal. El contador global aparece en la opción Chat del menú lateral y se limpia al entrar a la pantalla. Cuando alguien está escribiendo en una conversación privada, la cabecera lo indica con el texto “Escribiendo…”.</p>
+  <aside class="callout callout--note"><b>Nota</b> Un mensaje recibido en otra conversación no se pierde al cambiar de chat: queda en su historial y el contador lo recuerda. El chat no reemplaza el registro formal de una novedad ni de una entrega de equipos.</aside>
+
+  <h2>Buenas prácticas de uso</h2>
+  <ul class="bullets">
+    <li>Use las notas para lo personal y el chat para lo que el equipo debe saber; no mezcle los dos canales.</li>
+    <li>Escriba títulos accionables y una fecha límite realista: el recordatorio depende de esa fecha.</li>
+    <li>Marque la tarea como completada en cuanto termine, para que el recordatorio se detenga y los indicadores reflejen la realidad.</li>
+    <li>No adjunte información sensible del inventario en el chat general; recuerde que es el canal de toda la compañía.</li>
+    <li>Revise el contador de no leídos al iniciar el turno y al terminarlo, para no dejar conversaciones pendientes.</li>
+    <li>Elimine solo las notas que ya no sirvan: la eliminación es definitiva y no se puede recuperar.</li>
+  </ul>
+
+</section>

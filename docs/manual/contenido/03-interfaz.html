@@ -1,0 +1,100 @@
+<section class="chapter" data-num="3" data-part="I" data-title="La interfaz y el trabajo en tiempo real" data-summary="Recorrido por la barra lateral, la barra superior y el cintillo de novedades, con las convenciones visuales y los indicadores que avisan si la información se está actualizando sola." data-highlights="Barra lateral|Acordeón y colapso|Barra superior|Novedades|Tiempo real|Convenciones">
+  <h2>La estructura del shell</h2>
+  <p class="lead">Todas las pantallas de GM-Activos viven dentro de un mismo armazón: una barra lateral con el menú, una barra superior con la identidad del usuario y el reloj, el área de contenido y un botón flotante de novedades en el pie. Este capítulo describe ese armazón, cómo se recorre y cómo interpretar los avisos de actualización.</p>
+  <p>El shell es el mismo de GM Citytv, con la identidad visual de GM-Activos. Al elegir una opción cambia solo el área de contenido; la barra lateral, la barra superior y el cintillo de novedades permanecen, lo que permite vigilar los pendientes mientras se trabaja en otra pantalla.</p>
+
+  <h2>La barra lateral y sus accesos rápidos</h2>
+  <p>La barra lateral ocupa el costado izquierdo y tiene dos zonas: arriba el logo y una fila de iconos de acceso rápido; debajo, el menú principal. Los iconos rápidos son atajos, no módulos: llevan a una pantalla concreta sin abrir el acordeón.</p>
+  <ul class="bullets">
+    <li><b>Chat.</b> Abre el chat corporativo. Con mensajes sin leer, muestra un contador rojo que se limpia al entrar.</li>
+    <li><b>Inicio.</b> Lleva al tablero operativo del home.</li>
+    <li><b>Tareas.</b> Abre las notas personales y los recordatorios.</li>
+    <li><b>Salir.</b> Cierra la sesión después de pedir confirmación.</li>
+  </ul>
+  <p>Estos accesos, igual que las secciones de herramientas, solo aparecen para el rol Almacenista. La restricción se aplica en la interfaz y no depende de que usted recuerde una regla.</p>
+
+  <h2>El menú principal y sus secciones</h2>
+  <p>El menú agrupa el trabajo por tipo de tarea. Cada grupo se despliega con un clic y el grupo de la ruta actual queda resaltado, para que siempre se sepa dónde se está.</p>
+  <figure data-img="05-alta-equipo.png" data-caption="Menú Equipment desplegado sobre el shell completo, con la barra superior y el área de contenido."></figure>
+  <ul class="bullets">
+    <li><b>Equipment.</b> Contiene <b>Inventory</b>, con el listado y los filtros; <b>New Equipment</b>, para dar de alta; y <b>Catalogs</b>, para categorías, subcategorías y ubicaciones.</li>
+    <li><b>Maintenance.</b> Contiene <b>Activos</b>, con la bitácora y la línea de tiempo, y <b>Monitoring</b>, con los seguimientos pendientes.</li>
+    <li><b>Assignments.</b> Contiene <b>Current</b>, con las custodias vigentes; <b>New</b>, para preparar una entrega; y <b>Cases</b>, para los casos especiales.</li>
+    <li><b>Operaciones.</b> Abre <b>Mi turno</b>, con el tablero de pendientes, el acta y el historial. Puede llevar un contador rojo con la suma de críticos y vencidos.</li>
+    <li><b>Tools.</b> Agrupa <b>Tasks</b> y <b>Chat</b>; el nombre de Chat puede llevar un contador verde con los mensajes sin leer.</li>
+    <li><b>Main Planner y Main Planner +.</b> Consulta del planner fijada al día actual. Se abren con un clic directo, sin submenú.</li>
+  </ul>
+  <h3 class="sub">Cómo funciona el acordeón</h3>
+  <p>Solo un grupo puede estar abierto a la vez. Al abrir uno, el anterior se cierra; al hacer clic sobre el grupo abierto, se cierra. Además, el sistema abre el grupo que corresponde a la ruta en la que usted entra, de modo que al llegar por un enlace directo el menú no queda cerrado y desorientador.</p>
+  <h3 class="sub">Cómo colapsar la barra</h3>
+  <p>Cuando necesita más espacio para una tabla o un formulario, la barra se reduce a un riel de iconos. El estado se conserva entre sesiones: si la dejó colapsada, así la encontrará al volver.</p>
+  <figure data-img="33-sidebar-colapsada.png" data-caption="Barra lateral reducida a riel de iconos, con el área de contenido ampliada."></figure>
+  <ol class="steps">
+    <li><b>Haga clic en el botón de menú</b> de la barra superior, junto al avatar. Su título indica «Colapsar menú».</li>
+    <li><b>Verifique el resultado.</b> La barra se reduce a una franja de iconos y el contenido gana ancho. El mismo botón restaura el panel.</li>
+    <li><b>Navegue desde el riel.</b> Un clic sobre el icono de un grupo expande la barra y abre esa sección.</li>
+  </ol>
+  <p>El resultado esperado es una barra angosta que conserva los iconos y sigue marcando la sección activa. Si al recargar vuelve a aparecer expandida, el navegador no está guardando las preferencias del sitio: el colapso funciona en memoria, pero se pierde al actualizar.</p>
+
+  <h2>La barra superior</h2>
+  <p>La barra superior concentra la identidad del usuario y los avisos que no deben pasar desapercibidos. Se lee de izquierda a derecha:</p>
+  <ul class="bullets">
+    <li><b>Avatar.</b> Imagen del perfil; al hacer clic, abre la ventana de edición. Sin imagen cargada se muestra un avatar por defecto.</li>
+    <li><b>Botón de menú.</b> Colapsa o expande la barra lateral.</li>
+    <li><b>Recordatorios de tareas.</b> Con recordatorios pendientes aparece una campana con el número y el título del más reciente; al hacer clic se limpian y se abre la pantalla de tareas.</li>
+    <li><b>Pendientes operativos.</b> Un triángulo de alerta muestra «Al día» o «N pendientes». Si hay actas por recibir, aparece un contador aparte. Al hacer clic se abre el tablero de Operaciones.</li>
+    <li><b>Fecha y hora.</b> Se actualizan cada segundo y sirven de referencia para los vencimientos y las actas.</li>
+    <li><b>Nombre y rol.</b> Se muestran en dos líneas. El rol no se edita aquí, porque define el acceso al sistema.</li>
+  </ul>
+  <h3 class="sub">Editar el perfil</h3>
+  <p>La edición permite corregir los datos personales y la imagen, y cambiar la contraseña. Como la cuenta es la misma de GM Citytv, cualquier cambio se aplica también allá.</p>
+  <ol class="steps">
+    <li><b>Haga clic en el avatar.</b> Se abre la ventana «Editar Perfil» con los campos diligenciados.</li>
+    <li><b>Ajuste nombres y apellidos.</b> Ambos son obligatorios y son los que aparecen en la barra superior.</li>
+    <li><b>Revise el rol.</b> Se muestra como texto de solo lectura; si necesita otro, debe solicitarse en GM Citytv.</li>
+    <li><b>Cambie la contraseña si lo requiere.</b> Debe escribir la actual y la nueva; si deja ambos campos vacíos, la contraseña se mantiene.</li>
+    <li><b>Seleccione una imagen</b> si desea reemplazar el avatar y haga clic en <b>Guardar Cambios</b>.</li>
+  </ol>
+  <p>El resultado esperado es el aviso «¡Perfil actualizado con éxito!» y el nuevo nombre e imagen visibles de inmediato. Si falla, aparece un aviso con el mensaje del servidor; las causas habituales son la contraseña actual incorrecta, un formato de imagen no admitido o la falta de conexión. El botón <b>Cancelar</b> cierra la ventana sin guardar.</p>
+
+  <h2>El cintillo de novedades del pie</h2>
+  <p>En la esquina inferior de todas las pantallas hay un botón flotante que abre las novedades: el mismo canal de GM Citytv, con los grupos del canal y sus novedades pendientes. El contador se actualiza solo cuando alguien registra, soluciona o elimina una novedad, aunque el cambio ocurra en otra sesión.</p>
+  <ol class="steps">
+    <li><b>Haga clic en el botón flotante</b> del pie. Se despliega un panel con un cuadro por grupo.</li>
+    <li><b>Lea los contadores.</b> Cada grupo con novedades pendientes muestra su número sobre el logo.</li>
+    <li><b>Haga clic en el logo del grupo</b> para abrir sus novedades y atenderlas.</li>
+    <li><b>Vuelva a hacer clic en el botón</b> para cerrar el panel.</li>
+  </ol>
+  <p>El resultado esperado es el panel abierto con los grupos y sus pendientes. Si un contador tarda en cambiar, espere unos segundos: las ráfagas de eventos se agrupan antes de consultar, para no repetir peticiones. Si el panel aparece vacío, verifique la conexión y vuelva a abrirlo.</p>
+
+  <h2>Los indicadores de tiempo real</h2>
+  <p>GM-Activos no exige recargar la página para ver los cambios. Un socket compartido mantiene la sesión abierta contra el servidor de eventos y avisa cuando se modifica una custodia, un equipo, un caso, un turno, una novedad o un requerimiento. En la cabecera del tablero y en Operaciones, una píldora indica el estado de esa conexión.</p>
+  <ul class="bullets">
+    <li><b>Tiempo real.</b> La píldora verde indica que el socket está conectado y que los cambios llegan solos.</li>
+    <li><b>Reconectando…</b> La píldora ámbar indica que la conexión se perdió y el sistema intenta restablecerla; la pantalla sigue funcionando con la última información y con el sondeo de respaldo.</li>
+  </ul>
+  <p>La reconexión es persistente: el sistema reintenta sin límite, con esperas que crecen desde medio segundo hasta cinco segundos, porque la API se reinicia varias veces al día. Cuando la conexión vuelve, las pantallas recargan sus datos para recuperar los eventos perdidos; por eso un cambio hecho mientras el indicador estaba en ámbar aparece al reconectar, sin que usted haga nada.</p>
+  <p>El sondeo es la red de seguridad. El resumen que alimenta la campana, el contador y los indicadores se consulta cada cuarenta y cinco segundos; el tablero del home, cada sesenta; el planner, cada quince; y los requerimientos elegibles, cada dos minutos. Por eso, sin conexión, la información puede tardar un poco más en cambiar, pero no se queda quieta.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Si el indicador permanece en «Reconectando…» durante varios minutos, no reinicie la operación ni repita una entrega: confirme con el área de sistemas que la API esté disponible. Al reconectar, la pantalla se pondrá al día sola.</aside>
+
+  <h2>Convenciones visuales</h2>
+  <p>El color de los avisos no es decorativo: resume una condición operativa para que usted pueda decidir sin abrir el detalle.</p>
+  <table class="grid" data-caption="Convenciones visuales de la interfaz y su significado.">
+    <thead>
+      <tr><th>Elemento</th><th>Significado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Píldora verde «Tiempo real»</td><td>El socket está conectado y los datos se actualizan solos</td></tr>
+      <tr><td>Píldora ámbar «Reconectando…»</td><td>Se perdió la conexión; el sistema reintenta y queda el sondeo</td></tr>
+      <tr><td>Contador rojo en el menú</td><td>Pendientes críticos o vencidos, o mensajes sin leer</td></tr>
+      <tr><td>Contador verde en Tools</td><td>Mensajes del chat pendientes de lectura</td></tr>
+      <tr><td>Badge En tiempo</td><td>El pendiente está dentro del plazo previsto</td></tr>
+      <tr><td>Badge Por vencer</td><td>Faltan cuatro horas o menos para el vencimiento</td></tr>
+      <tr><td>Badge Vencida</td><td>El plazo terminó y el cierre sigue pendiente</td></tr>
+      <tr><td>Badge Crítica</td><td>El pendiente se agravó y exige atención inmediata</td></tr>
+      <tr><td>Estados del equipo</td><td>Disponible, Asignado, Mantenimiento, Protegido, Baja o Novedad</td></tr>
+    </tbody>
+  </table>
+  <p>La lógica es consistente: el verde indica normalidad, el ámbar advierte y el rojo exige acción. Los estados del equipo, en cambio, describen su situación real y no su urgencia; un equipo en Mantenimiento simplemente no puede asignarse hasta que el proceso termine.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Los indicadores resumen, pero no reemplazan la verificación física. Antes de confirmar una entrega o un cierre, revise los equipos y la ficha; el color del badge no certifica que el equipo esté en la mano del trabajador.</aside>
+</section>

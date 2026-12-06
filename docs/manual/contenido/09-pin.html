@@ -1,0 +1,146 @@
+<section class="chapter" data-num="9" data-part="III" data-title="Aceptación con cédula y PIN" data-summary="Cómo se confirma la entrega de los equipos con el método del almacenista o con la cédula y el PIN de cuatro dígitos del trabajador, incluidas las validaciones, los intentos, el bloqueo y los datos que quedan registrados." data-highlights="Métodos de recepción|PIN de equipos|Confirmación|Validaciones|Intentos y bloqueo|Datos registrados|Seguridad">
+  <h2>Los tres métodos de recepción</h2>
+  <p class="lead">Este capítulo explica cómo se confirma la entrega de una Assignment y, en particular, cómo se valida la identidad del trabajador con su cédula y su PIN de cuatro dígitos. La confirmación es el momento en que la custodia pasa de pendiente a activa y el sistema acepta que los equipos ya están en manos de una persona.</p>
+  <p>El sistema ofrece tres formas de registrar la recepción y conviene conocerlas antes de abrir el modal, porque la elección determina qué datos se piden y qué queda en la auditoría. Las tres exigen marcar primero la revisión física de los equipos: sin esa declaración el formulario no avanza.</p>
+  <table class="grid" data-caption="Métodos de recepción de la entrega y datos que solicita cada uno.">
+    <thead><tr><th>Opción</th><th>Quién recibe</th><th>Datos que se piden</th><th>Disponible</th></tr></thead>
+    <tbody>
+      <tr><td><b>Recibe el almacenista</b></td><td>El usuario de la sesión, a su nombre.</td><td>Ninguno adicional; el sistema toma el nombre y el identificador de la sesión.</td><td>Sí, es la opción predeterminada.</td></tr>
+      <tr><td><b>Cédula + PIN</b></td><td>El trabajador asignado a la custodia.</td><td>Cédula y PIN de 4 dígitos.</td><td>Sí.</td></tr>
+      <tr><td><b>App móvil</b></td><td>El trabajador desde su propio dispositivo.</td><td>Ninguno por ahora.</td><td>No; aparece visible pero deshabilitada.</td></tr>
+    </tbody>
+  </table>
+  <figure data-img="37-assignment-aceptar-metodos.png" data-caption="Modal Confirmar entrega con los tres métodos de recepción y la opción de app móvil deshabilitada."></figure>
+  <p>El método del almacenista es el más rápido y sirve cuando el trabajador está presente y el almacenista responde por la entrega. El método de cédula y PIN es el más fuerte, porque vincula la aceptación a la identidad del trabajador y deja un indicador de cédula verificada en la auditoría. La app móvil está prevista para que el propio trabajador acepte desde su teléfono, pero todavía no está vinculada: la opción se muestra con la etiqueta <b>Pendiente</b> y el servidor rechaza cualquier intento de forzarla.</p>
+  <p>La elección no cambia el efecto sobre el inventario: con cualquiera de los métodos habilitados la custodia pasa a <b>Activa</b>, los equipos quedan con estado <b>Entregado</b> y la hoja de vida de cada placa registra que fue recibida. Lo que cambia es quién figura como receptor y qué evidencia queda.</p>
+  <aside class="callout callout--note"><b>Nota</b> Las aceptaciones antiguas conservan el método <b>temporal</b>, que ya no se usa. El detalle las muestra como registro histórico con una marca <b>TEMPORAL</b> y no permiten repetir la operación.</aside>
+
+  <h2>Qué es el PIN de equipos</h2>
+  <p>El PIN de equipos es una clave de cuatro dígitos numéricos, única por trabajador, que sirve para que el almacenista compruebe que quien recibe los equipos es realmente la persona asignada a la custodia. No es la contraseña del correo ni la del sistema de nómina: es una credencial específica para la entrega de equipos, y por eso se administra en la ficha del trabajador y no en el módulo de usuarios.</p>
+  <ul class="bullets">
+    <li>Tiene exactamente <b>4 dígitos</b>; no admite letras, espacios ni símbolos.</li>
+    <li>El valor inicial de todo trabajador es <b>0000</b>. Los registros antiguos sin PIN también usan ese valor como respaldo, de modo que nadie queda por fuera de una entrega.</li>
+    <li>Es <b>uno por trabajador</b>, no uno por equipo ni por Assignment.</li>
+    <li>No se muestra en los listados de nómina: solo la ficha individual del trabajador lo devuelve para poder editarlo.</li>
+  </ul>
+  <p>El PIN se configura en <b>GM Citytv → Payroll → Manager</b>. Allí se abre la ficha del trabajador y se busca la sección <b>Seguridad de cuenta</b>, donde está el campo <b>PIN de equipos</b>. El campo acepta solo dígitos y recorta a cuatro caracteres mientras se escribe, con el texto de ayuda «4 dígitos · inicial 0000 · GM-Activos: cédula + PIN».</p>
+  <figure data-img="34-citytv-payroll.png" data-caption="GM Citytv → Payroll → Manager: listado de trabajadores desde el que se abre la ficha para configurar el PIN de equipos."></figure>
+  <ol class="steps">
+    <li><b>Ingrese a GM Citytv</b> con un usuario que pueda administrar la nómina.</li>
+    <li><b>Abra Payroll y luego Manager.</b> Se muestra el listado de trabajadores.</li>
+    <li><b>Abra la ficha del trabajador.</b> El botón de edición abre el formulario completo.</li>
+    <li><b>Desplace hasta Seguridad de cuenta</b> y ubique el campo <b>PIN de equipos</b>.</li>
+    <li><b>Escriba los cuatro dígitos</b> y guarde la ficha. Si deja el campo vacío, el sistema seguirá usando <b>0000</b> como respaldo.</li>
+    <li><b>Comunique la clave al trabajador</b> por un canal personal y recomiéndele cambiarla cuando tenga sospecha de que alguien más la conoce.</li>
+  </ol>
+  <figure data-img="35-citytv-pin.png" data-caption="Campo PIN de equipos dentro de la sección Seguridad de cuenta de la ficha del trabajador."></figure>
+  <p>El PIN se guarda en la nómina del trabajador y nunca viaja a la Assignment. Cuando el almacenista digita la cédula y el PIN, el servidor compara la cédula normalizada con la registrada y el PIN con el guardado, en tiempo constante para no filtrar información por la demora de la respuesta. Si la pareja coincide, la aceptación se registra; si no, se acumula un intento fallido. El sistema no devuelve el PIN en ninguna respuesta.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Cambiar el PIN en GM Citytv no cambia las aceptaciones ya registradas, porque la Assignment nunca guardó el PIN. Solo afecta las verificaciones siguientes.</aside>
+
+  <h2>Confirmar la entrega con cédula y PIN</h2>
+  <p>Este es el procedimiento recomendado cuando el trabajador está presente y puede identificarse. Requiere que el trabajador exista en la nómina, esté activo y tenga cédula registrada; si alguna de esas condiciones falta, el sistema lo dirá con un mensaje propio y no consumirá intentos.</p>
+  <ol class="steps">
+    <li><b>Ubique la custodia</b> en Assignments → Current y abra <b>Confirmar</b> en la fila, o <b>Confirmar entrega</b> en el detalle. También puede llegar aquí al terminar de crear la Assignment.</li>
+    <li><b>Revise el resumen de equipos.</b> El modal muestra, por cada equipo, su imagen, la placa y la descripción o categoría, y marca con la etiqueta <b>Adicional</b> los que se agregaron después de la solicitud. Si la custodia se reabrió por equipos adicionales, aparece el aviso correspondiente.</li>
+    <li><b>Marque la casilla de revisión física.</b> Declara que el trabajador revisó los equipos, los recibió a conformidad y asume su responsabilidad. Sin esta marca aparece el mensaje <b>Confirma que el trabajador revisó y recibió los equipos</b>.</li>
+    <li><b>Seleccione Cédula + PIN del trabajador.</b> Al elegirla se habilitan los dos campos de credenciales y desaparece la referencia al receptor de la sesión.</li>
+    <li><b>Digite la cédula.</b> Puede escribirla con puntos, espacios o guiones: el sistema conserva solo los dígitos. Si el campo queda vacío, no avanza.</li>
+    <li><b>Digite el PIN de cuatro dígitos.</b> El campo es de tipo contraseña, acepta máximo cuatro caracteres y muestra la ayuda <b>PIN inicial: 0000</b>.</li>
+    <li><b>Confirme con Confirmar entrega</b> y espere la respuesta. El botón se bloquea mientras se envía para evitar registros duplicados.</li>
+  </ol>
+  <figure data-img="38-assignment-aceptar-cedula-pin.png" data-caption="Modal Confirmar entrega con la cédula y el PIN diligenciados y el método Cédula + PIN seleccionado."></figure>
+  <p><b>Resultado esperado.</b> Aparece la notificación <b>Entrega recibida por el trabajador con cédula y PIN</b>, la Assignment queda <b>Activa</b> y el detalle muestra el método, la fecha, el receptor y el indicador de cédula verificada. En el listado, la columna <b>Aceptación</b> deja de decir Pendiente y pasa a mostrar el nombre del trabajador con la etiqueta del método.</p>
+  <figure data-img="43-assignment-aceptar-exito.png" data-caption="Aviso de éxito después de registrar la entrega con cédula y PIN."></figure>
+  <p>El detalle conserva la diferencia entre quién recibe y quién captura. <b>Registrada por</b> es el trabajador, porque él recibió; <b>Capturada por</b> es el almacenista que digitó los datos. Esa separación es la que permite auditar una entrega hecha por un tercero: el trabajador figura como receptor y el almacenista como responsable del registro.</p>
+  <figure data-img="44-assignment-detalle-aceptada.png" data-caption="Detalle de la Assignment aceptada, con el método Cédula + PIN, el receptor, el capturador y la fecha."></figure>
+
+  <h2>Validaciones de la cédula y del PIN</h2>
+  <p>Las validaciones ocurren en dos capas. La primera es del formulario y evita enviar datos incompletos. La segunda es del servidor y comprueba la identidad contra la nómina. Esta separación explica por qué algunos errores se ven de inmediato y otros tardan un instante: los primeros son de formato, los segundos requieren consultar la base de datos.</p>
+  <ul class="bullets">
+    <li><b>Cédula</b>: se acepta cualquier escritura que contenga dígitos; se descartan puntos, espacios, guiones y paréntesis. Una cédula sin ningún dígito se considera vacía.</li>
+    <li><b>PIN</b>: debe ser exactamente de cuatro dígitos. Se eliminan los espacios de los extremos, pero no se admite ningún otro carácter.</li>
+    <li><b>Trabajador</b>: debe existir en la nómina, estar activo y tener cédula registrada. Un trabajador inactivo no puede validar su PIN aunque la clave sea correcta.</li>
+    <li><b>Asignación</b>: el trabajador que se valida es siempre el asignado a la custodia; no se puede recibir con la cédula de otra persona.</li>
+  </ul>
+  <table class="grid" data-caption="Mensajes de error de la aceptación y qué hacer en cada caso.">
+    <thead><tr><th>Mensaje</th><th>Cuándo aparece</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Confirma que el trabajador revisó y recibió los equipos.</td><td>Falta la casilla de revisión física.</td><td>Márquela después de que el trabajador revise los equipos.</td></tr>
+      <tr><td>Escribe el número de cédula del trabajador.</td><td>El campo de cédula quedó vacío o sin dígitos.</td><td>Digite la cédula; puede usar puntos o espacios.</td></tr>
+      <tr><td>El PIN debe tener 4 dígitos.</td><td>El PIN está incompleto o tiene caracteres no numéricos.</td><td>Escriba los cuatro dígitos exactos.</td></tr>
+      <tr><td>Selecciona cómo se registra la recepción.</td><td>No hay método elegido.</td><td>Elija almacenista o cédula y PIN.</td></tr>
+      <tr><td>La aceptación desde la app móvil aún no está habilitada.</td><td>Se intentó usar la app móvil.</td><td>Use el almacenista o la cédula y el PIN.</td></tr>
+      <tr><td>La Assignment ya no está pendiente de aceptación.</td><td>Otro usuario confirmó o anuló primero.</td><td>Actualice el listado y abra el detalle para ver el estado real.</td></tr>
+      <tr><td>La cédula o el PIN del trabajador no coinciden.</td><td>Los datos no corresponden al trabajador asignado.</td><td>Verifique la cédula y el PIN; el mensaje indica cuántos intentos quedan.</td></tr>
+      <tr><td>Demasiados intentos. Reinicia la verificación para continuar.</td><td>Se agotaron los cinco intentos.</td><td>Reinicie los intentos desde el detalle, después de verificar la identidad.</td></tr>
+      <tr><td>La verificación está bloqueada. Reinicia los intentos para continuar.</td><td>La custodia ya estaba bloqueada al abrir el modal.</td><td>Reinicie los intentos antes de volver a intentar.</td></tr>
+      <tr><td>El trabajador no tiene cédula registrada en la nómina.</td><td>La ficha del trabajador está incompleta.</td><td>Complete la cédula en GM Citytv y vuelva a intentarlo.</td></tr>
+      <tr><td>El trabajador está inactivo en la nómina.</td><td>El trabajador fue retirado o suspendido.</td><td>Registre la recepción a nombre del almacenista y reporte el caso.</td></tr>
+      <tr><td>Solo se pueden reiniciar intentos de una Assignment pendiente.</td><td>La custodia ya está activa, cerrada o anulada.</td><td>No hace falta reiniciar; consulte el estado en el detalle.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout--note"><b>Nota</b> Los errores de formato y los de nómina no consumen intentos. Solo descuentan un intento los datos bien formados que no coinciden con la cédula o el PIN guardados, porque solo en ese caso hay un intento real de verificación.</aside>
+
+  <h2>Intentos, bloqueo y reinicio</h2>
+  <p>Cada verificación fallida se cuenta y se registra. El límite es de <b>cinco intentos</b>. Al llegar al quinto, la verificación de esa custodia queda bloqueada y ya no admite más pruebas hasta que un almacenista la reinicie. El límite existe porque un PIN de cuatro dígitos tiene diez mil combinaciones, y sin un tope alguien podría probarlas todas frente a la pantalla.</p>
+  <figure data-img="39-assignment-aceptar-error.png" data-caption="Mensaje de PIN incorrecto con el número de intentos restantes."></figure>
+  <ol class="steps">
+    <li><b>Lea el mensaje.</b> Después de un fallo, el modal muestra <b>La cédula o el PIN del trabajador no coinciden</b> y, debajo, <b>Intentos restantes</b> con el número que queda.</li>
+    <li><b>Verifique la identidad antes de reintentar.</b> Confirme con el trabajador que la cédula digitada es la suya y que el PIN es el vigente. Si el trabajador nunca cambió la clave, el valor es <b>0000</b>.</li>
+    <li><b>Corrija y confirme otra vez.</b> Cada envío fallido descuenta un intento y agrega una entrada al historial con la fecha y el almacenista que lo intentó.</li>
+    <li><b>Al quinto fallo</b> el mensaje cambia a <b>Demasiados intentos. Reinicia la verificación para continuar</b> y la aceptación queda bloqueada.</li>
+  </ol>
+  <figure data-img="40-assignment-aceptar-bloqueo.png" data-caption="Bloqueo de la verificación después de cinco intentos fallidos."></figure>
+  <p>El bloqueo no impide cerrar la custodia: impide verificarla con cédula y PIN. Mientras esté bloqueada, el almacenista todavía puede registrar la recepción a su nombre si la situación lo justifica, o reiniciar los intentos y volver a probar. El detalle de la Assignment muestra el aviso <b>La verificación está bloqueada por intentos fallidos</b> junto al botón <b>Reiniciar intentos</b>, y el historial conserva el evento que produjo el bloqueo.</p>
+  <figure data-img="41-assignment-bloqueo-detalle.png" data-caption="Aviso de verificación bloqueada en el detalle de la Assignment, con la acción para reiniciar los intentos."></figure>
+  <ol class="steps">
+    <li><b>Abra el detalle</b> de la custodia bloqueada y ubique la sección <b>Aceptación</b>.</li>
+    <li><b>Haga clic en Reiniciar intentos.</b> Se abre una confirmación que advierte que el trabajador podrá volver a ingresar su cédula y PIN.</li>
+    <li><b>Confirme con Sí, reiniciar.</b> El contador vuelve a cero, el bloqueo se levanta y el historial registra <b>Se reiniciaron los intentos de verificación</b> con el nombre del almacenista.</li>
+    <li><b>Repita la confirmación de entrega</b> con la cédula y el PIN correctos.</li>
+  </ol>
+  <figure data-img="42-assignment-reiniciar-intentos.png" data-caption="Confirmación para reiniciar los intentos de verificación desde el detalle."></figure>
+  <p>Reiniciar no borra la evidencia: los intentos fallidos anteriores siguen en el historial. Lo que se reinicia es el contador y la marca de bloqueo, no la trazabilidad. Por eso el reinicio debe ser una decisión consciente y no un reflejo para destrabar la pantalla.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Reinicie los intentos solo después de verificar la identidad del trabajador por otro medio. Reiniciar a ciegas convierte el límite de cinco intentos en un trámite inútil y debilita la única prueba de identidad que tiene la entrega.</aside>
+
+  <h2>Qué queda registrado</h2>
+  <p>La aceptación deja un rastro deliberadamente asimétrico: se guarda todo lo necesario para auditar la entrega y nada que permita reconstruir las credenciales. Esta es la razón por la que el detalle puede mostrar que la cédula fue verificada sin mostrar la cédula.</p>
+  <table class="grid" data-caption="Datos que registra la aceptación de la entrega.">
+    <thead><tr><th>Dato</th><th>Contenido</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td>Método</td><td>Almacenista, Cédula + PIN o el histórico temporal.</td><td>Saber cómo se probó la recepción.</td></tr>
+      <tr><td>Estado</td><td>Aceptada, con la fecha y la hora.</td><td>Fijar el momento en que la custodia se activó.</td></tr>
+      <tr><td>Registrada por</td><td>Nombre e identificador del receptor real: el trabajador o el almacenista.</td><td>Identificar a quién se entregaron los equipos.</td></tr>
+      <tr><td>Capturada por</td><td>Nombre e identificador del almacenista que digitó la aceptación.</td><td>Responsabilizar a quien hizo el registro.</td></tr>
+      <tr><td>Cédula verificada</td><td>Indicador de sí o no.</td><td>Probar que la identidad se validó contra la nómina, sin exponer el número.</td></tr>
+      <tr><td>Intentos y bloqueo</td><td>Contador de fallos y marca de bloqueo.</td><td>Explicar por qué una verificación se detuvo.</td></tr>
+      <tr><td>Revisión física</td><td>Indicador de la declaración del almacenista.</td><td>Dejar constancia de que los equipos se revisaron antes de salir.</td></tr>
+      <tr><td>Historial</td><td>Eventos de intento fallido, bloqueo, reinicio y aceptación, con autor y fecha.</td><td>Reconstruir la secuencia completa de la entrega.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Lo que no se guarda.</b> La Assignment no almacena la cédula digitada ni el PIN. Tampoco los devuelve la API: el contrato de las Assignments expone el método, el receptor, el capturador, el indicador de cédula verificada y los intentos, pero nunca las credenciales. El PIN vive únicamente en la ficha de nómina del trabajador y solo se lee para compararlo en el momento de la verificación.</p>
+
+  <h2>Errores y casos límite</h2>
+  <p>Además de los mensajes de la tabla anterior, hay condiciones de los datos que conviene reconocer para no repetir intentos inútiles.</p>
+  <ul class="bullets">
+    <li><b>Trabajador sin cédula en la nómina.</b> La verificación se rechaza sin consumir intentos. Complete la cédula en GM Citytv y vuelva a intentarlo, o registre la recepción a nombre del almacenista y deje la observación.</li>
+    <li><b>PIN incorrecto repetido.</b> Cada fallo consume un intento y agrega una entrada al historial. Anote el número de intentos restantes antes de volver a probar y verifique la identidad del trabajador.</li>
+    <li><b>Verificación bloqueada.</b> El bloqueo pertenece a la custodia, no al trabajador: otras Assignments de la misma persona siguen funcionando con normalidad.</li>
+    <li><b>App móvil no disponible.</b> La opción se ve deshabilitada y el servidor rechaza cualquier intento de forzarla. Use uno de los dos métodos habilitados.</li>
+    <li><b>Trabajador inactivo o custodia reabierta.</b> Un trabajador inactivo no puede validar su PIN; una custodia reabierta por equipos adicionales exige una nueva confirmación sobre el inventario completo.</li>
+    <li><b>Custodia modificada por otro usuario.</b> Si otro almacenista acepta o anula al mismo tiempo, el segundo recibe el aviso de que la Assignment ya no está pendiente y debe actualizar la pantalla.</li>
+  </ul>
+
+  <h2>Buenas prácticas de seguridad</h2>
+  <p>El PIN protege la entrega, pero su eficacia depende de cómo se use. Estas recomendaciones son parte del procedimiento, no un anexo opcional.</p>
+  <ul class="bullets">
+    <li><b>No comparta el PIN.</b> Ni por chat, ni por correo, ni en una nota pegada al puesto de trabajo. El almacenista lo digita con el trabajador presente y no lo repite en voz alta.</li>
+    <li><b>No anote credenciales.</b> La cédula y el PIN no se escriben en papeles, libretas ni archivos compartidos; el sistema no las guarda y nadie más debería hacerlo.</li>
+    <li><b>Cambie el PIN cuando corresponda.</b> Si el trabajador sospecha que alguien lo conoce, si cambió de grupo o si se retira, la ficha debe actualizarse en GM Citytv.</li>
+    <li><b>Reinicie intentos solo tras verificar la identidad.</b> La conversación con el trabajador o la consulta de su documento son la justificación del reinicio.</li>
+    <li><b>Prefiera cédula y PIN</b> cuando el trabajador esté presente y pueda identificarse; el método del almacenista es una salida operativa, no la opción por defecto. Si se usa, deje la observación que explique por qué.</li>
+    <li><b>Cierre sesión</b> al terminar el turno. El método del almacenista toma el nombre de la sesión activa, así que una sesión abierta permite registrar entregas a nombre de otro.</li>
+  </ul>
+  <aside class="callout callout--tip"><b>Consejo</b> Antes de abrir el modal, pida al trabajador su cédula y confirme que la ficha de nómina tiene el PIN vigente. Con esos dos datos listos, la confirmación toma segundos y no consume intentos.</aside>
+  <p>Con la entrega confirmada, la custodia entra en operación: los equipos salen del almacén con un receptor identificable y un capturador responsable. El siguiente paso natural es el cierre, que se explica en el capítulo 8, y, si algo sale mal, el caso especial que se trata en el capítulo 10.</p>
+</section>

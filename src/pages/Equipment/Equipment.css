@@ -2859,3 +2859,20 @@
     left: 0.95rem;
   }
 }
+
+.maintenance-operacion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  background: #f8f9fb;
+  border-radius: 8px;
+}
+
+.maintenance-operacion small {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+

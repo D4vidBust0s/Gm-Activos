@@ -1,0 +1,73 @@
+<section class="chapter"
+         data-num="12"
+         data-part="IV"
+         data-title="Planner de consulta"
+         data-summary="Consulta del planner de GM Citytv en modo solo lectura, limitada al día actual y con actualización automática."
+         data-highlights="Main Planner|Main Planner +|Solo lectura|Timeline de 24 h|Estados de ausencia|Actualización automática">
+
+  <h2>Qué es el planner de consulta</h2>
+  <p class="lead">GM-Activos incluye una copia visual del planner de GM Citytv para que el almacén pueda consultar la programación del día sin abrir el sistema administrativo. Es una vista de solo lectura, fijada al día actual, que se actualiza sola y no permite ninguna acción sobre la programación.</p>
+  <p>La pantalla reproduce la estructura del planner original: una barra lateral con los grupos y sus trabajadores, un timeline de 24 horas y un listado de filas con bloques de turno, con los mismos colores y medidas. Como en GM Citytv, cada grupo reserva un mínimo de tres filas para que la barra y el listado avancen al mismo ritmo aunque el grupo no tenga personal activo. Esa copia fiel es intencional: el almacenista reconoce de inmediato lo que ya conoce y no tiene que aprender una pantalla nueva para consultar horarios.</p>
+
+  <h2>Main Planner y Main Planner +</h2>
+  <p>Existen dos variantes de la misma pantalla. La diferencia no está en lo que se puede hacer, sino en los grupos que se muestran: cada variante filtra los grupos según la marca que tienen configurada en GM Citytv.</p>
+  <table class="grid" data-caption="Variantes del planner, ruta de acceso y grupos que muestra cada una.">
+    <thead>
+      <tr><th>Variante</th><th>Ruta</th><th>Grupos que muestra</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Main Planner</td><td><b>/mainplanner</b></td><td>Grupos marcados como MainPlanner en GM Citytv.</td></tr>
+      <tr><td>Main Planner +</td><td><b>/mainplanner-plus</b></td><td>Grupos marcados como MainPlanner + en GM Citytv.</td></tr>
+    </tbody>
+  </table>
+  <p>La ruta <b>/mainplanner+</b> es un alias de la variante Plus y abre exactamente la misma pantalla. Las dos variantes se abren desde el menú lateral, al final de la lista, porque son pantallas de consulta y no de operación.</p>
+  <figure data-img="26-planner.png" data-caption="Main Planner de consulta con la barra de grupos, el timeline de 24 horas y los bloques de turno del día."></figure>
+  <figure data-img="27-planner-plus.png" data-caption="Main Planner +, la variante que muestra únicamente los grupos configurados con esa marca."></figure>
+
+  <h2>Solo lectura y solo día actual</h2>
+  <p>La vista no crea, edita ni elimina turnos; no replica ni limpia programaciones; no guarda programaciones ni rotaciones; no arrastra turnos; y no abre modales de permisos, incapacidades, vacaciones, sustituciones o notas. Tampoco permite cambiar de fecha: la pantalla siempre muestra <b>el día actual del navegador</b>, calculado a medianoche local, y se actualiza sola si la página queda abierta después de las 00:00. No hay selector de fecha ni parámetros en la dirección para consultar otro día.</p>
+  <p>Esta limitación es deliberada. El planner administrativo tiene reglas de negocio, rotaciones y acciones que solo deben ejecutarse desde GM Citytv; una copia que permitiera editar duplicaría responsables y abriría la puerta a programaciones inconsistentes. Para el almacén, la consulta del día es suficiente: lo que necesita saber es quién trabaja, en qué franja y con qué novedades de ausencia.</p>
+  <aside class="callout callout--note"><b>Nota</b> Si necesita revisar otro día o modificar la programación, hágalo en GM Citytv. En GM-Activos esa consulta no está disponible.</aside>
+
+  <h2>Cómo se lee la pantalla</h2>
+  <p>La barra lateral muestra la fecha del planner y, debajo, la lista de grupos con sus trabajadores. Cada persona aparece con su nombre visible y, cuando aplica, con el ícono de reemplazo y el nombre de quien la sustituye. La casilla <b>Estados de ausencia</b> muestra u oculta una leyenda con los colores de las ausencias; no abre modales ni escribe datos.</p>
+  <p>El timeline ocupa la parte superior del panel derecho y representa las 24 horas en franjas de media hora, con una línea vertical que marca la hora actual y se mueve sola. Sobre ese eje se dibujan las filas del listado, de modo que la posición horizontal de cada bloque corresponde a su hora de inicio y su ancho, a su duración. Las filas y los bloques conservan los colores del planner original, así que un turno se identifica por su posición y su color, sin necesidad de leer cada etiqueta.</p>
+
+  <h2>Estados de ausencia y su prioridad</h2>
+  <p>Cuando una persona tiene más de una ausencia activa en la fecha consultada, la barra lateral muestra solo la primera que coincida según una prioridad fija, heredada de GM Citytv. Ese orden evita que dos colores se superpongan y que la lectura dependa del orden en que llegaron los datos.</p>
+  <table class="grid" data-caption="Prioridad de los estados de ausencia y color con el que se muestran en la barra lateral.">
+    <thead>
+      <tr><th>Prioridad</th><th>Estado</th><th>Color</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Permiso</td><td>Amarillo</td></tr>
+      <tr><td>2</td><td>Incapacidad</td><td>Rojo</td></tr>
+      <tr><td>3</td><td>Vacaciones</td><td>Naranja</td></tr>
+      <tr><td>4</td><td>Licencia</td><td>Azul oscuro</td></tr>
+      <tr><td>5</td><td>Descanso</td><td>Verde</td></tr>
+      <tr><td>6</td><td>Compensatorio</td><td>Morado</td></tr>
+    </tbody>
+  </table>
+  <p>Los colores de la leyenda son los mismos que se aplican a los nombres en la barra, de modo que la consulta no exige memorizar combinaciones: se activa la casilla, se compara el color y se sabe qué novedad tiene la persona ese día.</p>
+
+  <h2>Actualización automática</h2>
+  <p>La vista se refresca sola, sin recargar la página, por tres vías complementarias. La primera es el aviso del servidor: cada escritura que puede cambiar la pantalla emite un evento y la vista vuelve a leer de inmediato; una ráfaga de eventos se agrupa y produce una sola lectura. La segunda es un sondeo de respaldo que cubre los cambios hechos fuera de la aplicación, por ejemplo una edición directa en la base de datos o una migración: cada minuto con la conexión en vivo activa y cada 15 segundos si la conexión está caída. La tercera es el regreso a la ventana: al recuperar el foco o volver a la pestaña se fuerza una lectura inmediata.</p>
+  <p>El encabezado indica el estado con una píldora: <b>En vivo</b> cuando la conexión en tiempo real está activa y <b>Sondeo 15 s</b> cuando no lo está. Al lado se muestra la hora exacta de la última actualización y un botón circular para forzarla en cualquier momento. Mientras llega una actualización, la vista anterior se conserva, así que no hay parpadeos ni se borra el planner si una lectura falla. Solo puede haber una lectura en curso; si llega otro aviso mientras tanto, se repite al terminar.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Si la píldora dice Sondeo 15 s y la hora de actualización no cambia, revise la conexión de red. La pantalla sigue mostrando la última versión válida, pero puede tardar hasta 15 segundos en reflejar un cambio.</aside>
+
+  <h2>Limitaciones que debe conocer</h2>
+  <p>La vista no muestra la alerta de fin de contrato ni el ícono de turno fijo, porque dependen de reglas y rotaciones administrativas que no afectan la consulta de ausencias. Tampoco existe todavía un planner editable para la variante Plus: esa pantalla solo muestra los grupos configurados con esa marca.</p>
+  <table class="grid" data-caption="Qué se puede y qué no se puede hacer en el planner de consulta.">
+    <thead>
+      <tr><th>Se puede</th><th>No se puede</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Consultar la programación del día actual.</td><td>Cambiar de fecha o consultar otro día.</td></tr>
+      <tr><td>Ver grupos, trabajadores y bloques de turno.</td><td>Crear, mover, editar o eliminar turnos.</td></tr>
+      <tr><td>Identificar ausencias y reemplazos del día.</td><td>Registrar permisos, incapacidades, licencias o notas.</td></tr>
+      <tr><td>Forzar una actualización y ver la hora de la última lectura.</td><td>Ver alertas de fin de contrato o el ícono de turno fijo.</td></tr>
+    </tbody>
+  </table>
+  <p>Los cambios hechos directamente en la base de datos, sin pasar por la aplicación, o con la pestaña cerrada no generan aviso: se ven al volver a la ventana o con el sondeo de respaldo. Ninguna de estas limitaciones afecta la consulta de ausencias, que es el objetivo de la pantalla.</p>
+
+</section>

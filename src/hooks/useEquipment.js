@@ -96,6 +96,7 @@ export const useEquipment = (filtros = {}) => {
 
   useRealtimeEvent('equipment:changed', recargarSiActivo);
   useRealtimeEvent('equipment-assignment:changed', recargarSiActivo);
+  useRealtimeEvent('connect', recargarSiActivo);
 
   return { equipos, resumen, cargando, error, recargar };
 };

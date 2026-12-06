@@ -87,7 +87,10 @@ Inactivo → Mantenimiento | Protegido | Baja | Novedad
 - Un equipo **Protegido** existe pero no se puede asignar hasta activarlo.
 - Un equipo en **Mantenimiento** no se puede asignar.
 - **Novedad** es el estado de un caso especial abierto desde una descarga; solo
-  se cierra desde **Assignments → Cases**.
+  se cierra desde **Assignments → Cases** o resolviendo la novedad vinculada
+  (indicando si el equipo vuelve a Disponible o pasa a Baja). La lista de casos se filtra por
+  estado, tipo, origin, resultado y rango de fecha reportada, además de buscar
+  en un campo específico (placa, trabajador, origin, descripción o notas).
 - **Baja** es terminal y conserva todo el registro y su hoja de vida.
 - No se puede inactivar un equipo con reservas o custodia activas: primero se
   liberan o se descargan.
@@ -140,7 +143,9 @@ los estados.
 
 - Una reserva siempre es de una **placa concreta** y una **franja concreta**.
 - Se crean al aprobar un `Programmer` o un `Requirement`.
-- Se liberan al rechazar, solicitar revisión, reabrir por edición o eliminar.
+- Se liberan al rechazar, reabrir por cambios logísticos o eliminar el origin.
+  Quedan como `Liberada` con `motivoLiberacion`; una reserva que respalda una
+  custodia vigente no se libera.
 - El servicio de reservas es compartido y global: no se puede aprobar el mismo
   equipo dos veces en franjas que se crucen, sin importar el origen.
 - Si falla una reserva múltiple, se liberan las creadas en esa operación.
@@ -152,16 +157,26 @@ los estados.
 - Al crearla, cada equipo queda **Activo / Asignado** con
   `custodiaActivaId`; las reservas de otros orígenes y los selectores de
   disponibilidad lo rechazan.
-- La carga se confirma con el código temporal `123` (fase de pruebas) y la
-  revisión física del trabajador. La descarga solo la hace un almacenista, sin
-  código, y cierra toda la Assignment.
-- Descarga sin novedad: se libera la reserva y el equipo vuelve a
+- Antes de confirmar, el almacenista puede **Agregar equipos** no solicitados
+  en el origin. Deben estar Activos y sin custodia; la línea queda marcada como
+  **Equipo adicional** en el `Programmer`/`Requirement`, con historial y
+  revisión incrementada.
+- Si la Assignment ya fue aceptada, agregar equipos la reabre a **Pendiente** y
+  reinicia la aceptación; se debe confirmar de nuevo.
+- La carga se registra a nombre del almacenista o del trabajador con su cédula
+  y PIN de 4 dígitos (inicial `0000`), junto con la revisión física. El PIN se
+  configura desde la ficha del trabajador en GM Citytv. El cierre solo lo hace
+  un almacenista y cierra toda la Assignment.
+- Cierre sin novedad: se libera la reserva y el equipo vuelve a
   **Activo / Disponible**.
-- Descarga con novedad: se crea una novedad en el grupo del trabajador y cada
+- Cierre con novedad: se crea una novedad en el grupo del trabajador y cada
   equipo afectado pasa a **Mantenimiento con seguimiento** o a un **caso
   especial** (`Inactivo/Novedad`). Ambos quedan no disponibles.
 - Varios almacenistas pueden intervenir; la custodia guarda quién creó,
-  confirmó, descargó o anuló, con fecha y hora.
+  confirmó, agregó equipos, cerró o anuló, con fecha y hora.
+- Los **adicionales no inventariables** (insumos, materiales o consumibles) se
+  registran aparte en `custodia.adicionales`. No son equipos, no consumen
+  reservas, no se bloquean, no se devuelven y no generan mantenimiento.
 - Un origin con custodia activa no se puede editar, rechazar, eliminar ni
   quitar el trabajador con custodia hasta descargar las Assignments.
 
@@ -231,12 +246,34 @@ los estados.
 El listado de Maintenance abre cada equipo en
 `/equipment/maintenance/activos?equipo=ID`.
 
+### 5.4 Pausa justificada y estancamiento
+
+Cada mantenimiento guarda `responsable { id, nombre, desde }` y `pausa { nota,
+por, porId, el, renuevaEn }`.
+
+- **Vencimiento**: `iniciadoEn + 5 días`; crítico a los 2 días siguientes.
+- **Estancado**: 48 h sin paso ni pausa justificada. El serializado expone
+  `operacionMantenimiento { venceEn, horasAbiertas, horasVencidas,
+  horasSinAvance, severidad, estancado }`.
+- **Pausa justificada** (`POST /api/equipment/:id/mantenimientos/:mid/pausa`):
+  exige nota, registra autor y fecha, actualiza el responsable y renueva la
+  ventana 48 h. No cierra el mantenimiento.
+- **R3**: `OPS_UMBRAL_WIP` mantenimientos en proceso del mismo almacenista
+  generan aviso (o 409 `WIP_MANTENIMIENTO` con `OPS_MODO_WIP=bloqueo`).
+- **Cierre por relevo**: quien recibe el turno puede finalizar el mantenimiento
+  aunque lo haya iniciado otro; el registro conserva ambos nombres.
+
+En **Activos** cada mantenimiento en proceso muestra el badge de severidad, el
+responsable y el botón **Justificar pausa**. En **Monitoring** el badge indica
+el vencimiento del seguimiento.
+
 ## 6. Acceso
 
-- **Almacenista/Almaceneista**: todo GM-Activos (Equipment y Tools).
-- **Administrador/gestor de GM Citytv**: solo Equipment (Inventory, Catalogs,
-  Maintenance), para registrar observaciones y administrar equipos.
+- **Almacenista**: único rol con acceso a GM-Activos (todo el sistema). Los roles
+  gestores de GM Citytv son rechazados por el login. Ver las decisiones D-032 y
+  D-045; una cuenta con la grafía heredada del rol se corrige con
+  `npm run migrate:almacen-role` en GM-RestApi.
 - Las lecturas de inventario son abiertas; las escrituras validan el usuario en
   la base de datos (`requireInventoryAccess`).
 - Aprobar requerimientos y liberar reservas sigue siendo exclusivo de gestores
-  (`requireGestor`).
+  (`requireGestor`) y ocurre en GM Citytv.

@@ -1,0 +1,46 @@
+{
+  "generadoEn": "2026-12-03T04:32:42.842Z",
+  "figuras": [
+    {
+      "nombre": "36-assignment-pendiente.png",
+      "archivo": "36-assignment-pendiente.png"
+    },
+    {
+      "nombre": "37-assignment-aceptar-metodos.png",
+      "archivo": "37-assignment-aceptar-metodos.png"
+    },
+    {
+      "nombre": "38-assignment-aceptar-cedula-pin.png",
+      "archivo": "38-assignment-aceptar-cedula-pin.png"
+    },
+    {
+      "nombre": "39-assignment-aceptar-error.png",
+      "archivo": "39-assignment-aceptar-error.png"
+    },
+    {
+      "nombre": "40-assignment-aceptar-bloqueo.png",
+      "archivo": "40-assignment-aceptar-bloqueo.png"
+    },
+    {
+      "nombre": "41-assignment-bloqueo-detalle.png",
+      "archivo": "41-assignment-bloqueo-detalle.png"
+    },
+    {
+      "nombre": "42-assignment-reiniciar-intentos.png",
+      "archivo": "42-assignment-reiniciar-intentos.png"
+    },
+    {
+      "nombre": "43-assignment-aceptar-exito.png",
+      "archivo": "43-assignment-aceptar-exito.png"
+    },
+    {
+      "nombre": "44-assignment-detalle-aceptada.png",
+      "archivo": "44-assignment-detalle-aceptada.png"
+    },
+    {
+      "nombre": "45-recepcion-turno.png",
+      "archivo": "45-recepcion-turno.png"
+    }
+  ],
+  "errores": []
+}

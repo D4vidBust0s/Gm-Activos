@@ -1,0 +1,302 @@
+<section class="appendix"
+         data-num="A"
+         data-title="Glosario"
+         data-summary="Términos del sistema que aparecen a lo largo del manual, explicados en el lenguaje de la operación diaria."
+         data-highlights="Assignment|Custodia|Reserva|Origin|Programmer|Requirement|Acta|Severidad|SLA">
+
+  <h2>Términos de operación</h2>
+  <p class="lead">Este glosario reúne los términos que el manual usa con un significado propio. Sirve como referencia rápida cuando una palabra del sistema no coincide con el uso cotidiano del almacén.</p>
+  <table class="grid" data-caption="Glosario de términos usados en el manual.">
+    <thead>
+      <tr><th>Término</th><th>Significado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Assignment</b></td><td>Custodia de uno o más equipos entregados a un trabajador para un Programmer o Requirement. En la interfaz, su cierre se llama Cerrar.</td></tr>
+      <tr><td><b>Adicional no inventariable</b></td><td>Insumo o material entregado con la Assignment que no tiene placa ni ficha de equipo (baterías, cinta, cables, telas, cuarzos). No se reserva, no se devuelve y no genera mantenimiento; solo deja constancia de la entrega.</td></tr>
+      <tr><td><b>Custodia</b></td><td>Bloqueo del equipo mientras está en manos de un trabajador. Se registra en el campo de custodia activa del equipo y solo se libera al cerrar la Assignment o anular una custodia pendiente.</td></tr>
+      <tr><td><b>Reserva</b></td><td>Bloqueo de una placa concreta en una franja concreta, creado al aprobar un Programmer o Requirement. Es distinta de la custodia: la reserva ocupa una franja y la custodia ocupa el equipo hasta su cierre.</td></tr>
+      <tr><td><b>Origin</b></td><td>Origen de una entrega: un Programmer o un Requirement aprobado o agendado.</td></tr>
+      <tr><td><b>Programmer</b></td><td>Programación de un programa de la parrilla con personal y equipos, gestionada en GM Citytv.</td></tr>
+      <tr><td><b>Requirement</b></td><td>Solicitud de equipos para un evento o programa, gestionada en GM Citytv.</td></tr>
+      <tr><td><b>Almacenista</b></td><td>Rol del personal de almacén. Es el único que entra a GM-Activos y el único que puede crear, confirmar, cerrar y anular Assignments. Solo existe esta grafía; las variantes heredadas se corrigieron en la base de datos.</td></tr>
+      <tr><td><b>Gestor</b></td><td>Rol administrativo de GM Citytv, como Administrador, Coordinador o Jefe. No tiene acceso a GM-Activos: el login rechaza su rol. Su única intervención posible es autorizar una excepción desde la pantalla del almacenista, sin iniciar sesión.</td></tr>
+      <tr><td><b>PIN</b></td><td>Clave de cuatro dígitos del trabajador para aceptar una entrega con su cédula. Se configura en la ficha del trabajador en GM Citytv y su valor inicial es 0000.</td></tr>
+      <tr><td><b>Acta</b></td><td>Documento de entrega de turno que registra quién entrega, quién recibe, los pendientes con su nota y las observaciones generales. Es imprimible y se firma en físico.</td></tr>
+      <tr><td><b>Turno</b></td><td>Periodo de trabajo de un almacenista. El turno se entrega con un acta y se recibe desde Operaciones.</td></tr>
+      <tr><td><b>Severidad</b></td><td>Clasificación de un pendiente en en tiempo, por vencer, vencida o crítica. Define el orden del tablero y las exigencias del acta.</td></tr>
+      <tr><td><b>SLA</b></td><td>Acuerdo de servicio: el plazo calculado para cerrar cada tipo de pendiente, contado desde su fecha de inicio.</td></tr>
+      <tr><td><b>Caso especial</b></td><td>Registro de una novedad sobre un equipo no disponible. Se cierra indicando si el equipo vuelve a disponible o pasa a baja.</td></tr>
+      <tr><td><b>Novedad</b></td><td>Reporte de una situación ocurrida con un equipo durante el turno. Se crea en el grupo del trabajador y puede vincularse a uno o varios casos especiales.</td></tr>
+      <tr><td><b>Hoja de vida</b></td><td>Historial append-only del equipo, con sus cambios de estado, custodias, mantenimientos y observaciones, ordenado de lo más antiguo a lo más reciente.</td></tr>
+      <tr><td><b>Restricción</b></td><td>Condición de uso de un equipo, con autor y fecha, que se muestra al solicitar y al asignar el equipo y exige aceptación explícita.</td></tr>
+      <tr><td><b>Mantenimiento con seguimiento</b></td><td>Mantenimiento que, al finalizar con novedad, deja un seguimiento pendiente visible en Monitoring hasta que se cierre con una nota.</td></tr>
+      <tr><td><b>Pausa justificada</b></td><td>Registro de una espera en un mantenimiento, con motivo obligatorio. Renueva la ventana de 48 horas sin avance, pero no cierra el mantenimiento.</td></tr>
+      <tr><td><b>Estancado</b></td><td>Mantenimiento sin paso ni pausa justificada en las últimas 48 horas. Se marca como crítico.</td></tr>
+      <tr><td><b>Cierre por relevo</b></td><td>Cierre de una custodia o mantenimiento hecho por alguien distinto del responsable actual. Se permite y queda registrado en el historial.</td></tr>
+      <tr><td><b>Responsable</b></td><td>Almacenista a cuyo nombre responde un pendiente. Nace con quien crea la custodia o el mantenimiento y se transfiere al recibir un acta.</td></tr>
+      <tr><td><b>Umbral</b></td><td>Valor configurado a partir del cual se enciende un aviso o un bloqueo, por ejemplo el número de frentes abiertos o de mantenimientos en proceso.</td></tr>
+      <tr><td><b>Modo aviso / modo bloqueo</b></td><td>Configuración de una regla operativa: en aviso solo informa; en bloqueo impide la operación.</td></tr>
+      <tr><td><b>Override</b></td><td>Autorización excepcional de un supervisor, con su usuario, contraseña y motivo, para permitir una operación bloqueada. No crea sesión.</td></tr>
+      <tr><td><b>Tiempo real</b></td><td>Canal de avisos que mantiene las pantallas actualizadas sin recargar. Cuando se cae, la pantalla muestra Reconectando… y usa el sondeo de respaldo.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="appendix"
+         data-num="B"
+         data-title="Rutas, roles y permisos"
+         data-summary="Mapa de pantallas de la aplicación, qué hace cada una y qué rol puede usarla."
+         data-highlights="Rutas|Almacenista|Administrador|Matriz de permisos">
+
+  <h2>Mapa de rutas</h2>
+  <p class="lead">Cada pantalla de GM-Activos tiene una dirección propia. Esta tabla permite ubicar una función por su ruta y saber de antemano si el rol del usuario tiene acceso.</p>
+  <table class="grid" data-caption="Rutas de la aplicación, función y roles con acceso.">
+    <thead>
+      <tr><th>Ruta</th><th>Qué hace</th><th>Quién accede</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>/</b></td><td>Dashboard operativo: requerimientos de la semana, cierres, casos, inventario y pendientes.</td><td>Almacenista</td></tr>
+      <tr><td><b>/equipment</b></td><td>Inventario con filtros y listado de todos los estados.</td><td>Almacenista</td></tr>
+      <tr><td><b>/equipment/new</b></td><td>Alta de equipo con categoría, subcategoría, ubicación, placa y restricciones.</td><td>Almacenista</td></tr>
+      <tr><td><b>/equipment/catalogs</b></td><td>Catálogos de categorías, subcategorías y ubicaciones, con imágenes genéricas.</td><td>Almacenista</td></tr>
+      <tr><td><b>/equipment/maintenance</b></td><td>Inicio de mantenimiento y listado de equipos en mantenimiento.</td><td>Almacenista</td></tr>
+      <tr><td><b>/equipment/maintenance/activos</b></td><td>Detalle del mantenimiento en curso: bitácora, progreso, evidencias y cierre.</td><td>Almacenista</td></tr>
+      <tr><td><b>/equipment/maintenance/monitoring</b></td><td>Seguimientos activos con sus anotaciones firmadas.</td><td>Almacenista</td></tr>
+      <tr><td><b>/assignments</b></td><td>Custodias vigentes con columnas de responsable y antigüedad, y filtros Míos, Sin responsable y Vencidas.</td><td>Solo almacenista</td></tr>
+      <tr><td><b>/assignments/new</b></td><td>Nueva Assignment: elegir origin, trabajador y equipos reservados.</td><td>Solo almacenista</td></tr>
+      <tr><td><b>/assignments/cases</b></td><td>Casos especiales abiertos y cerrados, con sus filtros y acciones.</td><td>Solo almacenista</td></tr>
+      <tr><td><b>/operaciones</b></td><td>Mi turno, tablero de pendientes e historial de actas.</td><td>Solo almacenista</td></tr>
+      <tr><td><b>/mainplanner</b></td><td>Main Planner de consulta, limitado al día actual.</td><td>Almacenista</td></tr>
+      <tr><td><b>/mainplanner-plus</b></td><td>Main Planner + de consulta, con los grupos de esa variante. El alias <b>/mainplanner+</b> abre la misma pantalla.</td><td>Almacenista</td></tr>
+      <tr><td><b>/tasks</b></td><td>Notas personales con recordatorio y adjuntos.</td><td>Solo almacenista</td></tr>
+      <tr><td><b>/chat</b></td><td>Chat corporativo compartido con GM Citytv.</td><td>Solo almacenista</td></tr>
+      <tr><td><b>/group-novelties/:id</b></td><td>Novedades de un grupo, enlazadas desde el cintillo inferior.</td><td>Almacenista</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Matriz de permisos</h2>
+  <p>El acceso es exclusivo del rol Almacenista: el login valida el rol y rechaza cualquier otro sin guardar la sesión. Por eso un Administrador o gestor de GM Citytv no ve Tasks, Chat ni ningún otro módulo de GM-Activos; su trabajo se hace en GM Citytv. La única intervención de un gestor en este sistema es la autorización de una excepción desde la pantalla del almacenista, que valida sus credenciales sin crear una sesión.</p>
+  <table class="grid" data-caption="Matriz de acceso por módulo según el rol.">
+    <thead>
+      <tr><th>Módulo</th><th>Almacenista</th><th>Administrador / gestor</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Dashboard</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Inventario y alta de equipos</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Catálogos</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Mantenimiento, activos y monitoreo</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Assignments y casos especiales</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Operaciones y actas de turno</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Planner de consulta</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Tasks y Chat</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Autorizar una excepción sin iniciar sesión</td><td>No</td><td>Sí</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout--note"><b>Nota</b> Versiones anteriores de la documentación describían un acceso parcial para administradores y gestores, limitado a Equipment y Maintenance. La regla vigente es más estricta: GM-Activos es exclusivo del rol Almacenista y el login no guarda la sesión de ningún otro rol.</aside>
+</section>
+
+<section class="appendix"
+         data-num="C"
+         data-title="Modelo de datos y API"
+         data-summary="Explicación breve de las colecciones principales, sus campos clave y los endpoints que usan las pantallas."
+         data-highlights="Colecciones|Campos clave|Endpoints|Lectura y escritura">
+
+  <h2>Colecciones principales</h2>
+  <p class="lead">Esta sección resume el modelo que sostiene las pantallas. Es información de referencia técnica: el usuario del manual no necesita operarla, pero ayuda a entender por qué un dato se comporta como se observa en la interfaz.</p>
+  <table class="grid" data-caption="Colecciones principales y los campos que explican su comportamiento.">
+    <thead>
+      <tr><th>Colección</th><th>Campos clave</th><th>Qué explican</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Equipment</b></td><td><b>estado</b> (Activo o Inactivo), <b>motivoInactivo</b> (Mantenimiento, Protegido, Baja, Novedad), <b>custodiaActivaId</b>, <b>hojaDeVida</b>, <b>mantenimientos</b></td><td>La disponibilidad del equipo. La custodia activa es un bloqueo duro, independiente de la fecha.</td></tr>
+      <tr><td><b>EquipmentCustody</b> (Assignment)</td><td><b>estado</b> (Pendiente, Activa, Cerrada, Anulada), <b>aceptacion</b> (metodo, intentos, bloqueada, aceptadaEn), <b>responsable</b>, <b>relevos</b>, <b>equipos</b></td><td>El ciclo de la custodia, quién responde por ella y cuántos intentos de verificación se consumieron.</td></tr>
+      <tr><td><b>EquipmentAssignment</b></td><td><b>estado</b> (Activa, Liberada), <b>origenTipo</b>, <b>origenId</b>, <b>equipoId</b></td><td>La reserva de una placa en una franja, creada al aprobar un origin.</td></tr>
+      <tr><td><b>EquipmentMaintenance</b> (dentro de Equipment)</td><td><b>estado</b> (En proceso, Finalizado), <b>pasos</b>, <b>pausa</b>, <b>seguimiento</b>, <b>iniciadoPor</b>, <b>finalizadoPor</b></td><td>La bitácora, el progreso, la pausa justificada y el seguimiento posterior.</td></tr>
+      <tr><td><b>EquipmentIncident</b></td><td><b>estado</b>, <b>tipo</b>, <b>resultado</b>, <b>equipoId</b>, <b>novedadId</b></td><td>El caso especial y su vínculo con la novedad del grupo.</td></tr>
+      <tr><td><b>OperacionTurno</b></td><td><b>codigo</b>, <b>estado</b> (Abierto, Recibido, Cerrado, Anulado), <b>saliente</b>, <b>entrante</b>, <b>items</b>, <b>observaciones</b></td><td>El acta de entrega de turno y el traspaso de responsabilidad.</td></tr>
+      <tr><td><b>Payroll</b></td><td><b>pin</b> (no se devuelve en los listados), <b>cc</b>, <b>grupoID</b>, <b>activo</b></td><td>La validación de cédula y PIN del trabajador y su grupo de novedades.</td></tr>
+      <tr><td><b>User</b></td><td><b>rol</b>, <b>activo</b></td><td>El acceso al sistema y el permiso de escritura sobre el inventario y las Assignments.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout--note"><b>Nota</b> El PIN se guarda en la nómina con selección restringida: solo la ficha individual del trabajador lo devuelve para poder editarlo, nunca los listados. La cédula y el PIN no se persisten en la Assignment; solo queda el indicador de que la cédula fue verificada.</aside>
+
+  <h2>Endpoints principales</h2>
+  <p>Las lecturas del inventario exigen un usuario activo con acceso al inventario; las escrituras de custodia exigen rol de almacén. Los endpoints de operaciones usan la misma regla y los de turno exigen rol de almacén en las escrituras.</p>
+  <table class="grid" data-caption="Endpoints principales de la API y su uso desde las pantallas.">
+    <thead>
+      <tr><th>Método</th><th>Ruta</th><th>Uso</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td>/api/equipment</td><td>Listado de gestión con todos los estados.</td></tr>
+      <tr><td>GET</td><td>/api/equipment/verificar-placa</td><td>Comprueba en vivo si una placa ya existe, con exclusión del propio equipo.</td></tr>
+      <tr><td>GET</td><td>/api/equipment/resumen</td><td>Conteos por estado para el dashboard.</td></tr>
+      <tr><td>GET</td><td>/api/equipment/disponibilidad</td><td>Solo equipos disponibles para una franja, con su resumen.</td></tr>
+      <tr><td>GET</td><td>/api/equipment/:id</td><td>Ficha completa con hoja de vida.</td></tr>
+      <tr><td>POST / PUT</td><td>/api/equipment y /api/equipment/:id</td><td>Alta y edición del equipo.</td></tr>
+      <tr><td>PATCH</td><td>/api/equipment/:id/estado</td><td>Cambio de estado validado; no permite entrar a mantenimiento por esta vía.</td></tr>
+      <tr><td>POST / PATCH</td><td>/api/equipment/:id/mantenimientos…</td><td>Iniciar y finalizar mantenimiento.</td></tr>
+      <tr><td>POST</td><td>/api/equipment/:id/mantenimientos/:mid/pasos</td><td>Registrar un paso de bitácora y recalcular el progreso.</td></tr>
+      <tr><td>PATCH</td><td>/api/equipment/:id/mantenimientos/:mid/seguimiento</td><td>Cerrar el seguimiento con su nota.</td></tr>
+      <tr><td>POST</td><td>/api/equipment/:id/mantenimientos/:mid/pausa</td><td>Registrar la pausa justificada y renovar la ventana de 48 horas.</td></tr>
+      <tr><td>GET</td><td>/api/assignments</td><td>Listado paginado de custodias con su resumen.</td></tr>
+      <tr><td>GET</td><td>/api/assignments/elegibles</td><td>Origens aprobados o agendados con equipos pendientes.</td></tr>
+      <tr><td>GET</td><td>/api/assignments/:id</td><td>Detalle de la custodia con su historial.</td></tr>
+      <tr><td>POST</td><td>/api/assignments</td><td>Crear una Assignment pendiente.</td></tr>
+      <tr><td>POST</td><td>/api/assignments/:id/equipos</td><td>Agregar equipos y reabrir la aceptación si estaba activa.</td></tr>
+      <tr><td>POST</td><td>/api/assignments/:id/aceptar</td><td>Confirmar la entrega por almacenista o por cédula y PIN.</td></tr>
+      <tr><td>POST</td><td>/api/assignments/:id/descargar</td><td>Cerrar la custodia con revisión física.</td></tr>
+      <tr><td>POST</td><td>/api/assignments/:id/anular</td><td>Anular una custodia pendiente con motivo.</td></tr>
+      <tr><td>GET</td><td>/api/equipment-incidents</td><td>Casos especiales con filtros por estado, tipo, origin y fecha.</td></tr>
+      <tr><td>PATCH</td><td>/api/equipment-incidents/:id/cerrar</td><td>Cerrar el caso como disponible o baja y resolver la novedad vinculada.</td></tr>
+      <tr><td>GET</td><td>/api/operaciones/resumen</td><td>Conteos, carga propia, equipos bloqueados y actas pendientes.</td></tr>
+      <tr><td>GET</td><td>/api/operaciones/pendientes</td><td>Tablero de pendientes con filtros por tipo, severidad y responsable.</td></tr>
+      <tr><td>GET</td><td>/api/operaciones/turno-actual</td><td>Acta propia, actas por recibir y recientes.</td></tr>
+      <tr><td>GET</td><td>/api/operaciones/turnos</td><td>Historial de actas por estado y rango de fechas.</td></tr>
+      <tr><td>POST</td><td>/api/operaciones/turnos</td><td>Crear el acta de entrega.</td></tr>
+      <tr><td>POST</td><td>/api/operaciones/turnos/:id/recibir</td><td>Recibir el turno y traspasar los pendientes. Acepta <code>{ observaciones }</code>, que se guarda como observaciones de recepción.</td></tr>
+      <tr><td>POST</td><td>/api/operaciones/turnos/:id/cerrar</td><td>Cerrar el acta con una nota.</td></tr>
+      <tr><td>GET</td><td>/api/operaciones/turnos/:id/acta</td><td>Datos del acta imprimible.</td></tr>
+      <tr><td>POST</td><td>/api/operaciones/autorizaciones</td><td>Validar las credenciales del supervisor para una excepción.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="appendix"
+         data-num="D"
+         data-title="Buenas prácticas y checklist"
+         data-summary="Listas de verificación para la apertura, la entrega y el cierre del turno, el mantenimiento, la seguridad del PIN y la convivencia con GM Citytv."
+         data-highlights="Apertura|Entrega|Cierre|Mantenimiento|PIN|GM Citytv">
+
+  <h2>Apertura del turno</h2>
+  <p class="lead">Una apertura ordenada evita la mayor parte de los cierres vencidos. Estas comprobaciones toman pocos minutos y dejan el turno en condiciones de operar.</p>
+  <ul class="bullets">
+    <li>Ingrese con su usuario de almacén y confirme que el indicador de tiempo real esté activo.</li>
+    <li>Revise las actas por recibir y reciba el turno antes de crear entregas nuevas. La recepción es obligatoria: el sistema no deja continuar hasta recibir todas las actas pendientes.</li>
+    <li>Consulte los pendientes críticos y vencidos, y defina el orden de atención del día.</li>
+    <li>Revise los requerimientos aprobados o agendados de la semana para prever la carga de equipos.</li>
+    <li>Verifique que los equipos que va a entregar estén activos, sin custodia y con su reserva vigente.</li>
+  </ul>
+
+  <h2>Entrega del turno</h2>
+  <ul class="bullets">
+    <li>Entregue el turno antes de la hora de recordatorio, no al final de la jornada.</li>
+    <li>Escriba una nota por ítem que explique qué debe hacer quien recibe, no solo qué falta.</li>
+    <li>No excluya ítems para “limpiar” el acta: la exclusión exige justificación y no libera la responsabilidad.</li>
+    <li>Use las observaciones generales para acuerdos, autorizaciones pendientes y novedades del día.</li>
+    <li>Imprima y firme el acta al momento de la entrega, y confirme que quien recibe la haya recibido en el sistema.</li>
+  </ul>
+
+  <h2>Entrega de equipos</h2>
+  <ul class="bullets">
+    <li>Verifique que la Assignment tenga los equipos y el trabajador correctos antes de confirmar.</li>
+    <li>Registre los <b>adicionales no inventariables</b> uno por uno, con cantidad y descripción si la necesita.</li>
+    <li>Recuerde que los adicionales no se devuelven, no se reservan y no aparecen en el cierre.</li>
+    <li>Confirme la entrega solo después de revisar equipos y adicionales con el trabajador.</li>
+  </ul>
+
+  <h2>Cierre del turno</h2>
+  <ul class="bullets">
+    <li>Confirme que no queden actas abiertas a su nombre ni pendientes sin responsable.</li>
+    <li>Cierre o justifique lo que quedó en espera; una pausa sin motivo escrito no protege el mantenimiento.</li>
+    <li>Revise el contador de pendientes de la barra superior y el tablero antes de salir.</li>
+    <li>Deje registro de las novedades ocurridas, aunque el equipo ya esté disponible.</li>
+  </ul>
+
+  <h2>Mantenimiento</h2>
+  <ul class="bullets">
+    <li>Inicie el mantenimiento solo desde Maintenance; el cambio de estado genérico no lo permite.</li>
+    <li>Registre un paso por cada avance real, con su porcentaje, para que el progreso refleje el trabajo.</li>
+    <li>Justifique la pausa cuando espere un repuesto o una aprobación, y vuelva a justificarla si la espera continúa.</li>
+    <li>Adjunte las evidencias en el paso correspondiente y cierre el seguimiento con una nota clara.</li>
+  </ul>
+
+  <h2>Seguridad del PIN y de la sesión</h2>
+  <ul class="bullets">
+    <li>No comparta su contraseña ni autorice excepciones por otra persona: la autorización queda firmada con nombre y motivo.</li>
+    <li>No anote el PIN del trabajador en papeles visibles ni lo dicté en voz alta frente a terceros.</li>
+    <li>Recuerde que el PIN inicial es 0000 y que debe cambiarse desde la ficha del trabajador en GM Citytv.</li>
+    <li>Cierre la sesión al terminar el turno, sobre todo en equipos compartidos.</li>
+    <li>Después de cinco intentos fallidos, reinicie la verificación desde el detalle; no insista con datos dudosos.</li>
+  </ul>
+
+  <h2>Convivencia con GM Citytv</h2>
+  <ul class="bullets">
+    <li>Aprobación y programación se gestionan en GM Citytv; la entrega y el cierre de equipos, en GM-Activos.</li>
+    <li>El inventario es la fuente única de verdad: no cree equipos en otros sistemas ni duplique placas.</li>
+    <li>El chat y las novedades son canales compartidos: use un lenguaje claro y no divulgue información reservada.</li>
+    <li>Si un origin tiene custodia activa, no se puede editar, rechazar ni eliminar en GM Citytv hasta cerrar la Assignment.</li>
+    <li>Si un origin se elimina o cambia en GM Citytv, verifique que las reservas se hayan liberado y que las Assignments entregadas sigan intactas. La historia no se borra.</li>
+    <li>Ante una duda sobre estados o permisos, consulte este manual antes de forzar una operación.</li>
+  </ul>
+</section>
+
+<section class="appendix"
+         data-num="E"
+         data-title="Control de versiones y fuentes"
+         data-summary="Historial de versiones del manual y documentación técnica que sirvió de base para su elaboración."
+         data-highlights="Versiones|Fuentes documentales|Capturas|Entorno de pruebas">
+
+  <h2>Control de versiones</h2>
+  <p class="lead">Este manual se actualiza junto con el sistema. La tabla registra las ediciones publicadas y los cambios principales de cada una.</p>
+  <table class="grid" data-caption="Versiones del manual, fecha y cambios principales.">
+    <thead>
+      <tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1.0</td><td>Diciembre de 2026</td><td>Primera edición completa: capítulos de acceso, dashboard, inventario, catálogos, mantenimiento, Assignments, casos especiales, Operaciones, planner de consulta, herramientas y solución de problemas, con sus apéndices.</td></tr>
+      <tr><td>1.1</td><td>Diciembre de 2026</td><td>Se agrega la autoría del manual y la directriz de actualización continua (D-044): cada cambio funcional o visual del sistema se refleja en el manual antes de cerrar la tarea.</td></tr>
+      <tr><td>1.2</td><td>Diciembre de 2026</td><td>Se unifica el rol del almacén: solo existe <b>Almacenista</b>. Se elimina la variante mal escrita de GM-Activos, GM Citytv, la API, los datos y este manual (D-045).</td></tr>
+      <tr><td>1.3</td><td>Diciembre de 2026</td><td>El modal <b>Confirmar entrega</b> de Assignments muestra la imagen, la placa y la descripción de cada equipo, y resalta con la etiqueta <b>Adicional</b> los equipos agregados después de la solicitud (D-044).</td></tr>
+      <tr><td>1.4</td><td>Diciembre de 2026</td><td>La recepción del turno es obligatoria: al iniciar sesión, un almacenista con actas pendientes queda bloqueado hasta recibirlas, con el resumen de la entrega, casilla de revisión y observaciones de recepción. Se actualiza la regla R6 y la solución de problemas.</td></tr>
+      <tr><td>1.5</td><td>Diciembre de 2026</td><td>Se documenta qué ocurre cuando un Programmer o Requirement se elimina o modifica en GM Citytv: bloqueo con equipos entregados, liberación de reservas, conservación de Assignments y casos, y reapertura solo por cambios logísticos.</td></tr>
+      <tr><td>1.6</td><td>Diciembre de 2026</td><td>Se agregan los <b>adicionales no inventariables</b> a la entrega de una Assignment: insumos o materiales con cantidad y descripción opcional, que no se reservan, no se devuelven y no generan mantenimiento. Se actualizan el capítulo 8, el glosario y la solución de problemas.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Fuentes documentales</h2>
+  <p>El contenido se elaboró a partir de la documentación técnica del proyecto y de la lectura del código fuente de la aplicación. Cuando un documento y el código discrepaban, se tomó como referencia el comportamiento implementado.</p>
+  <table class="grid" data-caption="Documentos y archivos que sirvieron de fuente para el manual.">
+    <thead>
+      <tr><th>Fuente</th><th>Qué aportó</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>README del proyecto</td><td>Alcance general, requisitos, instalación, roles, scripts y notas de integración con GM Citytv.</td></tr>
+      <tr><td>docs/INVENTARIO.md</td><td>Campos del equipo, estados, catálogos, imágenes y descripciones heredadas, reservas, mantenimiento y endpoints.</td></tr>
+      <tr><td>docs/ASSIGNMENTS.md</td><td>Flujo de carga y cierre, formas de aceptación, estados, equipos adicionales, relevo de turno y aviso de aprobación.</td></tr>
+      <tr><td>docs/OPERACIONES.md</td><td>Vencimientos, severidades, reglas R1 a R7, flujo de entrega, API, variables de entorno y tiempo real.</td></tr>
+      <tr><td>docs/DASHBOARD.md</td><td>Secciones del tablero de inicio, fuentes de datos y cálculos.</td></tr>
+      <tr><td>docs/MAINPLANNER.md</td><td>Alcance del planner de consulta, variantes, actualización y limitaciones.</td></tr>
+      <tr><td>Código fuente de la aplicación</td><td>Textos de pantalla, validaciones, mensajes de error, límites de adjuntos y comportamiento de los recordatorios.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Autoría</h2>
+  <p>Este manual fue elaborado por <b>David Alexander Bustos Solano</b>, Ingeniero de sistemas, como parte del desarrollo y la documentación de GM-Activos y de su integración con GM Citytv.</p>
+  <table class="grid" data-caption="Autoría del manual.">
+    <thead>
+      <tr><th>Campo</th><th>Detalle</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Autor</td><td>David Alexander Bustos Solano</td></tr>
+      <tr><td>Profesión</td><td>Ingeniero de sistemas</td></tr>
+      <tr><td>Aporte</td><td>Diseño y desarrollo de GM-Activos, capturas del sistema y redacción de este manual.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Actualización y mantenimiento</h2>
+  <p>Este manual se mantiene junto con el sistema: es parte del entregable y no una fotografía fija. Cada cambio funcional o visual de GM-Activos se documenta aquí antes de dar la tarea por terminada. La regla es explícita: quien cambia una pantalla, un texto, un flujo o una regla, actualiza el capítulo afectado y regenera el PDF.</p>
+  <ul class="bullets">
+    <li><b>Pantalla, flujo o modal nuevo:</b> se documenta en el capítulo de su módulo y se agrega la captura correspondiente.</li>
+    <li><b>Cambio de textos visibles:</b> se corrigen los capítulos que citan esos rótulos y la tabla de mensajes del capítulo 14.</li>
+    <li><b>Regla, validación, estado o bloqueo:</b> se actualiza el capítulo del módulo, la tabla de reglas y el capítulo 14.</li>
+    <li><b>Roles, rutas o permisos:</b> se actualizan el capítulo 2 y el apéndice B.</li>
+    <li><b>Colecciones, campos o endpoints:</b> se actualiza el apéndice C.</li>
+    <li><b>Aceptación, PIN o nómina:</b> se revisan el capítulo 9 y las capturas del flujo de aceptación.</li>
+  </ul>
+  <p>El procedimiento técnico (editar el capítulo, recapturar, validar, generar el PDF y subir la versión) está documentado en el archivo <b>docs/manual/README.md</b> del proyecto. Cada edición se registra en la tabla de control de versiones de este apéndice y, cuando cambia una regla del producto, se agrega la decisión correspondiente en el contexto del ecosistema.</p>
+  <aside class="callout callout--note"><b>Regla D-044</b> El manual de usuario de GM-Activos es parte del entregable del sistema. Ninguna tarea que cambie la aplicación se considera terminada si el manual no refleja el cambio.</aside>
+
+  <h2>Sobre las capturas</h2>
+  <p>Las capturas que ilustran este manual se tomaron en un entorno de pruebas con datos de ejemplo. Por ese motivo, los nombres de personas, placas, códigos y cantidades no corresponden a registros reales de producción. Los colores, la disposición de las pantallas y los textos de los botones sí corresponden a la versión documentada.</p>
+  <aside class="callout callout--note"><b>Nota</b> Si una pantalla no coincide exactamente con la captura, verifique primero la versión desplegada. Las diferencias de datos son esperables; las diferencias de funciones deben reportarse para actualizar el manual.</aside>
+</section>

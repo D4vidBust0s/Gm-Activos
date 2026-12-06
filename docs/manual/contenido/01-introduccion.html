@@ -1,0 +1,99 @@
+<section class="chapter" data-num="1" data-part="I" data-title="Introducción a GM-Activos" data-summary="Qué es GM-Activos, cómo se relaciona con GM Citytv, por qué el inventario es la fuente única de verdad y cómo se distinguen un Programmer, un Requirement, una reserva y una Assignment." data-highlights="Inventario compartido|Reserva y custodia|Módulos|Roles|Ciclo de entrega">
+  <h2>Para qué sirve este manual</h2>
+  <p class="lead">Este capítulo explica qué es GM-Activos, de dónde vienen los equipos que administra y por qué el inventario se concentra en una sola aplicación. Antes de usar cualquier pantalla conviene tener claros tres conceptos que se repiten en el manual: requerimiento, reserva y custodia.</p>
+
+  <h2>Qué es GM-Activos y cómo se relaciona con GM Citytv</h2>
+  <p>GM-Activos es el sistema de gestión de equipos e inventario del canal. Nació como el hermano menor de GM Citytv: comparte la misma tecnología, el mismo diseño de shell —barra lateral, barra superior y cintillo de novedades— y la misma API corporativa, pero tiene identidad visual propia y un alcance distinto. GM Citytv administra personal, nómina, programación y requerimientos; GM-Activos administra los equipos físicos que hacen posible esa programación.</p>
+  <p>La relación entre ambos sistemas es de cooperación, no de duplicidad. Un gestor crea un <b>Programmer</b> o un <b>Requirement</b> en GM Citytv con personal, fechas y equipos solicitados. GM-Activos recibe esa información, verifica qué equipos están disponibles, registra la entrega al trabajador y controla la devolución. Dicho de forma simple: GM Citytv decide «qué» se necesita; GM-Activos decide «con qué» se cumple y deja constancia de quién lo tiene.</p>
+  <p>Ambos sistemas comparten la base de datos y el servidor de eventos. Un cambio de estado en GM-Activos se refleja casi de inmediato en los selectores de GM Citytv, y una aprobación en GM Citytv aparece como aviso dentro de GM-Activos. No hay sincronización manual.</p>
+
+  <h2>El inventario como fuente única de verdad</h2>
+  <p>El inventario es la fuente única de verdad de los equipos del canal. La placa, la categoría, la subcategoría, la ubicación, el estado, la hoja de vida, las observaciones y las restricciones se consultan en GM-Activos y en ningún otro lugar. Si un dato no está registrado allí, el sistema no lo conoce y no lo puede ofrecer.</p>
+  <h3 class="sub">Qué guarda la ficha de un equipo</h3>
+  <ul class="bullets">
+    <li><b>Placa.</b> Identificador único del equipo; se escribe o se escanea con lector de código de barras y el sistema verifica en vivo que no exista.</li>
+    <li><b>Categoría y subcategoría.</b> La subcategoría solo existe dentro de una categoría y es obligatoria cuando la categoría tiene subcategorías activas.</li>
+    <li><b>Estado.</b> Se guarda como Activo o Inactivo, con motivo Mantenimiento, Protegido, Baja o Novedad cuando corresponde.</li>
+    <li><b>Ubicación.</b> Indica dónde está el equipo y se administra desde los catálogos.</li>
+    <li><b>Hoja de vida.</b> Historial que solo crece: nunca se borra ni se reescribe.</li>
+    <li><b>Imagen y descripción.</b> Se heredan de la subcategoría o de la categoría, en ese orden.</li>
+    <li><b>Observaciones y restricciones.</b> Registran autor y fecha; las restricciones se avisan al solicitar o al asignar el equipo.</li>
+  </ul>
+  <p>Dos decisiones explican la confiabilidad del inventario. La imagen y la descripción viven en el catálogo, de modo que corregir una subcategoría actualiza a todos sus equipos y no quedan fichas con textos contradictorios. Y la hoja de vida es acumulativa, así que un cambio de estado nunca borra la historia anterior.</p>
+  <p>Cuando el inventario y la realidad física no coinciden, manda la realidad física. El sistema no adivina: el almacenista ajusta el estado, registra la observación y la hoja de vida conserva el rastro, lo que permite auditar después por qué un equipo no estaba disponible.</p>
+
+  <h2>Programmer, Requirement, reserva y Assignment</h2>
+  <p>En el lenguaje diario se suele decir «requerimiento» para todo. En el sistema hay cuatro cosas distintas, y cada una se crea en un momento diferente y bloquea el inventario de una forma diferente.</p>
+  <ul class="bullets">
+    <li><b>Programmer.</b> Bloque de programación del canal: un programa, una franja y un equipo de trabajo. Se aprueba o se agenda en GM Citytv.</li>
+    <li><b>Requirement.</b> Solicitud de recursos ligada a una producción puntual. También se aprueba o se agenda en GM Citytv y también puede pedir equipos.</li>
+    <li><b>Reserva.</b> Apartado de una placa concreta para una franja concreta, que se crea al aprobar el Programmer o el Requirement.</li>
+    <li><b>Assignment.</b> Custodia: la entrega real de uno o varios equipos a un trabajador de nómina, con aceptación y cierre.</li>
+  </ul>
+  <p>La reserva siempre es de una placa y una franja determinadas. Su función es evitar que dos producciones reclamen el mismo equipo a la misma hora, pero no significa que el trabajador tenga el equipo en la mano: solo lo aparta para esa franja. La custodia es el paso siguiente y es mucho más fuerte, porque bloquea el equipo hasta que un almacenista lo reciba de vuelta.</p>
+  <table class="grid" data-caption="Diferencias entre una reserva y una custodia (Assignment).">
+    <thead>
+      <tr><th>Aspecto</th><th>Reserva</th><th>Custodia (Assignment)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Qué bloquea</td><td>Una placa en una franja de fecha y hora</td><td>El equipo completo, sin importar la fecha</td></tr>
+      <tr><td>Quién la crea</td><td>GM Citytv, al aprobar o agendar</td><td>El almacenista, desde Assignments</td></tr>
+      <tr><td>Trabajador</td><td>No interviene</td><td>Queda vinculado y firma la aceptación</td></tr>
+      <tr><td>Cómo termina</td><td>Se libera al rechazar, reabrir por cambios logísticos o eliminar el origin</td><td>Se cierra con revisión física de los equipos</td></tr>
+      <tr><td>Qué impide</td><td>Aprobar el mismo equipo dos veces en franjas cruzadas</td><td>Reservarlo en otro origin y cambiar su estado</td></tr>
+    </tbody>
+  </table>
+  <p>La consecuencia práctica es deliberada. Un equipo con custodia activa no se puede reservar en otro Programmer o Requirement aunque las fechas no se crucen; el origin no se puede editar, rechazar, eliminar ni cambiar de trabajador; y el equipo no se puede inactivar ni enviar a mantenimiento. Primero se cierra la custodia, después se mueve el equipo.</p>
+  <aside class="callout callout--note"><b>Nota</b> En la interfaz, el cierre de la custodia se llama <b>Cerrar</b>. Las rutas y los campos internos conservan el nombre «descargar» y «descarga», heredado de las primeras versiones.</aside>
+
+  <h2>El ciclo completo de una entrega de equipos</h2>
+  <p>El recorrido de una entrega tiene siempre las mismas estaciones. Conocerlo permite ubicar en qué punto está un equipo cuando alguien pregunta por él.</p>
+  <ol class="steps">
+    <li><b>Se aprueba el origin.</b> Un gestor aprueba o agenda el Programmer o el Requirement en GM Citytv con personal y equipos; en ese momento se crean las reservas.</li>
+    <li><b>Llega el aviso al almacén.</b> GM-Activos muestra el código, la fecha, el horario, el personal y los equipos solicitados, con acceso directo a preparar la entrega.</li>
+    <li><b>Se crea la Assignment.</b> En <b>Assignments → New</b> el almacenista elige el origin, el trabajador y los equipos reservados sin custodia.</li>
+    <li><b>Se agregan equipos si hacen falta.</b> Los equipos no solicitados se suman antes o después de aceptar; el origin recibe la línea como equipo adicional y un registro en su historial.</li>
+    <li><b>Se confirma la entrega.</b> El trabajador revisa físicamente los equipos y la recepción se registra a nombre del almacenista o con su cédula y su PIN.</li>
+    <li><b>Se cierra la custodia.</b> Un almacenista revisa todos los equipos y registra el cierre sin novedad o con novedad. No existe cierre parcial.</li>
+    <li><b>El inventario vuelve a circular.</b> Sin novedad, el equipo queda Activo y Disponible; con novedad pasa a Mantenimiento con seguimiento o a un caso especial.</li>
+  </ol>
+  <p>El resultado esperado es que ningún equipo quede bloqueado sin responsable. Por eso el sistema calcula vencimientos, asigna un responsable a cada pendiente y permite entregar el turno con un acta. Si algo falla, el síntoma habitual es que el origin no aparece en <b>New</b> —porque no está aprobado o ya tiene custodia— o que falta una placa, porque está reservada en otro origin o su estado no es Activo.</p>
+
+  <h2>Módulos del sistema</h2>
+  <p>El menú lateral agrupa los módulos por tipo de trabajo. El home es un tablero operativo, no un menú de accesos: responde qué requerimientos vienen, cómo van los cierres y qué pendientes frenan la operación.</p>
+  <ul class="bullets">
+    <li><b>Equipment.</b> Reúne <b>Inventory</b> con todos los estados, <b>New Equipment</b> para dar de alta y <b>Catalogs</b> para categorías, subcategorías y ubicaciones.</li>
+    <li><b>Maintenance.</b> Contiene <b>Activos</b>, con la bitácora y la línea de tiempo del mantenimiento en curso, y <b>Monitoring</b>, con los seguimientos pendientes.</li>
+    <li><b>Assignments.</b> Contiene <b>Current</b> con las custodias vigentes, <b>New</b> para entregar equipos y <b>Cases</b> para los casos especiales.</li>
+    <li><b>Operaciones.</b> Concentra <b>Mi turno</b>, el tablero de pendientes con vencimientos, el historial y el acta imprimible de entrega de turno.</li>
+    <li><b>Tools.</b> Agrupa las notas personales, en <b>Tasks</b>, y el chat corporativo, en <b>Chat</b>.</li>
+    <li><b>Main Planner y Main Planner +.</b> Copia de consulta del planner de GM Citytv, fijada al día actual y sin acciones de escritura.</li>
+  </ul>
+
+  <h2>Roles y acceso</h2>
+  <p>GM-Activos es el sistema del almacén. Esa definición no es un detalle técnico: explica por qué el acceso es tan cerrado y por qué el login rechaza a quien no pertenece al área, aunque sus credenciales sean válidas en GM Citytv.</p>
+  <table class="grid" data-caption="Roles, alcance y acceso a GM-Activos.">
+    <thead>
+      <tr><th>Rol</th><th>Alcance en el sistema</th><th>Acceso</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Almacenista</td><td>Todo GM-Activos: inventario, mantenimiento, entregas, operaciones, notas y chat</td><td>Permitido</td></tr>
+      <tr><td>Administrador o gestor</td><td>Administración de personal y programación en GM Citytv</td><td>Rechazado con un mensaje explicativo</td></tr>
+    </tbody>
+  </table>
+  <p>El almacenista es el único que crea entregas, confirma recepciones, agrega equipos, cierra custodias y entrega el turno. Los roles gestores de GM Citytv ya no tienen acceso: el sistema valida el rol después de autenticar y, si no es del almacén, no guarda la sesión.</p>
+  <aside class="callout callout--note"><b>Nota</b> Solo existe la grafía <b>Almacenista</b>. Las variantes heredadas de registros anteriores se corrigieron en la base de datos y ya no se aceptan en el registro, la sesión ni la API. Versiones anteriores describían además un acceso parcial para administradores y gestores, hoy eliminado.</aside>
+
+  <h2>Lo que el sistema no hace</h2>
+  <p>Tan importante como saber qué ofrece el sistema es saber dónde termina su alcance. Estas ausencias son decisiones de diseño, no fallas:</p>
+  <ul class="bullets">
+    <li><b>No tiene aplicación móvil.</b> La aceptación desde el teléfono del trabajador aparece visible pero deshabilitada; todavía no registra aceptaciones.</li>
+    <li><b>No factura ni liquida costos.</b> No se registran costos de mantenimiento ni valores por uso del equipo.</li>
+    <li><b>No crea usuarios propios.</b> El login es el mismo de la API corporativa y las cuentas se administran desde GM Citytv.</li>
+    <li><b>No envía mensajes por WhatsApp</b> ni notificaciones push a dispositivos.</li>
+    <li><b>No cierra ni anula de forma automática.</b> El acta de turno transfiere responsabilidad, pero el cierre siempre lo hace una persona.</li>
+    <li><b>No permite cargar imágenes por equipo.</b> La imagen es genérica por categoría o subcategoría.</li>
+    <li><b>No edita el rol desde el perfil.</b> El rol se muestra, pero se administra desde el sistema central.</li>
+  </ul>
+  <aside class="callout callout--warning"><b>Importante</b> No prometa a los usuarios funciones que aún no existen. La aceptación por app móvil, las notificaciones push y la mensajería por WhatsApp están previstas, pero no disponibles en esta versión.</aside>
+</section>

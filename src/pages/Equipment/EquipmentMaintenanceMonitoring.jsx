@@ -8,6 +8,7 @@ import { FiActivity, FiRefreshCw, FiSearch } from "react-icons/fi";
 import BaseOperations2 from "../../Components/Body-Section/Bases/BaseOperations2";
 import { equipmentApi, imagenEquipoSrc } from "../../api/equipment";
 import { useRealtimeEvent } from "../../hooks/useRealtimeEvent";
+import SeverityBadge from "../../Components/Operaciones/SeverityBadge";
 import {
   formatearFechaHora,
 } from "../../utils/equipmentView";
@@ -60,6 +61,16 @@ function MonitoringCard({ seguimiento, onChanged, onClose }) {  const [nota, set
             <span className="equipment-status equipment-status--mantenimiento">
               Seguimiento pendiente
             </span>
+            {seguimiento.operacionSeguimiento && (
+              <SeverityBadge
+                item={{
+                  severidad: seguimiento.operacionSeguimiento.severidad,
+                  venceEn: seguimiento.operacionSeguimiento.venceEn,
+                  horasVencidas: seguimiento.operacionSeguimiento.horasVencidas,
+                }}
+                mostrarVencimiento
+              />
+            )}
           </div>
           <p>{seguimiento.descripcion}</p>
           <small>
@@ -172,6 +183,11 @@ MonitoringCard.propTypes = {
     progreso: PropTypes.number,
     seguimiento: PropTypes.shape({
       anotaciones: PropTypes.array,
+    }),
+    operacionSeguimiento: PropTypes.shape({
+      severidad: PropTypes.string,
+      venceEn: PropTypes.string,
+      horasVencidas: PropTypes.number,
     }),
   }).isRequired,
   onChanged: PropTypes.func.isRequired,

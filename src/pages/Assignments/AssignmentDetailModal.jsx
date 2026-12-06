@@ -2,12 +2,21 @@ import { useCallback, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import Swal from "sweetalert2";
 import { toast } from "react-hot-toast";
-import { FiCheck, FiDownload, FiRefreshCw, FiX } from "react-icons/fi";
+import {
+  FiCheck,
+  FiCheckCircle,
+  FiPlusCircle,
+  FiRefreshCw,
+  FiX,
+} from "react-icons/fi";
 
 import { assignmentsApi } from "../../api/assignments";
+import AssignmentAdicionales from "./AssignmentAdicionales";
+import AssignmentEquipmentCard from "./AssignmentEquipmentCard";
 import {
   claseEstadoAssignment,
   etiquetaEstadoAssignment,
+  etiquetaMetodoAceptacion,
   formatearFechaHoraAssignment,
   formatearOrigen,
   pluralizar,
@@ -20,6 +29,7 @@ export default function AssignmentDetailModal({
   onChanged,
   onAccept,
   onDownload,
+  onAddEquipment,
 }) {
   const [assignment, setAssignment] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -48,7 +58,7 @@ export default function AssignmentDetailModal({
     const confirmacion = await Swal.fire({
       icon: "question",
       title: "¿Reiniciar intentos?",
-      text: "El trabajador podrá volver a ingresar el código de aprobación.",
+      text: "El trabajador podrá volver a ingresar su cédula y PIN.",
       showCancelButton: true,
       confirmButtonText: "Sí, reiniciar",
       cancelButtonText: "Cancelar",
@@ -113,6 +123,10 @@ export default function AssignmentDetailModal({
                 </span>
                 <span>
                   {pluralizar(assignment.equipos?.length ?? 0, "equipo", "equipos")}
+                  {Array.isArray(assignment.adicionales) &&
+                  assignment.adicionales.length > 0
+                    ? ` · ${assignment.adicionales.length} adicionales`
+                    : ""}
                 </span>
                 <span>Creada: {formatearFechaHoraAssignment(assignment.creadaEn)}</span>
               </div>
@@ -143,34 +157,23 @@ export default function AssignmentDetailModal({
                 <h4>Equipos</h4>
                 <div className="assignment-equipment-list">
                   {(assignment.equipos ?? []).map((equipo) => (
-                    <article
-                      className="assignment-equipment-row assignment-equipment-row--compact"
+                    <AssignmentEquipmentCard
                       key={equipo.id || equipo.equipoId}
-                    >
-                      <div>
-                        <strong>{equipo.placa || "Equipo"}</strong>
-                        <p>{equipo.descripcion || equipo.categoria || ""}</p>
-                      </div>
-                      <span className="assignment-chip">{equipo.estado}</span>
-                      {equipo.resultadoDescarga && (
-                        <span
-                          className={`assignment-chip${
-                            equipo.resultadoDescarga === "Con novedad"
-                              ? " assignment-chip--warning"
-                              : ""
-                          }`}
-                        >
-                          {equipo.resultadoDescarga}
-                        </span>
-                      )}
-                      {equipo.accionNovedad && (
-                        <span className="assignment-chip">
-                          {equipo.accionNovedad}
-                        </span>
-                      )}
-                    </article>
+                      equipo={equipo}
+                    />
                   ))}
                 </div>
+              </section>
+
+              <section className="assignment-section">
+                <h4>Adicionales no inventariables</h4>
+                <AssignmentAdicionales
+                  assignment={assignment}
+                  onChanged={() => {
+                    cargar();
+                    onChanged?.();
+                  }}
+                />
               </section>
 
               <section className="assignment-section">
@@ -178,10 +181,16 @@ export default function AssignmentDetailModal({
                 <div className="assignment-detail-grid">
                   <span>
                     <small>Método</small>
-                    {assignment.aceptacion?.metodo || "temporal"}{" "}
-                    <span className="assignment-tag assignment-tag--temporal">
-                      TEMPORAL
-                    </span>
+                    {assignment.aceptacion?.estado === "Aceptada"
+                      ? etiquetaMetodoAceptacion(
+                          assignment.aceptacion?.metodo
+                        )
+                      : "Por definir"}{" "}
+                    {assignment.aceptacion?.metodo === "temporal" && (
+                      <span className="assignment-tag assignment-tag--temporal">
+                        TEMPORAL
+                      </span>
+                    )}
                   </span>
                   <span>
                     <small>Estado</small>
@@ -191,6 +200,19 @@ export default function AssignmentDetailModal({
                     <small>Registrada por</small>
                     {assignment.aceptacion?.registradaPor || "—"}
                   </span>
+                  {assignment.aceptacion?.metodo === "cedula_pin" &&
+                    assignment.aceptacion?.capturadaPor && (
+                      <span>
+                        <small>Capturada por</small>
+                        {assignment.aceptacion.capturadaPor}
+                      </span>
+                    )}
+                  {assignment.aceptacion?.cedulaVerificada && (
+                    <span>
+                      <small>Cédula verificada</small>
+                      Sí
+                    </span>
+                  )}
                   <span>
                     <small>Fecha</small>
                     {formatearFechaHoraAssignment(
@@ -217,7 +239,7 @@ export default function AssignmentDetailModal({
 
               {assignment.descarga?.realizadaEn && (
                 <section className="assignment-section">
-                  <h4>Descarga</h4>
+                  <h4>Cierre</h4>
                   <div className="assignment-detail-grid">
                     <span>
                       <small>Resultado</small>
@@ -304,13 +326,24 @@ export default function AssignmentDetailModal({
             </button>
           )}
 
+          {(assignment?.estado === "Pendiente" ||
+            assignment?.estado === "Activa") && (
+            <button
+              type="button"
+              className="equipment-btn equipment-btn--ghost"
+              onClick={() => onAddEquipment?.(assignment)}
+            >
+              <FiPlusCircle /> Agregar equipos
+            </button>
+          )}
+
           {assignment?.estado === "Activa" && (
             <button
               type="button"
               className="equipment-btn"
               onClick={() => onDownload?.(assignment)}
             >
-              <FiDownload /> Descargar
+              <FiCheckCircle /> Cerrar Assignment
             </button>
           )}
         </footer>
@@ -325,4 +358,5 @@ AssignmentDetailModal.propTypes = {
   onChanged: PropTypes.func,
   onAccept: PropTypes.func,
   onDownload: PropTypes.func,
+  onAddEquipment: PropTypes.func,
 };

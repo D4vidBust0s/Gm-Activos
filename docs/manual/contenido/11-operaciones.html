@@ -1,0 +1,186 @@
+<section class="chapter"
+         data-num="11"
+         data-part="IV"
+         data-title="Operaciones y entrega de turno"
+         data-summary="Cómo controlar los cierres vencidos, entregar el turno con acta y recibir la responsabilidad de los pendientes."
+         data-highlights="Vencimientos y SLA|Severidades|Reglas R1 a R7|Mi turno|Entregar turno|Recibir turno|Recepción obligatoria|Pendientes|Historial|Override de supervisor">
+
+  <h2>Para qué sirve el módulo Operaciones</h2>
+  <p class="lead">Operaciones existe para que el inventario no se detenga y, al mismo tiempo, ningún cierre quede vencido y sin responsable. Un almacenista puede despachar varios Programmers y Requirements al mismo tiempo, pero el sistema vigila que cada equipo bloqueado tenga un vencimiento, una severidad y un nombre al que responder.</p>
+  <p>Un equipo deja de estar disponible por dos motivos concretos: tiene una Assignment activa, es decir, una custodia registrada en el campo de custodia activa del equipo, o tiene un mantenimiento en proceso, con el equipo inactivo y motivo Mantenimiento. En ambos casos el equipo queda fuera de los selectores de disponibilidad de GM Citytv y no puede reservarse en otro requerimiento, así que un cierre olvidado se convierte en un equipo que nadie puede usar. La custodia se libera al cerrar la Assignment o anular una custodia pendiente; el mantenimiento, al finalizarlo desde Maintenance.</p>
+  <p>Antes de este módulo el tablero mostraba totales, pero no la antigüedad ni la consecuencia de dejar un cierre abierto. Ahora cada pendiente tiene un vencimiento calculado, una severidad visible y un responsable, y la pieza central es el <b>acta de entrega de turno</b>: quien sale deja por escrito lo que queda abierto y sus observaciones, y quien entra hereda la responsabilidad y puede cerrarlo. El acta no cierra nada por sí sola; solo transfiere la responsabilidad con trazabilidad.</p>
+
+  <h2>Vencimientos y acuerdo de servicio</h2>
+  <p>Cada pendiente recibe un vencimiento calculado. La fecha del evento se interpreta como fecha calendario en la zona de referencia del sistema, America/Bogota. El vencimiento es el <b>fin de ese día más las horas indicadas</b> para cada tipo; cuando el pendiente no tiene fecha de evento registrada, se usa una ventana fija contada desde su creación. Este cálculo es la base de todo el tablero: la severidad, el orden de la lista y los bloqueos dependen de él.</p>
+
+  <table class="grid" data-caption="Vencimientos por tipo de pendiente, momento en que se vuelven críticos y acción esperada.">
+    <thead>
+      <tr><th>Tipo</th><th>Inicio del conteo</th><th>Vence</th><th>Crítico</th><th>Acción esperada</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Custodia pendiente</td><td>Fecha del origen</td><td>Fin del día + 2 h</td><td>+ 24 h</td><td>Confirmar la entrega o anular la custodia.</td></tr>
+      <tr><td>Custodia activa</td><td>Fecha del origen</td><td>Fin del día + 12 h</td><td>+ 24 h</td><td>Cerrar la Assignment con revisión física.</td></tr>
+      <tr><td>Mantenimiento en proceso</td><td>Fecha de inicio</td><td>+ 5 días</td><td>+ 2 días o 48 h sin avance</td><td>Registrar un paso, justificar la pausa o finalizar.</td></tr>
+      <tr><td>Seguimiento pendiente</td><td>Inicio del seguimiento</td><td>+ 3 días</td><td>+ 2 días</td><td>Cerrar el seguimiento con su nota.</td></tr>
+      <tr><td>Caso especial</td><td>Fecha de reporte</td><td>+ 7 días</td><td>+ 3 días</td><td>Cerrar el caso o resolver la novedad vinculada.</td></tr>
+    </tbody>
+  </table>
+
+  <p>El sistema clasifica cada pendiente en una de cuatro severidades. La severidad no es una etiqueta decorativa: define el orden del tablero, el color del indicador, el conteo de críticas del tablero superior y el texto que se exige en el acta.</p>
+
+  <table class="grid" data-caption="Severidades de un pendiente y lo que significan para el almacenista.">
+    <thead>
+      <tr><th>Severidad</th><th>Significado</th><th>Qué implica</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>En tiempo</td><td>Falta más de lo previsto para el vencimiento.</td><td>Se atiende en el orden normal de trabajo.</td></tr>
+      <tr><td>Por vencer</td><td>Faltan cuatro horas o menos para el vencimiento.</td><td>Conviene resolverlo antes de terminar el turno.</td></tr>
+      <tr><td>Vencida</td><td>La fecha de vencimiento ya pasó.</td><td>Cuenta para el bloqueo del trabajador y para la carga del almacenista.</td></tr>
+      <tr><td>Crítica</td><td>Pasó el margen adicional definido para el tipo.</td><td>Se destaca en el tablero y exige nota obligatoria en el acta.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout callout--note"><b>Nota</b> Un mantenimiento vencido no está necesariamente estancado. Si tiene un paso registrado o una pausa justificada en las últimas 48 horas, sigue vencido, pero no se marca como estancado.</aside>
+
+  <h2>Las siete reglas y su efecto</h2>
+  <p>Las reglas operativas convierten los vencimientos en consecuencias concretas. Algunas solo advierten y otras bloquean; conocer la diferencia evita intentos fallidos y explicaciones innecesarias al usuario final.</p>
+
+  <table class="grid" data-caption="Reglas operativas, condición que las activa y efecto sobre la operación.">
+    <thead>
+      <tr><th>Regla</th><th>Condición</th><th>Efecto</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>R1 · Trabajador</b></td><td>El trabajador tiene una custodia pendiente o activa vencida.</td><td>Se rechaza con error 409 y código CIERRES_PENDIENTES al crear una Assignment o al agregar equipos para él. Un supervisor puede autorizar la excepción.</td></tr>
+      <tr><td><b>R2 · Carga</b></td><td>El almacenista alcanza o supera el umbral de frentes abiertos, o tiene al menos un pendiente crítico.</td><td>Solo aviso: sugiere entregar el turno con observaciones. Nunca bloquea.</td></tr>
+      <tr><td><b>R3 · Trabajo en proceso</b></td><td>Se alcanza el umbral de mantenimientos en proceso del mismo almacenista.</td><td>Aviso; solo rechaza con código WIP_MANTENIMIENTO si el modo de trabajo en proceso está configurado en bloqueo.</td></tr>
+      <tr><td><b>R4 · Estancado</b></td><td>48 horas sin paso registrado ni pausa justificada.</td><td>Marca crítica en el mantenimiento y suma para R3; no impide finalizar.</td></tr>
+      <tr><td><b>R5 · Sin relevo</b></td><td>Pasa la hora de recordatorio y hay pendientes sin acta.</td><td>Los ítems aparecen como “sin relevo” en el tablero.</td></tr>
+      <tr><td><b>R6 · Recepción</b></td><td>Existe un acta abierta a nombre del almacenista.</td><td>La interfaz bloquea el acceso desde el inicio de sesión hasta recibir todas las actas pendientes; además, el código RECEPCION_PENDIENTE rechaza la creación de Assignments cuando el modo de recepción está en bloqueo.</td></tr>
+      <tr><td><b>R7 · Cierre por relevo</b></td><td>Cierra una persona distinta del responsable actual.</td><td>Se permite; el cierre se marca como cierre por relevo y queda en el historial.</td></tr>
+    </tbody>
+  </table>
+
+  <p>R1 es la única regla que impide trabajar con un trabajador concreto, y por eso se aplica solo a las custodias creadas a partir de la fecha de corte configurada: así se evita que, al activar el módulo, todo el backlog histórico bloquee de golpe la operación. El bloqueo se explica en un modal que muestra los pendientes que lo causan y ofrece la autorización de un supervisor.</p>
+  <p>R2 reconoce una realidad del almacén: una persona puede tener varios frentes abiertos y aun así necesitar despachar. La regla nunca impide crear una Assignment; solo enciende un aviso con el número de frentes abiertos y el umbral configurado. R3 nace en modo aviso para que el equipo se adapte antes de convertirla en bloqueo. R6 conserva el modo configurable para la API, pero la interfaz exige la recepción del turno desde el momento en que se inicia sesión.</p>
+  <p>La pausa justificada de un mantenimiento no lo cierra: reconoce una espera, por ejemplo la falta de un repuesto, y renueva la ventana de 48 horas sin avance. Si la espera continúa, la pausa debe volver a justificarse. Y algo que conviene subrayar: <b>nada se cierra ni se anula de forma automática</b>. El sistema mide, advierte y bloquea, pero la verificación física del equipo siempre la hace una persona.</p>
+
+  <h2>Mi turno</h2>
+  <p>La pestaña <b>Mi turno</b> es el punto de partida de la jornada. En la parte superior se muestran cinco indicadores: pendientes totales, críticas, vencidas, equipos bloqueados y actas por recibir. Las tarjetas de críticas y vencidas se destacan cuando su valor es distinto de cero, de modo que un vistazo basta para saber si la jornada empieza en calma.</p>
+  <figure data-img="22-operaciones.png" data-caption="Operaciones · Mi turno, con los indicadores del turno, el acta abierta y los pendientes propios."></figure>
+  <p>Debajo de los indicadores, la tarjeta <b>Mi turno</b> resume la capacidad usada: cuántos frentes abiertos hay y cuál es el umbral de aviso. Un almacenista puede tener varias Assignments y varios mantenimientos a la vez; lo que se controla no es la cantidad, sino que ningún cierre quede vencido. Cuando la carga supera el umbral o existe un pendiente crítico, aparece un aviso con la recomendación de entregar el turno con observaciones.</p>
+  <p>En la misma tarjeta se muestra el <b>acta abierta</b> propia, si existe, con su código, el nombre de quien la recibe, su estado y dos acciones: ver el acta y anularla. Anular exige un motivo escrito y solo procede antes de que el acta sea recibida. Si el acta abierta pertenece a otro día del filtro aplicado, la pantalla lo advierte y ofrece volver a la vista completa.</p>
+  <p>Más abajo aparecen las <b>actas por recibir</b>, con el código, el nombre de quien entrega, la fecha de apertura, las observaciones generales y el botón <b>Recibir turno</b>. Al final, la lista <b>Mis pendientes</b> muestra hasta seis ítems con su tipo, su vencimiento y su severidad.</p>
+  <p>El módulo se actualiza solo. La píldora <b>Tiempo real</b> indica que la conexión en vivo está activa; si aparece <b>Reconectando…</b>, los cambios de otros almacenistas no llegan al instante, pero la pantalla se refresca con el sondeo de respaldo y se recarga al recuperar la conexión. El botón de actualizar fuerza una recarga inmediata.</p>
+
+  <h2>Entregar el turno paso a paso</h2>
+  <p>Entregar el turno es el procedimiento con el que el saliente deja constancia de lo que queda abierto. El objetivo no es cerrar los pendientes, sino transferirlos con contexto suficiente para que quien recibe pueda resolverlos sin preguntar.</p>
+  <p><b>Prerrequisitos:</b> tener sesión de almacén activa, estar en <b>Operaciones → Mi turno</b> y conocer el nombre de quien recibe. Si no hay pendientes, el procedimiento también es válido: se registra un acta de turno limpio.</p>
+  <figure data-img="25-entregar-turno.png" data-caption="Modal Entregar turno con la selección de quien recibe, las observaciones generales y la lista de pendientes con su nota."></figure>
+  <ol class="steps">
+    <li><b>Haga clic en Entregar turno.</b> El sistema arma el acta con las custodias, los mantenimientos en proceso, los seguimientos y los casos abiertos que responden a su nombre, ordenados por severidad.</li>
+    <li><b>Revise la lista de pendientes.</b> Cada ítem muestra su título, su severidad y un campo de nota. Lo que quede incluido pasará al almacenista que recibe.</li>
+    <li><b>Escriba la nota de cada ítem.</b> La nota es opcional en los ítems incluidos que no son críticos, pero es obligatoria en todos los críticos: debe indicar qué debe hacer quien recibe.</li>
+    <li><b>Excluya un ítem solo si es necesario.</b> Al desmarcar la casilla, el ítem sale del conteo del acta, pero la exclusión exige una nota que explique el motivo.</li>
+    <li><b>Escriba las observaciones generales.</b> Este campo recoge novedades del turno, acuerdos y pendientes de autorización que no caben en la nota de un ítem.</li>
+    <li><b>Seleccione quién recibe.</b> La lista solo incluye usuarios activos con rol de almacén, distintos del usuario que entrega.</li>
+    <li><b>Haga clic en Generar acta de entrega.</b> El sistema crea el acta en estado abierto y muestra su código.</li>
+  </ol>
+  <p><b>Resultado esperado:</b> se crea un acta con código propio, en estado <b>Abierta (sin recibir)</b>, con firmas previstas para quien entrega y quien recibe. El acta es imprimible y queda disponible en el historial. <b>Si falla:</b> si no se seleccionó a quién recibe, el sistema pide elegir un almacenista; si un ítem crítico quedó sin nota, indica cuál es; y si se excluyó un ítem sin justificación, pide la nota correspondiente antes de continuar.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Excluir un ítem del acta no lo libera de responsabilidad. Al recibir el turno, todo lo abierto del saliente pasa al entrante, incluido lo que se creó después de firmar el acta; esos ítems se agregan con una nota de sistema.</aside>
+
+  <h2>Recibir el turno y traspaso de responsabilidad</h2>
+  <p>Recibir el turno es el acto que hace efectivo el traspaso. Mientras el acta no se recibe, la responsabilidad sigue en el saliente; al recibirla, pasa completa al entrante. Si el acta está pendiente al iniciar sesión, el sistema la presenta de forma automática; los pasos siguientes describen la recepción desde la pantalla de Operaciones, que sigue disponible para consultar el detalle.</p>
+  <ol class="steps">
+    <li><b>Abra Operaciones → Mi turno</b> y ubique la tarjeta <b>Actas por recibir</b>.</li>
+    <li><b>Lea las observaciones generales y el acta</b> con el botón Ver acta, para conocer el detalle de cada pendiente antes de aceptar.</li>
+    <li><b>Haga clic en Recibir turno.</b> El botón cambia a “Recibiendo…” mientras se procesa la operación.</li>
+    <li><b>Verifique el resultado.</b> El acta pasa a estado <b>Recibida</b>, los pendientes aparecen en la lista propia y el acta queda en el historial con la fecha de recepción.</li>
+  </ol>
+  <p>La recepción transfiere <b>todo lo abierto del saliente</b>: custodias, mantenimientos, seguimientos y casos, incluido lo que el saliente haya creado después de firmar el acta, que se incorpora con una nota de sistema para dejar claro que no estaba en el documento original. Por eso conviene recibirla al inicio del turno y no al final. Cuando el acta se queda sin pendientes abiertos, se cierra sola; un turno sin pendientes se registra igualmente como acta cerrada para dejar constancia del relevo.</p>
+
+  <h2>Recepción obligatoria al iniciar sesión</h2>
+  <p>Recibir el turno no es una tarea opcional que pueda posponerse para el final de la jornada. Mientras un almacenista tenga actas abiertas a su nombre, el sistema no le permite usar las demás pantallas: al iniciar sesión aparece una puerta de recepción que solo se cierra cuando el acta se recibe. La regla existe para que la responsabilidad no quede en el aire: si quien entra pudiera crear entregas o cerrar custodias sin aceptar primero lo que hereda, el acta perdería su valor de prueba y el saliente seguiría respondiendo por pendientes que ya no controla.</p>
+  <figure data-img="45-recepcion-turno.png" data-caption="Puerta de recepción obligatoria: descripción de la entrega, pendientes que se heredan, casilla de revisión y observaciones de recepción."></figure>
+  <p>La pantalla se muestra antes de cargar el menú y las rutas. Si la consulta del turno falla por un problema de red o del servidor, el sistema no deja entrar a ciegas: informa el error y ofrece <b>Reintentar</b> o <b>Cerrar sesión</b>. Si el acta llega mientras el almacenista ya está trabajando, la misma pantalla se superpone al sistema y lo bloquea hasta que se reciba; el aviso superior también anuncia el turno nuevo.</p>
+  <ol class="steps">
+    <li><b>Lea la descripción de la entrega.</b> La pantalla indica quién entregó el turno, la fecha y la hora, el código del acta y el tiempo transcurrido desde su apertura.</li>
+    <li><b>Revise las observaciones generales y el resumen.</b> Verá el total de pendientes, cuántos son críticos y cuántos corresponden a Assignments, mantenimientos, seguimientos y casos. Los ítems excluidos aparecen aparte para recordar que igual se traspasan si siguen abiertos.</li>
+    <li><b>Recorra la lista de pendientes.</b> Cada tarjeta muestra el título, el tipo, la placa o el trabajador cuando aplican, la severidad y la nota que dejó quien entrega.</li>
+    <li><b>Marque la casilla de revisión.</b> Es obligatoria y confirma que recibió el acta y que los pendientes pasan a su responsabilidad. Sin marcarla, el botón de recepción permanece deshabilitado.</li>
+    <li><b>Escriba observaciones de recepción si las hay.</b> El campo es opcional y sirve para dejar constancia de faltantes, acuerdos o novedades detectadas al recibir.</li>
+    <li><b>Haga clic en Recibir turno y continuar.</b> El sistema registra la recepción con su nombre y la fecha, y le da acceso al resto del sistema.</li>
+    <li><b>Repita el paso si hay más actas.</b> Cuando un almacenista tiene varias pendientes, se reciben una por una, de la más antigua a la más nueva, y el acceso completo aparece al recibir la última.</li>
+  </ol>
+  <p><b>Resultado esperado:</b> el acceso queda habilitado y los pendientes del saliente aparecen en su bandeja. <b>Si falla:</b> si el servidor no responde, use <b>Reintentar</b>; si el acta ya fue recibida o anulada desde otra sesión, el sistema actualiza la pantalla y continúa con la siguiente; y si la cuenta no es la correcta, use <b>Cerrar sesión</b> antes de recibir.</p>
+  <aside class="callout callout--warning"><b>Importante</b> La puerta no tiene botón para cerrarse ni una opción para omitirla, y no admite autorización de supervisor. Es el único paso del sistema que se exige de forma incondicional al comenzar a operar.</aside>
+
+  <h2>Cierre por relevo</h2>
+  <p>Cualquier almacenista puede cerrar una custodia o un mantenimiento, aunque lo haya creado otra persona. Si quien cierra no es el responsable actual, el cierre se marca como <b>cierre por relevo</b> y el historial conserva el creador, el responsable y el firmante. Esta regla existe porque la operación no puede detenerse a esperar a una persona puntual: el turno de la noche debe poder cerrar lo que dejó el turno del día, y el registro conserva el traspaso, el acta que lo formalizó y la fecha.</p>
+
+  <h2>Tablero de pendientes</h2>
+  <p>La pestaña <b>Pendientes</b> reúne todas las custodias, mantenimientos, seguimientos y casos abiertos, ordenados por severidad. Es la vista de trabajo del almacén y la que se consulta cuando hay que decidir qué atender primero.</p>
+  <figure data-img="23-operaciones-pendientes.png" data-caption="Tablero de pendientes con filtros por severidad, tipo y responsable, y antigüedad de cada cierre."></figure>
+  <p>Los filtros permiten acotar por severidad, por tipo de pendiente y por responsable, y el buscador encuentra por código, placa o nombre del trabajador. La casilla <b>Solo mis pendientes</b> llega desmarcada a propósito: el tablero completo debe verse para que nadie suponga que un pendiente ajeno no existe. La columna de antigüedad muestra la edad del pendiente y, debajo, el texto de vencimiento: cuánto falta o hace cuánto se venció.</p>
+
+  <table class="grid" data-caption="Qué hacer con cada tipo de pendiente y desde qué pantalla se resuelve.">
+    <thead>
+      <tr><th>Tipo</th><th>Qué representa</th><th>Acción esperada</th><th>Pantalla</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Assignment</td><td>Custodia de equipos entregada a un trabajador y aún abierta.</td><td>Confirmar la entrega si está pendiente, o cerrarla con revisión física; si fue un error, anularla con motivo.</td><td>Assignments</td></tr>
+      <tr><td>Mantenimiento</td><td>Equipo inactivo por mantenimiento en proceso.</td><td>Registrar un paso de bitácora, justificar la pausa o finalizar el mantenimiento.</td><td>Equipment · Maintenance</td></tr>
+      <tr><td>Seguimiento</td><td>Mantenimiento con seguimiento pendiente después del cierre.</td><td>Cerrar el seguimiento con una nota firmada.</td><td>Maintenance · Monitoring</td></tr>
+      <tr><td>Caso especial</td><td>Novedad abierta sobre un equipo no disponible.</td><td>Cerrar el caso indicando si el equipo vuelve a disponible o pasa a baja, o resolver la novedad vinculada.</td><td>Assignments · Cases</td></tr>
+    </tbody>
+  </table>
+
+  <p>Cada fila ofrece el botón <b>Ir</b>, que abre la pantalla donde se resuelve el pendiente, y los mantenimientos y seguimientos ofrecen además el botón de <b>Justificar pausa</b>. La pausa se registra con un motivo obligatorio, por ejemplo la espera de un repuesto con su fecha de aprobación, y renueva la ventana de 48 horas sin avance. No cierra el mantenimiento ni lo saca de la lista: solo reconoce que la espera está justificada.</p>
+
+  <h2>Historial y acta imprimible</h2>
+  <p>La pestaña <b>Historial</b> conserva todas las actas entregadas, recibidas, cerradas y anuladas. Es la memoria del relevo y la prueba documental de que un pendiente fue transferido.</p>
+  <figure data-img="24-operaciones-historial.png" data-caption="Historial de turnos con código, quién entrega, quién recibe, estado y número de pendientes."></figure>
+  <p>La tabla muestra el código, quién entrega, quién recibe, el estado, la cantidad de pendientes y la fecha de apertura. Desde cada fila se abre el acta y, cuando está recibida, se puede cerrar con una nota opcional; el cierre solo procede cuando todos sus pendientes están resueltos. El filtro por día se comparte con Mi turno y ofrece los atajos <b>Hoy</b> y <b>Todos</b>.</p>
+  <p>El acta imprimible se genera en el navegador con el botón <b>Imprimir acta</b>; no se produce un PDF en el servidor. Incluye el encabezado con la empresa y el código, el bloque de firmantes con las fechas de entrega y recepción, las observaciones de ambas partes, la tabla de pendientes y dos espacios de firma. Los ítems excluidos aparecen tachados y no cuentan en el total.</p>
+
+  <aside class="callout callout--tip"><b>Consejo</b> Imprima el acta y fírmela en físico al momento de la entrega. Si más tarde hay una discusión sobre qué se entregó, el acta firmada y el historial del sistema son la misma historia contada dos veces.</aside>
+
+  <h2>Override de supervisor</h2>
+  <p>Cuando una regla configurada en modo bloqueo impide una operación, el sistema muestra el modal <b>Entrega bloqueada</b> con el motivo, el código de la regla y la lista de pendientes que la causan. Si la regla lo permite, un supervisor puede autorizar la excepción sin necesidad de cerrar los pendientes en ese momento.</p>
+  <ol class="steps">
+    <li><b>Lea el motivo del bloqueo</b> y revise la lista de pendientes que lo generan.</li>
+    <li><b>Decida si la excepción es imprescindible.</b> Si no lo es, cierre el modal y resuelva primero los pendientes.</li>
+    <li><b>Escriba el usuario y la contraseña del supervisor</b> y el motivo de la excepción. Los tres campos son obligatorios.</li>
+    <li><b>Haga clic en Autorizar y reintentar.</b> El sistema valida las credenciales y repite la operación con la autorización registrada.</li>
+  </ol>
+  <p>La validación exige un usuario activo con rol de gestor y <b>no crea una sesión</b>: solo firma la excepción en el historial, con el nombre del supervisor y el motivo. El bloqueo por acta sin recibir no ofrece esta opción: la única salida es recibir el turno desde Mi turno y volver a intentar.</p>
+
+  <h2>Variables de entorno explicadas para el usuario</h2>
+  <p>El comportamiento del módulo se ajusta con variables de configuración que administra el área técnica; no se editan desde la pantalla. Conviene que el almacenista sepa qué significan, porque explican por qué un día el sistema solo advierte y otro día bloquea.</p>
+  <table class="grid" data-caption="Variables de configuración del módulo y su efecto práctico en la operación.">
+    <thead>
+      <tr><th>Variable</th><th>Valores</th><th>Qué cambia para el usuario</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Zona de referencia</td><td>Zona horaria, por defecto America/Bogota</td><td>Define el fin del día con el que se calculan los vencimientos.</td></tr>
+      <tr><td>Bloqueo por trabajador</td><td>Aviso o bloqueo; por defecto aviso</td><td>En aviso, el pendiente vencido se muestra y se sugiere resolverlo; en bloqueo, impide crear Assignments para ese trabajador.</td></tr>
+      <tr><td>Fecha de corte del bloqueo</td><td>Fecha ISO o vacío</td><td>Solo las custodias creadas desde esa fecha pueden bloquear, para no frenar el backlog histórico.</td></tr>
+      <tr><td>Modo de trabajo en proceso</td><td>Aviso o bloqueo; por defecto aviso</td><td>En bloqueo, impide iniciar un mantenimiento nuevo al superar el umbral propio.</td></tr>
+      <tr><td>Modo de recepción</td><td>Aviso o bloqueo; por defecto aviso</td><td>En bloqueo, impide crear Assignments mientras haya un acta sin recibir después de la gracia.</td></tr>
+      <tr><td>Hora del recordatorio</td><td>Hora y minutos; por defecto 18:00</td><td>Momento a partir del cual los pendientes sin acta se marcan como sin relevo.</td></tr>
+      <tr><td>Gracia de recepción</td><td>Minutos; por defecto 30</td><td>Tiempo que puede pasar antes de considerar que un acta lleva demasiado sin recibirse.</td></tr>
+      <tr><td>Umbral de carga</td><td>Entero; por defecto 8</td><td>Número de frentes abiertos a partir del cual aparece el aviso de entregar turno.</td></tr>
+      <tr><td>Umbral de mantenimientos</td><td>Entero; por defecto 8</td><td>Número de mantenimientos en proceso a partir del cual se advierte o bloquea.</td></tr>
+      <tr><td>Horas para estancamiento</td><td>Entero; por defecto 48</td><td>Horas sin paso ni pausa justificada para marcar un mantenimiento como estancado.</td></tr>
+      <tr><td>Rol de autorización</td><td>Gestor o cualquiera; por defecto gestor</td><td>Rol mínimo que puede firmar una excepción desde el modal de bloqueo.</td></tr>
+    </tbody>
+  </table>
+  <p>La puesta en marcha recomendada es progresiva: primero se opera en modo aviso, se limpia el backlog histórico con el jefe de almacén y luego se activan los bloqueos, empezando por el bloqueo por trabajador y solo para custodias nuevas. La reversión es sencilla: volver los modos a aviso. No hay migración destructiva.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <p><b>¿El sistema limita cuántas Assignments puede tener un almacenista?</b> No. Solo se controla que ningún cierre quede vencido. La carga alta genera un aviso para entregar el turno, pero nunca impide despachar.</p>
+  <p><b>¿Puedo cerrar una Assignment que creó otra persona?</b> Sí. Queda registrada como cierre por relevo y el historial conserva el creador, el responsable y quien cerró.</p>
+  <p><b>¿Qué pasa si el saliente crea algo después de firmar el acta?</b> Al recibir el turno se traspasa igual y el ítem se agrega al acta con una nota de sistema.</p>
+  <p><b>¿El sistema cierra equipos de forma automática?</b> No. Ningún cierre ni anulación es automático; el acta solo transfiere la responsabilidad y el cierre siempre exige revisión física.</p>
+  <p><b>¿Un mantenimiento vencido está estancado?</b> No necesariamente. Si tiene pasos o una pausa justificada reciente, sigue vencido, pero no estancado.</p>
+
+</section>

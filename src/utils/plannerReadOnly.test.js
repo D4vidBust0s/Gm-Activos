@@ -264,3 +264,19 @@ test("formatea la fecha y no rompe con datos vacíos", () => {
   assert.deepEqual(vista.grupos, []);
   assert.equal(vista.resumen.personas, 0);
 });
+
+test("etiqueta un Programmer eliminado sin mostrar el ObjectId", () => {
+  const bloque = calcularBloqueTurno(
+    {
+      _id: "s2",
+      Type: "Programmer",
+      Event_name: "64b000000000000000000001",
+      Inicio_main: new Date(2026, 10, 18, 13, 0),
+      Out: new Date(2026, 10, 18, 15, 0),
+      Color: "red",
+    },
+    { programs: [], programmers: [], stacks: [], fechaBase: FECHA }
+  );
+
+  assert.equal(bloque.label, "Programmer eliminado");
+});

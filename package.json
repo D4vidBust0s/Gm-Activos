@@ -12,7 +12,17 @@
     "test:equipment": "node --test src/utils/equipmentView.test.js",
     "test:assignments": "node --test src/utils/assignmentView.test.js",
     "test:planner": "node --test src/utils/plannerReadOnly.test.js",
-    "preview": "vite preview"
+    "test:operaciones": "node --test src/utils/operacionesView.test.js",
+    "test:dashboard": "node --test src/utils/dashboardView.test.js",
+    "test:requerimientos": "node --test src/utils/requerimientoAlertas.test.js",
+    "test:access": "node --test src/config/access.test.js",
+    "preview": "vite preview",
+    "manual:entorno": "node scripts/manual/entorno.mjs preparar",
+    "manual:capturas": "node scripts/manual/capturar.mjs",
+    "manual:validar": "node scripts/manual/validar.mjs",
+    "manual:pdf": "node scripts/manual/construir.mjs",
+    "manual": "node scripts/manual/entorno.mjs preparar && node scripts/manual/capturar.mjs && node scripts/manual/construir.mjs",
+    "manual:limpiar": "node scripts/manual/entorno.mjs limpiar"
   },
   "dependencies": {
     "axios": "^1.4.0",

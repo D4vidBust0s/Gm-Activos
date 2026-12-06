@@ -1,0 +1,473 @@
+/* Puerta de recepción obligatoria del turno.
+   Cubre toda la ventana: en la primera carga no hay shell detrás y, si el acta
+   llega con la sesión abierta, se superpone para bloquear la operación. */
+
+.turno-recepcion {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px 16px 40px;
+  background: #f3f4f6;
+}
+
+.turno-recepcion--overlay {
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.turno-recepcion--estado {
+  align-items: center;
+}
+
+.turno-recepcion__card {
+  width: min(920px, 100%);
+  margin: auto;
+  padding: 26px 30px 30px;
+  border-top: 5px solid #890000;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  color: #1f2937;
+}
+
+.turno-recepcion__card--estado {
+  width: min(560px, 100%);
+  padding: 32px 28px;
+  border-top-color: #eb464b;
+  text-align: center;
+}
+
+.turno-recepcion__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.turno-recepcion__marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.turno-recepcion__marca img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.turno-recepcion__marca span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #890000;
+}
+
+.turno-recepcion__marca small {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.turno-recepcion--estado .turno-recepcion__marca {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.turno-recepcion__progreso {
+  padding: 4px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f9fafb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.turno-recepcion__titulo {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.turno-recepcion__titulo:focus {
+  outline: none;
+}
+
+.turno-recepcion__descripcion {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.turno-recepcion__descripcion strong {
+  color: #111827;
+}
+
+.turno-recepcion__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.turno-recepcion__meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid #eceef2;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.turno-recepcion__meta span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.turno-recepcion__meta strong {
+  font-size: 0.92rem;
+  color: #111827;
+}
+
+.turno-recepcion__meta small {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.turno-recepcion__bloque {
+  margin-bottom: 18px;
+}
+
+.turno-recepcion__bloque h2 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.turno-recepcion__texto {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid #890000;
+  border-radius: 0 8px 8px 0;
+  background: #fdf3f3;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.turno-recepcion__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.turno-recepcion__chip {
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f9fafb;
+  font-size: 0.78rem;
+  color: #4b5563;
+}
+
+.turno-recepcion__chip strong {
+  color: #111827;
+}
+
+.turno-recepcion__chip--criticos {
+  border-color: #f6c9cc;
+  background: #fdf2f2;
+  color: #a11d22;
+}
+
+.turno-recepcion__chip--criticos strong {
+  color: #eb464b;
+}
+
+.turno-recepcion__chip--excluidos {
+  border-style: dashed;
+  color: #6b7280;
+}
+
+.turno-recepcion__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.turno-recepcion__item {
+  padding: 10px 12px;
+  border: 1px solid #eceef2;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.turno-recepcion__item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.turno-recepcion__item-head strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #111827;
+}
+
+.turno-recepcion__item-head small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.turno-recepcion__nota {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f8f9fb;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.turno-recepcion__vacio {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed #d7dbe2;
+  border-radius: 10px;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.turno-recepcion__excluidos {
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border: 1px dashed #d7dbe2;
+  border-radius: 10px;
+  background: #fafafa;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.turno-recepcion__excluidos summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.turno-recepcion__excluidos ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.turno-recepcion__excluidos li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 10px;
+  border-left: 2px solid #e5e7eb;
+}
+
+.turno-recepcion__excluidos strong {
+  color: #374151;
+}
+
+.turno-recepcion__excluidos small {
+  font-size: 0.75rem;
+}
+
+.turno-recepcion__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #eceef2;
+}
+
+.turno-recepcion__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #f0d2d4;
+  border-radius: 10px;
+  background: #fdf7f7;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #374151;
+  cursor: pointer;
+}
+
+.turno-recepcion__check input {
+  margin-top: 2px;
+  width: 17px;
+  height: 17px;
+  accent-color: #890000;
+  flex-shrink: 0;
+}
+
+.turno-recepcion__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.turno-recepcion__campo textarea {
+  padding: 8px 10px;
+  border: 1px solid #d7dbe2;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: #1f2937;
+  resize: vertical;
+}
+
+.turno-recepcion__error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #f6d5d5;
+  border-radius: 8px;
+  background: #fdf3f3;
+  color: #a11d22;
+  font-size: 0.82rem;
+}
+
+.turno-recepcion__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.turno-recepcion__acciones .equipment-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.turno-recepcion__acciones .equipment-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.turno-recepcion__pie {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.turno-recepcion--estado .turno-recepcion__acciones {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.turno-recepcion--estado .turno-recepcion__descripcion {
+  margin-bottom: 14px;
+}
+
+.turno-recepcion--estado .turno-recepcion__nota {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.turno-recepcion__icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+
+.turno-recepcion__icono.es-espera {
+  background: #fdf3f3;
+  color: #890000;
+  animation: turno-recepcion-pulso 1.6s ease-in-out infinite;
+}
+
+.turno-recepcion__icono.es-error {
+  background: #fdf2f2;
+  color: #eb464b;
+}
+
+@keyframes turno-recepcion-pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .turno-recepcion {
+    padding: 12px 10px 24px;
+  }
+
+  .turno-recepcion__card {
+    padding: 20px 16px 22px;
+  }
+
+  .turno-recepcion__titulo {
+    font-size: 1.25rem;
+  }
+
+  .turno-recepcion__acciones {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .turno-recepcion__acciones .equipment-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turno-recepcion__icono.es-espera {
+    animation: none;
+  }
+}

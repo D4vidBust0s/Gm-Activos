@@ -1,0 +1,75 @@
+<section class="chapter" data-num="2" data-part="I" data-title="Acceso, sesión y roles" data-summary="Cómo abrir GM-Activos, autenticarse con la cuenta corporativa, entender la validación del rol Almacenista y administrar la sesión en el navegador." data-highlights="Portada|Credenciales|Validación de rol|Sesión persistente|Cierre de sesión">
+  <h2>Cuentas y requisitos previos</h2>
+  <p class="lead">Este capítulo describe el único camino de entrada a GM-Activos: la pantalla de bienvenida, el formulario de credenciales y la validación del rol. También explica qué ocurre con la sesión cuando el navegador se cierra, cuando la cuenta cambia de rol y cuando alguien intenta entrar con un usuario de otra área.</p>
+  <p>GM-Activos no crea usuarios ni contraseñas propias. El inicio de sesión es el mismo de la API corporativa y se apoya en la colección de usuarios que administra GM Citytv. Lo único propio de este sistema es una segunda verificación: después de autenticar, comprueba que el rol sea del almacén y, si no lo es, cierra el intento sin guardar nada.</p>
+  <ul class="bullets">
+    <li>Una cuenta activa en la API corporativa, con contraseña vigente.</li>
+    <li>Rol <b>Almacenista</b> asignado desde GM Citytv. Es la única grafía válida del rol de almacén.</li>
+    <li>La dirección de la aplicación y los servicios de API y tiempo real configurados. En desarrollo, GM-Activos se publica en el puerto 5174, que es fijo: si está ocupado, el arranque falla en lugar de cambiar de puerto.</li>
+    <li>Un navegador con almacenamiento local habilitado, porque allí se conserva la sesión.</li>
+  </ul>
+  <aside class="callout callout--note"><b>Nota</b> El repositorio documenta un usuario de prueba para trabajo local. No lo utilice en operación real: las cuentas del almacén deben crearse y administrarse desde GM Citytv y la contraseña de prueba debe cambiarse o eliminarse.</aside>
+
+  <h2>Abrir la aplicación y revelar el formulario</h2>
+  <p>La entrada está dividida en dos momentos. Primero aparece una portada de bienvenida con el logo y un botón; el formulario no se muestra hasta que usted lo pide. Esta demora es intencional: evita que los campos queden expuestos en una pantalla que puede estar visible para terceros.</p>
+  <figure data-img="01-login-portada.png" data-caption="Pantalla de bienvenida de GM-Activos con el botón LOGIN."></figure>
+  <ol class="steps">
+    <li><b>Abra la dirección de GM-Activos</b> en el navegador. En el equipo de desarrollo corresponde a <b>http://localhost:5174</b>; en producción, a la dirección que entregue el área de sistemas.</li>
+    <li><b>Espere la portada.</b> Verá el logo de GM Citytv con la leyenda Gestión Manager Activos y, centrado en la parte inferior, el botón <b>LOGIN</b>.</li>
+    <li><b>Haga clic en LOGIN.</b> La portada se desvanece y aparece la tarjeta blanca del formulario sobre el mismo fondo rojo.</li>
+  </ol>
+  <p>El resultado esperado es la tarjeta de acceso con los campos <b>User</b> y <b>Password</b>, el botón <b>LOGIN</b> y la leyenda «Acceso exclusivo del rol Almacenista». Si la portada no aparece, verifique la dirección y que el servidor esté en ejecución; si el botón no responde, recargue la página.</p>
+
+  <h2>Iniciar sesión con sus credenciales</h2>
+  <figure data-img="02-login-formulario.png" data-caption="Formulario de usuario y contraseña con la leyenda de acceso exclusivo del almacén."></figure>
+  <ol class="steps">
+    <li><b>Escriba su usuario</b> en el campo <b>User</b>, tal como está registrado en GM Citytv. El sistema elimina los espacios sobrantes al inicio y al final.</li>
+    <li><b>Escriba su contraseña</b> en el campo <b>Password</b>. Los caracteres se ocultan mientras digita.</li>
+    <li><b>Haga clic en LOGIN</b> o presione la tecla Intro. Mientras el sistema consulta la API, el botón cambia a <b>VALIDANDO...</b> y queda deshabilitado para evitar envíos repetidos.</li>
+    <li><b>Lea el aviso de bienvenida.</b> Si las credenciales son correctas y el rol es del almacén, aparece el mensaje «¡Bienvenido a GM-Activos!» con su nombre. El aviso se cierra solo en menos de dos segundos.</li>
+    <li><b>Espere la carga del panel.</b> A continuación se abre el shell del sistema, con la barra lateral, la barra superior y el tablero del home.</li>
+  </ol>
+  <p>El resultado esperado es el tablero operativo en pantalla, con su nombre y su rol visibles en la barra superior. La sesión queda activa y se conserva aunque recargue la página.</p>
+  <p>Si el ingreso falla, revise la tabla de mensajes antes de reintentar. La causa más común es una contraseña desactualizada: la cuenta es la misma de GM Citytv, así que un cambio de clave en cualquiera de los dos sistemas afecta a ambos.</p>
+
+  <h2>Qué pasa cuando el rol no es del almacén</h2>
+  <p>La validación del rol es la puerta propia de GM-Activos. Ocurre después de que la API confirma el usuario y la contraseña, y antes de que la aplicación guarde cualquier dato de sesión. Si el rol no pertenece al almacén, el intento termina en ese punto: no se escribe la sesión, no se carga el shell y no se muestra ninguna pantalla interna.</p>
+  <table class="grid" data-caption="Mensajes de acceso y de sesión, y su significado.">
+    <thead>
+      <tr><th>Mensaje</th><th>Cuándo aparece</th><th>Qué debe hacer</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Campos incompletos</td><td>Falta el usuario o la contraseña</td><td>Complete ambos campos y vuelva a intentar</td></tr>
+      <tr><td>Acceso restringido</td><td>El rol pertenece a GM Citytv, por ejemplo Administrador</td><td>Solicite el rol Almacenista si su cargo lo requiere</td></tr>
+      <tr><td>Acceso restringido</td><td>El rol no es del almacén ni gestor</td><td>Confirme con el administrador de cuentas qué rol tiene asignado</td></tr>
+      <tr><td>No se pudo iniciar sesión</td><td>Credenciales inválidas o error de la API</td><td>Verifique la contraseña y la conexión con el servidor</td></tr>
+      <tr><td>Sesión cerrada</td><td>La sesión guardada no tiene acceso al sistema</td><td>Ingrese con una cuenta del almacén</td></tr>
+    </tbody>
+  </table>
+  <p>Cuando el rol es gestor, el aviso es explícito: indica el rol detectado y aclara que pertenece a GM Citytv. Para cualquier otro rol, el texto solo informa la exclusividad. En ambos casos el aviso devuelve al formulario, que queda limpio para un nuevo intento.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Insistir con la misma cuenta no cambia el resultado. Si su cargo requiere acceso al inventario, lo que debe cambiar es el rol asignado en GM Citytv, no la contraseña.</aside>
+
+  <h2>La sesión guardada en el navegador</h2>
+  <p>Al iniciar sesión correctamente, la aplicación guarda en el almacenamiento local del navegador el objeto del usuario que devuelve la API: identificador, nombres, apellidos, rol e imagen. Esa información es la que alimenta el saludo, el nombre y el avatar de la barra superior, y la que permite restaurar la sesión al recargar.</p>
+  <p>En cada carga, antes de mostrar cualquier pantalla, el sistema lee ese registro y comprueba que siga siendo válido para el almacén. Si la lectura falla por datos corruptos o si el rol ya no corresponde, la sesión se descarta. Así se evita que un usuario de GM Citytv abra GM-Activos aprovechando una sesión anterior en el mismo equipo.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> La sesión es por navegador, no por equipo. Si comparte el computador del almacén, cierre sesión al terminar el turno; abrir una ventana privada no reemplaza ese cierre.</aside>
+
+  <h2>Cerrar sesión</h2>
+  <p>El cierre de sesión se hace desde la barra lateral y siempre pide confirmación, para evitar salidas accidentales en medio de una entrega.</p>
+  <ol class="steps">
+    <li><b>Ubique el icono de salida</b> en el grupo de accesos rápidos de la barra lateral. Es el cuarto icono y su título es «Cerrar Sesión».</li>
+    <li><b>Haga clic en el icono.</b> Aparece la confirmación «¿Cerrar sesión?» con el texto «Tu sesión actual se cerrará y volverás a la pantalla de inicio de sesión».</li>
+    <li><b>Confirme con «Sí, cerrar sesión».</b> El sistema avisa al servidor que la sesión termina, borra el registro local y vuelve a la portada de bienvenida.</li>
+  </ol>
+  <p>El resultado esperado es la pantalla de bienvenida, sin datos del usuario en pantalla y con el formulario oculto. Si cancela con <b>Cancelar</b>, la tecla Escape o un clic fuera del cuadro, la sesión permanece intacta. Si el aviso al servidor falla, el cierre local se realiza de todos modos: el error solo queda en la consola del navegador y no impide salir.</p>
+
+  <h2>Sesión inválida y cuentas deshabilitadas</h2>
+  <p>Una sesión guardada puede dejar de ser válida por tres motivos: el rol cambió en GM Citytv, el usuario fue deshabilitado o el registro del navegador quedó incompleto. En cualquiera de esos casos, el sistema elimina la sesión y muestra el aviso «Sesión cerrada», con el texto que recuerda que GM-Activos es exclusivo del rol Almacenista.</p>
+  <ol class="steps">
+    <li><b>Lea el aviso y ciérrelo.</b> El sistema ya borró la sesión anterior.</li>
+    <li><b>Ingrese de nuevo</b> con una cuenta del almacén. Si el aviso reaparece inmediatamente, el rol de la cuenta sigue sin ser válido.</li>
+    <li><b>Solicite la corrección del rol</b> al administrador de GM Citytv. Una vez actualizado, vuelva a iniciar sesión: el cambio se aplica en el siguiente ingreso.</li>
+    <li><b>Si el problema persiste</b>, confirme que está abriendo la dirección correcta y que la API responde; luego borre los datos del sitio en el navegador y repita el ingreso.</li>
+  </ol>
+  <p>El resultado esperado es un ingreso limpio, con el rol correcto en la barra superior y sin avisos. Recuerde que las cuentas se administran desde GM Citytv: GM-Activos no tiene pantalla de creación de usuarios ni de recuperación de contraseña, y la edición del perfil no cambia el rol.</p>
+</section>

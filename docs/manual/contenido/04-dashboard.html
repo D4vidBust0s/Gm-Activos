@@ -1,0 +1,81 @@
+<section class="chapter" data-num="4" data-part="II" data-title="Dashboard operativo" data-summary="El panel de control reúne en una sola pantalla los requerimientos por atender, los cierres de equipos, los casos especiales, el inventario y los pendientes del turno." data-highlights="Indicadores|Requerimientos|Cierres|Custodia|Pendientes|Mi turno">
+  <h2>Para qué sirve el panel de control</h2>
+  <p class="lead">El inicio de GM-Activos no es un menú de accesos: es un tablero que responde, en orden, qué Programmers y Requirements vienen y cuántos equipos faltan por entregar, cómo van los cierres y los casos especiales, y en qué estado está el inventario.</p>
+  <p>El panel se alimenta de la operación real y está pensado para el almacenista que recibe el turno: permite saber qué entregar primero, qué equipo está bloqueado y qué acta sigue pendiente sin abrir cada módulo. Toda la información es de consulta; cada bloque incluye un enlace al módulo donde se ejecuta la acción.</p>
+  <figure data-img="03-dashboard.png" data-caption="Panel de control con el encabezado, los seis indicadores y los bloques de requerimientos, cierres, casos, inventario, pendientes y mi turno."></figure>
+
+  <h2>Encabezado, accesos rápidos y estado del tiempo real</h2>
+  <p>La franja superior identifica la sesión y concentra las acciones más usadas. A la izquierda aparecen el rótulo «Centro de operaciones», el título «Panel de control» y el saludo con el nombre del usuario y la fecha larga. A la derecha están los accesos rápidos y el estado de la conexión.</p>
+  <ul class="bullets">
+    <li><b>Nueva Assignment:</b> acceso principal; abre el formulario para preparar una entrega.</li>
+    <li><b>Operaciones:</b> tablero de pendientes y manejo del turno.</li>
+    <li><b>Casos:</b> lista de casos especiales de equipos.</li>
+    <li><b>Inventario:</b> listado completo de equipos con todos sus estados.</li>
+  </ul>
+  <p>La píldora «Tiempo real» confirma que los cambios llegan por socket; si dice «Reconectando…», la conexión se interrumpió y el panel recurre al sondeo. El sello «Actualizado» muestra la hora de la última carga correcta y el botón circular de refresco fuerza una recarga de todos los bloques. Mientras la recarga está en curso, los valores se muestran con un guion.</p>
+
+  <h2>Los indicadores de la parte superior</h2>
+  <p>Los seis indicadores resumen la operación del momento con un valor grande, una barra de avance y una nota con el porcentaje que le da sentido. Al pasar el puntero sobre la tarjeta aparece la definición exacta del cálculo.</p>
+  <table class="grid" data-caption="Indicadores del panel, valor que muestran y porcentaje asociado.">
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Nota y porcentaje</th></tr></thead>
+    <tbody>
+      <tr><td>Requerimientos · 7 días</td><td>Eventos aprobados o agendados en la ventana</td><td>Cuántos están por atender y cuántos equipos faltan; la barra usa el cumplimiento.</td></tr>
+      <tr><td>Equipos entregados</td><td>Equipos en custodia de esos eventos</td><td>«De N reservados · X%»: cumplimiento de la ventana.</td></tr>
+      <tr><td>En custodia</td><td>Equipos asignados en este momento</td><td>Porcentaje del inventario entregado o reservado.</td></tr>
+      <tr><td>Disponibles</td><td>Equipos activos sin custodia ni reserva</td><td>Porcentaje del inventario listo para asignar.</td></tr>
+      <tr><td>Cierres · 7 días</td><td>Assignments cerradas</td><td>«De N creadas · X%»: proporción de cierres del periodo.</td></tr>
+      <tr><td>Casos abiertos</td><td>Casos abiertos o en seguimiento</td><td>«N en total · X% resueltos».</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Requerimientos y Programmers</h2>
+  <p>Este bloque dice qué eventos vienen y cuántos equipos falta entregar. El selector «7 días» o «30 días» cambia la ventana de análisis; el encabezado indica cuántos eventos hay en el rango y cuántos son Programmers y Requirements. Debajo se ven cuatro cifras: equipos reservados, entregados, por entregar y personal comprometido. El <b>cumplimiento</b> se calcula como equipos en custodia sobre equipos reservados del rango.</p>
+  <p>La lista muestra hasta seis eventos ordenados por fecha, con los de hoy primero. Cada fila trae la fecha en bloque, el tipo, el código, el nombre, la etiqueta relativa («Hoy», «Mañana», «En 3 días» o «Atrasado N días»), el número de personas, los equipos en custodia sobre los reservados y una barra de avance. El botón «Preparar» abre Nueva Assignment con ese evento como punto de partida.</p>
+  <table class="grid" data-caption="Estados de un Programmer o Requirement en el panel y cuándo se aplica cada uno.">
+    <thead><tr><th>Estado</th><th>Cuándo aparece</th></tr></thead>
+    <tbody>
+      <tr><td>Sin personal</td><td>El evento no tiene trabajadores asociados; se revisa antes que cualquier otra condición.</td></tr>
+      <tr><td>Sin equipos</td><td>Tiene personal, pero no hay equipos reservados.</td></tr>
+      <tr><td>Entregado</td><td>Ya no queda nada por entregar.</td></tr>
+      <tr><td>En curso</td><td>Hay entregas parciales y todavía faltan equipos.</td></tr>
+      <tr><td>Por entregar</td><td>No se ha entregado ningún equipo y sí hay reservas.</td></tr>
+    </tbody>
+  </table>
+  <p>Al pie se indica cuántos eventos tienen los equipos completos y cuántos no tienen reservas. La sección «Avance por tipo» repite el cumplimiento para Programmers y para Requirements, de modo que se detecta si el atraso se concentra en un solo origen. Si la ventana es de siete días y hay eventos adicionales en los treinta, aparece el aviso «Ver 30 días».</p>
+
+  <h2>Cierres de equipos y ranking por almacenista</h2>
+  <p>El bloque de cierres resume los últimos siete días de custodia. El anillo central muestra el porcentaje de cierre y, a su lado, cuatro métricas: Assignments creadas, cerradas, promedio de horas y cierres por relevo. El promedio se pondera por la cantidad de cierres de cada almacenista, de modo que un solo cierre no distorsiona el resultado del equipo.</p>
+  <p>La nota inferior nombra a quien lidera el periodo e informa cuántas custodias siguen abiertas. El ranking presenta hasta tres almacenistas con sus cierres, sus asignaciones creadas y su promedio de horas. Al pie se ven las Assignments activas y pendientes. Este bloque sirve para detectar custodia que quedó abierta: un cierre pendiente inmoviliza el equipo.</p>
+
+  <h2>Casos especiales</h2>
+  <p>El bloque cuenta los equipos con novedad reportada. Muestra tres cifras —abiertos, en seguimiento y cerrados— y una barra de distribución proporcional. La nota indica el porcentaje de casos resueltos y, cuando existen, cuántos son de daño y cuántos de pérdida. Debajo se listan hasta tres casos sin cerrar con la placa, el tipo, el trabajador y una marca de estado. El cálculo se hace sobre los últimos trescientos registros que devuelve la API.</p>
+
+  <h2>Inventario por estado</h2>
+  <p>El bloque reparte todos los equipos entre seis filas: disponibles (activos sin custodia), en custodia (entregados o reservados), mantenimiento, caso especial, protegidos y de baja. Cada fila muestra la cantidad, una barra con su porcentaje del total y una descripción corta. El encabezado indica el total y el porcentaje disponible. La fila «Caso especial» se obtiene restando a los inactivos el mantenimiento, los protegidos y las bajas; si esa resta da negativo, se muestra cero. Al pie se resumen los equipos activos e inactivos.</p>
+
+  <h2>Pendientes operativos</h2>
+  <p>Este bloque concentra lo que frena la operación: pendientes críticos, vencidos, por vencer, actas por recibir y equipos bloqueados por custodia. La nota recuerda el total de pendientes y una regla de peso: un cierre vencido sin acta frena la entrega de equipos nuevos. Debajo se listan los tres cierres más urgentes con su etiqueta de severidad y el texto de vencimiento. En el pie aparece la relación entre los frentes abiertos del turno y el umbral configurado, que por defecto es de ocho.</p>
+
+  <h2>Últimas Assignments</h2>
+  <p>La tabla muestra las seis Assignments más nuevas con código, trabajador, origin, estado, cantidad de equipos y fecha de creación. El estado se colorea según sea Pendiente, Activa, Cerrada o Anulada. Es la forma más rápida de confirmar que una entrega quedó registrada con el trabajador correcto y con el número de equipos esperado.</p>
+
+  <h2>Mi turno</h2>
+  <p>El bloque responde por la responsabilidad del relevo. Indica si hay un acta abierta, su código, para quién es y su estado; si no la hay, explica que al entregar el turno se congela lo pendiente y el entrante hereda la responsabilidad. Luego muestra los frentes abiertos, las actas por recibir de otros almacenistas y una barra de capacidad usada, que se vuelve roja al llegar al umbral. Las actas por recibir se listan con el botón «Recibir», que lleva a Operaciones.</p>
+
+  <h2>Cómo leer los porcentajes</h2>
+  <p>Todos los porcentajes del panel son enteros entre cero y cien y se calculan sobre el total correspondiente; cuando el total es cero, el porcentaje también es cero, de modo que un bloque vacío nunca muestra una división indefinida. Por el redondeo, la suma de varias filas puede no dar exactamente cien, y eso no indica un error.</p>
+  <p>Conviene leer el porcentaje junto con su cifra absoluta: un cumplimiento del cien por ciento sobre dos equipos reservados no significa lo mismo que sobre cuarenta. Un porcentaje de custodia alto tampoco es un logro; indica cuánto inventario está comprometido y, por tanto, cuánto queda libre para asignar.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Antes de prometer equipos a un evento, revise el indicador de disponibles y el bloque de pendientes. Si los equipos bloqueados por custodia son muchos, la entrega nueva puede requerir primero un cierre.</aside>
+
+  <h2>Qué hacer si un indicador queda desactualizado</h2>
+  <p>Cada fuente del panel se consulta por separado y, si una falla, las demás siguen visibles con su último dato bueno. El encabezado avisa con «Algunos indicadores no se pudieron actualizar» cuando falló una parte, o «No se pudieron cargar los indicadores. Revisa la conexión.» cuando fallaron todas.</p>
+  <ol class="steps">
+    <li><b>Mire la píldora de conexión.</b> Si dice «Reconectando…», espere unos segundos: al restablecerse el socket se programa una recarga.</li>
+    <li><b>Pulse el botón de refresco</b> del encabezado para forzar la recarga de todos los bloques.</li>
+    <li><b>Recupere el foco de la ventana.</b> Al volver a la pestaña, el panel recarga por su cuenta.</li>
+    <li><b>Verifique el sello de actualización.</b> Si la hora no cambia después del intento, el problema es de red o del servicio, no de la pantalla.</li>
+    <li><b>Confirme el dato en el módulo de origen.</b> Inventario, Assignments u Operaciones muestran la información vigente.</li>
+  </ol>
+  <p>Resultado esperado: la hora del sello se actualiza y el aviso desaparece. Si el aviso persiste y el trabajo depende de una cifra concreta, contraste el dato en el módulo correspondiente antes de decidir; no use un indicador marcado como desactualizado para justificar una entrega o un cierre.</p>
+  <aside class="callout callout--warning"><b>Importante</b> El panel es de consulta. Los cambios de estado, los cierres y las entregas se hacen en sus módulos; recargar el panel no corrige un registro mal diligenciado.</aside>
+</section>

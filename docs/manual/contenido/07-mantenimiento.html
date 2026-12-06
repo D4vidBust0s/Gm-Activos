@@ -1,0 +1,129 @@
+<section class="chapter" data-num="7" data-part="II" data-title="Mantenimiento y seguimiento" data-summary="Mantenimiento registra el paso de un equipo por el taller: quién lo atiende, qué se hizo, cuánto avanzó, qué evidencias existen y cómo queda al finalizar." data-highlights="Inicio|Bitácora|Progreso|Pausa|Seguimiento|Vencimientos">
+  <h2>Cuándo se entra a mantenimiento</h2>
+  <p class="lead">Un equipo entra a mantenimiento cuando deja de estar operativo y debe intervenirse: una falla reportada, un daño detectado al recibirlo, una revisión preventiva. Ese paso no se improvisa con un cambio de estado: se registra en el proceso de mantenimiento, que deja técnico, bitácora, evidencias y cierre.</p>
+  <p>La regla es estricta y tiene una razón. El cambio de estado genérico de la ficha solo permite alternar entre Activo e Inactivo con motivo Protegido o Baja; si se intenta poner el equipo en mantenimiento por esa vía, el servidor responde con un conflicto. Así se evita que un equipo quede marcado como «en taller» sin responsable, sin pasos y sin evidencia, y que después nadie pueda explicar qué se le hizo ni cuándo volvió a operar.</p>
+  <p>Por eso también un equipo nuevo se crea, por defecto, como Protegido y se activa después: la única puerta de entrada al mantenimiento es la pantalla Maintenance, y la única puerta de salida es el cierre del registro. Un equipo en mantenimiento no puede asignarse, reservarse ni entregarse mientras el registro siga abierto.</p>
+  <aside class="callout callout--warning"><b>Importante</b> No intente simular el mantenimiento inactivando el equipo con otro motivo. El registro de mantenimiento es el que sostiene la trazabilidad del taller y el que alimenta los indicadores de vencimiento.</aside>
+
+  <h2>Iniciar un mantenimiento</h2>
+  <p>La pantalla Maintenance tiene dos partes: arriba, el formulario para iniciar un mantenimiento; abajo, el listado de equipos que ya están en mantenimiento. El formulario no carga equipos hasta que usted busque o aplique un filtro, así que el primer paso siempre es localizar la placa.</p>
+  <figure data-img="11-mantenimiento.png" data-caption="Pantalla Maintenance con el formulario de inicio, los filtros de búsqueda y el listado de equipos en mantenimiento."></figure>
+  <ol class="steps">
+    <li><b>Busque el equipo</b> por placa o descripción, o use los filtros de categoría, subcategoría, ubicación, estado y motivo.</li>
+    <li><b>Seleccione la fila</b> con el botón «Seleccionar». Solo se habilitan los equipos disponibles; el resto muestra «No disponible».</li>
+    <li><b>Elija el tipo:</b> Preventivo o Correctivo.</li>
+    <li><b>Verifique el técnico.</b> Se toma de la sesión autenticada y no se puede editar.</li>
+    <li><b>Describa la falla</b> o el trabajo por realizar. Este texto será la referencia del registro.</li>
+    <li><b>Adjunte evidencias</b> si las tiene: hasta cinco archivos de máximo 4 MB cada uno.</li>
+    <li><b>Marque «Requiere seguimiento»</b> si el equipo debe quedar bajo observación y elija la fecha de inicio del seguimiento.</li>
+    <li><b>Pulse «Iniciar mantenimiento».</b> El aviso confirma que el equipo quedó inactivo.</li>
+  </ol>
+  <figure data-img="12-mantenimiento-seleccion.png" data-caption="Selección del equipo para mantenimiento, con la ficha resumida de la placa elegida y los datos del registro."></figure>
+  <p>Resultado esperado: el equipo pasa a Inactivo con motivo Mantenimiento, desaparece de los selectores de disponibilidad y aparece en el listado inferior y en Activos. Si el sistema rechaza el inicio, revise si el equipo tiene reservas activas, si dejó de estar disponible mientras diligenciaba el formulario o si ya existe un mantenimiento en proceso para esa placa. En todos esos casos el mensaje lo indica y el formulario conserva los datos.</p>
+  <p>El técnico registrado es siempre el usuario de la sesión. Esta decisión evita suplantaciones y permite que el cierre por relevo conserve los dos nombres: quien inició y quien finalizó. Tampoco se registran costos ni próxima fecha de mantenimiento, porque el sistema no administra esas variables.</p>
+
+  <h2>Activos: estado, progreso y línea de tiempo</h2>
+  <p>La pantalla Activos es el taller propiamente dicho. El listado muestra los equipos en mantenimiento con su placa, categoría, subcategoría, ubicación, descripción y estado; debajo de cada equipo aparece una barra con su progreso, y al pulsar la fila se expande o se oculta todo el detalle.</p>
+  <figure data-img="13-mantenimiento-activos.png" data-caption="Activos en mantenimiento con la barra de progreso bajo cada equipo y la búsqueda por placa o descripción."></figure>
+  <p>Al abrir un equipo se ve su imagen, su descripción y tres estados en paralelo: el del equipo, el del mantenimiento y el del seguimiento, además del progreso actual. Si el equipo tiene restricciones, aparecen en un recuadro de advertencia. Las acciones disponibles son finalizar el mantenimiento, sacarlo de mantenimiento o cerrar el seguimiento pendiente, según el caso. Si no hay un mantenimiento en proceso, la pantalla lo advierte y no permite finalizar ni sacar hasta regularizar el registro.</p>
+  <figure data-img="14-mantenimiento-detalle.png" data-caption="Detalle del mantenimiento con el progreso, las acciones de cierre, la bitácora del mantenimiento en curso y la línea de tiempo."></figure>
+  <p>Más abajo está la línea de tiempo de mantenimientos. Cada registro se puede colapsar o expandir desde su punto o desde su encabezado, y muestra la fecha de inicio, la cantidad de pasos, el estado, la descripción, quién inició, quién finalizó, el resultado y su propia barra de progreso al final. Dentro de cada registro quedan su bitácora histórica, su seguimiento y sus evidencias. Solo el mantenimiento abierto tiene además la sección «Bitácora del mantenimiento en curso».</p>
+
+  <h2>Bitácora de pasos: avance e imágenes</h2>
+  <p>La bitácora es el corazón del registro. Cada paso describe una acción realizada y declara el avance acumulado del trabajo, en porcentaje. El progreso del mantenimiento no se arrastra con el mouse: se calcula con el avance del último paso registrado. Sin pasos, el progreso es cero; al finalizar, llega a cien.</p>
+  <ol class="steps">
+    <li><b>Escriba el paso</b> en el campo de la bitácora, con una descripción concreta de lo que se hizo.</li>
+    <li><b>Indique el avance acumulado.</b> El campo propone un valor diez puntos mayor que el progreso actual; ajústelo a la realidad.</li>
+    <li><b>Adjunte imágenes</b> del paso si aportan evidencia: hasta cinco, de máximo 4 MB cada una.</li>
+    <li><b>Pulse «Agregar paso».</b> El aviso confirma el registro con el progreso resultante.</li>
+    <li><b>Para corregir,</b> use «Editar» y ajuste texto o avance; para retirar el paso, use «Eliminar» y confirme.</li>
+  </ol>
+  <p>Resultado esperado: el paso aparece numerado en la bitácora con su autor, su fecha y su porcentaje, y la barra del mantenimiento se actualiza al valor del último paso. Cada paso admite agregar, renombrar, reemplazar, previsualizar y eliminar sus imágenes; al eliminar el paso se borran también sus imágenes, y esa acción no se puede deshacer.</p>
+  <p>Los pasos antiguos, registrados antes de que existiera el avance manual, no tienen porcentaje y se calculan con la regla anterior: diez por ciento por paso con tope de noventa y cinco. La pantalla lo advierte y sugiere editarlos para fijar su avance real. Cualquier almacenista autorizado puede agregar pasos, de modo que el trabajo no se detiene cuando cambia el turno.</p>
+
+  <h2>Adjuntos del mantenimiento</h2>
+  <p>Además de las imágenes de cada paso, el mantenimiento acepta hasta cinco adjuntos generales de máximo 4 MB cada uno: imágenes, PDF, Word, Excel, PowerPoint, TXT, CSV o ZIP. Se guardan aparte del equipo, en su propio registro de adjuntos, y se pueden agregar, renombrar, reemplazar, previsualizar, descargar y eliminar.</p>
+  <p>La diferencia entre una imagen de paso y un adjunto general es de propósito. La imagen del paso documenta una acción concreta y aparece como rama de ese paso en la línea de tiempo; el adjunto general acompaña el mantenimiento completo —una factura, un informe del proveedor, un manual— y se consulta como evidencia del registro. Si el archivo supera los 4 MB o el tipo no está permitido, el sistema lo rechaza con un mensaje que nombra el archivo.</p>
+
+  <h2>Pausa justificada</h2>
+  <p>Un mantenimiento puede quedar detenido por una razón legítima: falta un repuesto, el proveedor no ha respondido, el equipo está en otra sede. Para que esa espera no se confunda con un abandono, existe la pausa justificada: exige una nota, registra autor y fecha, actualiza el responsable y renueva la ventana de cuarenta y ocho horas sin avance. No cierra el mantenimiento ni cambia el estado del equipo.</p>
+  <ol class="steps">
+    <li><b>Ubique el mantenimiento en proceso</b> dentro de la línea de tiempo del equipo.</li>
+    <li><b>Pulse «Justificar pausa».</b> Se abre el formulario con el motivo.</li>
+    <li><b>Escriba la nota</b> explicando qué se espera y desde cuándo. Sin nota no se registra la pausa.</li>
+    <li><b>Confirme.</b> El registro muestra el responsable actualizado y la nueva fecha de renovación.</li>
+  </ol>
+  <p>Resultado esperado: el mantenimiento deja de marcarse como estancado y la cuenta de horas sin avance vuelve a empezar. La pausa no sustituye el avance: si el trabajo se reanuda, registre el paso correspondiente para que el progreso lo refleje.</p>
+
+  <h2>Finalizar: Disponible o Baja</h2>
+  <p>El cierre es la decisión más importante del proceso, porque define qué pasa con el equipo. Solo hay dos resultados posibles y ambos se registran con una descripción final de lo realizado.</p>
+  <ol class="steps">
+    <li><b>Pulse «Finalizar mantenimiento»</b> en el detalle del equipo.</li>
+    <li><b>Elija el resultado:</b> «Equipo disponible» o «Dar de baja».</li>
+    <li><b>Escriba la descripción final.</b> Resuma el trabajo, los repuestos y las pruebas realizadas.</li>
+    <li><b>Confirme.</b> El aviso indica que el mantenimiento quedó finalizado y el historial guardado.</li>
+  </ol>
+  <p>Si el resultado es Disponible, el equipo vuelve a Activo y puede asignarse de nuevo; el mantenimiento queda Finalizado con su bitácora, sus adjuntos y su progreso al cien por ciento. Si el resultado es Baja, el equipo queda retirado del inventario de forma definitiva y conserva todo su registro; además, el seguimiento se cierra automáticamente con la nota «Equipo dado de baja».</p>
+  <p>Existe una variante rápida, «Sacar de mantenimiento», que cierra el registro como Disponible conservando la descripción existente. Úsela cuando el trabajo ya está resuelto y solo falta devolver el equipo a operación; para un cierre con detalle, prefiera «Finalizar mantenimiento».</p>
+  <table class="grid" data-caption="Estados del mantenimiento y qué representa cada nivel de progreso.">
+    <thead><tr><th>Estado o progreso</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td>En proceso</td><td>El mantenimiento está abierto; el equipo permanece inactivo y no puede asignarse.</td></tr>
+      <tr><td>Finalizado</td><td>El registro se cerró con un resultado y quedó en la línea de tiempo como historial.</td></tr>
+      <tr><td>Progreso 0 %</td><td>No hay pasos registrados o ninguno declara avance.</td></tr>
+      <tr><td>Progreso parcial</td><td>Corresponde al avance del último paso con porcentaje registrado.</td></tr>
+      <tr><td>Progreso 100 %</td><td>El mantenimiento se finalizó; el valor queda fijado en el registro.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Reingreso a mantenimiento</h2>
+  <p>Un equipo puede volver al taller, pero solo si el mantenimiento anterior terminó como Disponible. Si terminó como Baja, no hay reingreso: el equipo salió del inventario. Cada reingreso crea un registro nuevo, con su propio identificador, su bitácora, su seguimiento, sus adjuntos y su progreso; el anterior queda Finalizado y conserva su bitácora dentro de la línea de tiempo.</p>
+  <p>Solo puede existir un mantenimiento en proceso por equipo. Esa restricción evita que dos personas trabajen sobre la misma placa con registros paralelos y que el progreso se contradiga. Antes de iniciar un reingreso, revise la línea de tiempo: si aparece un registro abierto, ciérrelo primero.</p>
+
+  <h2>Seguimiento y Monitoring</h2>
+  <p>El seguimiento es opcional y sirve para vigilar un equipo después de una intervención. Se activa al iniciar el mantenimiento con la casilla correspondiente y una fecha de inicio; queda en estado Pendiente y se alimenta con anotaciones firmadas con autor, fecha y hora.</p>
+  <figure data-img="15-monitoreo.png" data-caption="Monitoring con los seguimientos activos, sus anotaciones firmadas y las acciones para ver el equipo o cerrar el seguimiento."></figure>
+  <p>La pantalla Monitoring reúne todos los seguimientos activos. Cada tarjeta muestra la placa, la marca «Seguimiento pendiente», el badge de vencimiento, la descripción del equipo, su categoría, subcategoría y ubicación, el tipo de mantenimiento, quién lo inició, la fecha de inicio, el progreso y la lista de anotaciones. Desde allí se agrega una anotación, se abre el equipo en Activos o se cierra el seguimiento.</p>
+  <ol class="steps">
+    <li><b>Abra Monitoring</b> desde Maintenance o desde el menú del equipo.</li>
+    <li><b>Busque la placa</b> si hay varios seguimientos activos.</li>
+    <li><b>Escriba la anotación</b> con lo observado y pulse «Agregar anotación».</li>
+    <li><b>Cierre el seguimiento</b> cuando el equipo esté estable: escriba la nota de cierre y confirme.</li>
+  </ol>
+  <p>Resultado esperado: cada anotación aparece numerada con su autor y su fecha, y al cerrar el seguimiento la tarjeta desaparece de Monitoring. El cierre exige una nota; sin ella, el sistema no lo permite. Un seguimiento cerrado no se reabre: si el equipo vuelve a requerir observación, se genera con un nuevo mantenimiento.</p>
+
+  <h2>Vencimientos, estancamiento y severidades</h2>
+  <p>Cada mantenimiento tiene un plazo y una señal de actividad. El vencimiento se calcula sumando cinco días a la fecha de inicio; los dos días siguientes se consideran críticos. Además, un mantenimiento se marca como estancado cuando pasan cuarenta y ocho horas sin un paso nuevo ni una pausa justificada.</p>
+  <table class="grid" data-caption="Reglas de operación del mantenimiento y su efecto.">
+    <thead><tr><th>Regla</th><th>Valor</th><th>Efecto</th></tr></thead>
+    <tbody>
+      <tr><td>Vencimiento</td><td>Inicio + 5 días</td><td>El badge de severidad avisa del plazo; después del vencimiento se marca como crítico.</td></tr>
+      <tr><td>Estancamiento</td><td>48 horas sin paso ni pausa</td><td>El mantenimiento se marca como estancado y sube de severidad.</td></tr>
+      <tr><td>Pausa justificada</td><td>Renueva 48 horas</td><td>Requiere nota, registra autor y fecha y actualiza el responsable.</td></tr>
+      <tr><td>Bitácora de pasos</td><td>Cada paso guarda avance, autor y fecha</td><td>El paso admite hasta 5 imágenes de 4 MB y se puede editar o eliminar.</td></tr>
+      <tr><td>Adjuntos generales</td><td>Máximo 5 de 4 MB</td><td>Imágenes o documentos del mantenimiento completo.</td></tr>
+      <tr><td>Mantenimientos en proceso</td><td>Uno por equipo</td><td>El reingreso exige cerrar el anterior.</td></tr>
+    </tbody>
+  </table>
+  <p>En Activos, cada mantenimiento en proceso muestra el badge de severidad, el responsable y el botón «Justificar pausa». En Monitoring, el badge indica el vencimiento del seguimiento. Estos indicadores no bloquean el trabajo por sí solos, pero alimentan los pendientes operativos y el panel de control, donde se ven como críticas o vencidas.</p>
+  <p>Existe además un umbral de trabajo en curso por almacenista: cuando se acumulan demasiados mantenimientos abiertos de la misma persona, el sistema genera un aviso y, según la configuración de la operación, puede rechazar el inicio con un mensaje de límite alcanzado. La intención es que nadie acumule registros que no podrá atender.</p>
+
+  <h2>Cierre por relevo</h2>
+  <p>El turno cambia y el trabajo no siempre termina. Por eso el mantenimiento registra quién lo inició y quién lo finalizó: quien recibe el turno puede cerrar un mantenimiento iniciado por otro almacenista, y el registro conserva ambos nombres. Esa continuidad es la que evita que un equipo quede inmovilizado porque su responsable salió de turno.</p>
+  <p>Al asumir un mantenimiento ajeno, revise la bitácora y el progreso antes de actuar: el avance declarado es la única referencia de lo que falta. Si va a continuar el trabajo, agregue un paso con el avance real; si solo está justificando una espera, registre la pausa con su nota.</p>
+
+  <h2>Errores frecuentes</h2>
+  <table class="grid" data-caption="Errores frecuentes en el mantenimiento, su causa y la solución.">
+    <thead><tr><th>Lo que ve</th><th>Causa probable</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td>El cambio de estado a Mantenimiento se rechaza</td><td>El mantenimiento solo se inicia desde Maintenance.</td><td>Abra Maintenance, seleccione el equipo e inicie el registro.</td></tr>
+      <tr><td>«Solo se pueden seleccionar equipos disponibles»</td><td>El equipo está en custodia, reservado o protegido.</td><td>Descargue la custodia, libere la reserva o active el equipo.</td></tr>
+      <tr><td>No aparece el botón para finalizar</td><td>No hay un mantenimiento en proceso para esa placa.</td><td>Revise la línea de tiempo y regularice el registro.</td></tr>
+      <tr><td>«Máximo 5 adjuntos por mantenimiento»</td><td>Ya se cargaron los cinco permitidos.</td><td>Elimine uno o use las imágenes del paso correspondiente.</td></tr>
+      <tr><td>«El archivo supera los 4 MB»</td><td>El archivo excede el límite por adjunto.</td><td>Reduzca su tamaño o comprímalo antes de cargarlo.</td></tr>
+      <tr><td>El mantenimiento figura estancado</td><td>Pasaron 48 horas sin paso ni pausa.</td><td>Registre el avance real o justifique la pausa con una nota.</td></tr>
+      <tr><td>El equipo no vuelve a los selectores</td><td>El mantenimiento sigue abierto o el equipo quedó de baja.</td><td>Finalice el mantenimiento como Disponible o verifique el resultado del cierre.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout--tip"><b>Consejo</b> Registre el paso en el momento en que ocurre. Un mantenimiento con bitácora al día explica solo lo que pasó, sostiene el progreso y evita las alertas por estancamiento.</aside>
+</section>

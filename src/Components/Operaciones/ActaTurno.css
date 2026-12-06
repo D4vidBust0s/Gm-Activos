@@ -1,0 +1,189 @@
+.acta-turno-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acta-turno__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.acta-turno {
+  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  padding: 24px;
+  color: #1f2937;
+}
+
+.acta-turno__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid #890000;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.acta-turno__empresa {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #890000;
+  font-weight: 700;
+}
+
+.acta-turno__head h2 {
+  margin: 4px 0 2px;
+  font-size: 1.15rem;
+}
+
+.acta-turno__codigo {
+  margin: 0;
+  font-family: monospace;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.acta-turno__estado {
+  border: 1px solid #d7dbe2;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.acta-turno__firmantes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.acta-turno__firmantes > div {
+  border: 1px solid #eceef2;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.acta-turno__firmantes span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+
+.acta-turno__firmantes small {
+  color: #6b7280;
+  font-size: 0.72rem;
+}
+
+.acta-turno__bloque {
+  margin-bottom: 16px;
+}
+
+.acta-turno__bloque h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  margin: 0 0 6px;
+}
+
+.acta-turno__bloque p {
+  margin: 0;
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+}
+
+.acta-turno__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.acta-turno__tabla th,
+.acta-turno__tabla td {
+  border: 1px solid #e6e8ec;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.acta-turno__tabla th {
+  background: #f8f9fb;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.acta-turno__excluido {
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.acta-turno__vacio {
+  text-align: center;
+  color: #6b7280;
+}
+
+.acta-turno__firmas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 34px;
+}
+
+.acta-turno__firma {
+  border-top: 1px solid #1f2937;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+}
+
+.acta-turno__firma small {
+  color: #6b7280;
+}
+
+.acta-turno__pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px dashed #e6e8ec;
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #acta-turno-impresion,
+  #acta-turno-impresion * {
+    visibility: visible;
+  }
+
+  #acta-turno-impresion {
+    position: absolute;
+    inset: 0;
+    border: none;
+    padding: 0;
+  }
+
+  .acta-turno__acciones {
+    display: none;
+  }
+}

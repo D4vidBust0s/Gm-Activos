@@ -23,14 +23,83 @@ const FILTROS = [
   { value: "Cerrado", label: "Cerrados" },
 ];
 
+const CAMPOS_BUSQUEDA = [
+  { value: "", label: "Todo" },
+  { value: "placa", label: "Placa" },
+  { value: "trabajador", label: "Trabajador" },
+  { value: "origen", label: "Origin" },
+  { value: "descripcion", label: "Descripción" },
+  { value: "notas", label: "Notas" },
+];
+
+const TIPOS = [
+  { value: "", label: "Todos los tipos" },
+  { value: "Daño", label: "Daño" },
+  { value: "Pérdida", label: "Pérdida" },
+  { value: "Otro", label: "Otro" },
+];
+
+const ORIGENES = [
+  { value: "", label: "Todos los orígenes" },
+  { value: "Programmer", label: "Programmer" },
+  { value: "Requirement", label: "Requirement" },
+];
+
+const RESULTADOS = [
+  { value: "", label: "Todos los resultados" },
+  { value: "Sin resolver", label: "Sin resolver" },
+  { value: "Disponible", label: "Disponible" },
+  { value: "Baja", label: "Baja" },
+];
+
+const fechaLocalISO = (fecha = new Date()) => {
+  const local = new Date(fecha.getTime() - fecha.getTimezoneOffset() * 60 * 1000);
+  return local.toISOString().slice(0, 10);
+};
+
+const sumarDias = (dias) => {
+  const fecha = new Date();
+  fecha.setDate(fecha.getDate() + dias);
+  return fechaLocalISO(fecha);
+};
+
 export default function AssignmentCases() {
+  const hoy = fechaLocalISO();
   const [estado, setEstado] = useState("");
   const [busqueda, setBusqueda] = useState("");
+  const [campo, setCampo] = useState("");
+  const [tipo, setTipo] = useState("");
+  const [origenTipo, setOrigenTipo] = useState("");
+  const [resultado, setResultado] = useState("");
+  const [desde, setDesde] = useState("");
+  const [hasta, setHasta] = useState("");
   const [incidentes, setIncidentes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const [notas, setNotas] = useState({});
   const [guardando, setGuardando] = useState(false);
+
+  const hayFiltros = Boolean(
+    busqueda.trim() ||
+      campo ||
+      estado ||
+      tipo ||
+      origenTipo ||
+      resultado ||
+      desde ||
+      hasta
+  );
+
+  const limpiarFiltros = () => {
+    setBusqueda("");
+    setCampo("");
+    setEstado("");
+    setTipo("");
+    setOrigenTipo("");
+    setResultado("");
+    setDesde("");
+    setHasta("");
+  };
 
   const cargar = useCallback(async () => {
     setCargando(true);
@@ -39,6 +108,12 @@ export default function AssignmentCases() {
       const data = await incidentsApi.getAll({
         estado: estado || undefined,
         q: busqueda.trim() || undefined,
+        campo: busqueda.trim() ? campo || undefined : undefined,
+        tipo: tipo || undefined,
+        origenTipo: origenTipo || undefined,
+        resultado: resultado || undefined,
+        desde: desde || undefined,
+        hasta: hasta || undefined,
       });
       setIncidentes(Array.isArray(data?.incidentes) ? data.incidentes : []);
     } catch (err) {
@@ -46,7 +121,16 @@ export default function AssignmentCases() {
     } finally {
       setCargando(false);
     }
-  }, [estado, busqueda]);
+  }, [
+    estado,
+    busqueda,
+    campo,
+    tipo,
+    origenTipo,
+    resultado,
+    desde,
+    hasta,
+  ]);
 
   useEffect(() => {
     cargar();
@@ -57,6 +141,7 @@ export default function AssignmentCases() {
 
   const resumen = useMemo(
     () => ({
+      total: incidentes.length,
       abiertos: incidentes.filter((item) => item.estado === "Abierto").length,
       seguimiento: incidentes.filter((item) => item.estado === "En seguimiento")
         .length,
@@ -133,8 +218,12 @@ export default function AssignmentCases() {
   };
 
   const contenido = (
-    <div className="assignments-page assignments-page--cases">
+    <div className="equipment-page assignments-page--cases">
       <div className="assignments-kpis">
+        <div className="equipment-kpi equipment-kpi--total">
+          <span>Total</span>
+          <strong>{resumen.total}</strong>
+        </div>
         <div className="equipment-kpi equipment-kpi--mantenimiento">
           <span>Abiertos</span>
           <strong>{resumen.abiertos}</strong>
@@ -149,23 +238,39 @@ export default function AssignmentCases() {
         </div>
       </div>
 
-      <div className="equipment-toolbar">
-        <label className="equipment-search-wrap">
+      <div className="assignment-cases-filters">
+        <div className="equipment-toolbar">
+          <label className="equipment-search-wrap">
           <FiSearch aria-hidden="true" />
           <input
             type="search"
             className="equipment-search"
-            placeholder="Buscar por placa, trabajador, origin o descripción…"
+            placeholder="Buscar casos…"
             value={busqueda}
             onChange={(evento) => setBusqueda(evento.target.value)}
+            aria-label="Buscar casos especiales"
           />
         </label>
 
         <select
           className="equipment-filter"
+          value={campo}
+          onChange={(evento) => setCampo(evento.target.value)}
+          aria-label="Campo de búsqueda"
+          title="Campo donde se busca el texto"
+        >
+          {CAMPOS_BUSQUEDA.map((opcion) => (
+            <option key={opcion.value} value={opcion.value}>
+              {opcion.value ? `Buscar en ${opcion.label}` : "Buscar en todo"}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="equipment-filter"
           value={estado}
           onChange={(evento) => setEstado(evento.target.value)}
-          aria-label="Filtrar casos"
+          aria-label="Filtrar por estado"
         >
           {FILTROS.map((filtro) => (
             <option key={filtro.value} value={filtro.value}>
@@ -174,16 +279,113 @@ export default function AssignmentCases() {
           ))}
         </select>
 
+        <select
+          className="equipment-filter"
+          value={tipo}
+          onChange={(evento) => setTipo(evento.target.value)}
+          aria-label="Filtrar por tipo de novedad"
+        >
+          {TIPOS.map((opcion) => (
+            <option key={opcion.value} value={opcion.value}>
+              {opcion.label}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="equipment-filter"
+          value={origenTipo}
+          onChange={(evento) => setOrigenTipo(evento.target.value)}
+          aria-label="Filtrar por tipo de origin"
+        >
+          {ORIGENES.map((opcion) => (
+            <option key={opcion.value} value={opcion.value}>
+              {opcion.label}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="equipment-filter"
+          value={resultado}
+          onChange={(evento) => setResultado(evento.target.value)}
+          aria-label="Filtrar por resultado"
+        >
+          {RESULTADOS.map((opcion) => (
+            <option key={opcion.value} value={opcion.value}>
+              {opcion.label}
+            </option>
+          ))}
+          </select>
+        </div>
+
+        <div className="equipment-toolbar">
+          <div className="assignment-cases-dates">
+          <input
+            type="date"
+            className="equipment-filter"
+            value={desde}
+            onChange={(evento) => setDesde(evento.target.value)}
+            aria-label="Reportado desde"
+            title="Fecha reportada desde"
+          />
+          <input
+            type="date"
+            className="equipment-filter"
+            value={hasta}
+            onChange={(evento) => setHasta(evento.target.value)}
+            aria-label="Reportado hasta"
+            title="Fecha reportada hasta"
+          />
+          <button
+            type="button"
+            className="equipment-btn equipment-btn--ghost equipment-btn--sm"
+            onClick={() => {
+              setDesde(hoy);
+              setHasta(hoy);
+            }}
+            disabled={desde === hoy && hasta === hoy}
+          >
+            Hoy
+          </button>
+          <button
+            type="button"
+            className="equipment-btn equipment-btn--ghost equipment-btn--sm"
+            onClick={() => {
+              setDesde(sumarDias(-6));
+              setHasta(hoy);
+            }}
+            disabled={desde === sumarDias(-6) && hasta === hoy}
+          >
+            7 días
+          </button>
+        </div>
+
+        {hayFiltros && (
+          <button
+            type="button"
+            className="equipment-btn equipment-btn--ghost equipment-btn--sm"
+            onClick={limpiarFiltros}
+          >
+            Limpiar filtros
+          </button>
+        )}
+
         <div className="equipment-toolbar__spacer" />
 
-        <button
-          type="button"
-          className="equipment-icon-btn"
-          onClick={cargar}
-          title="Actualizar"
-        >
-          <FiRefreshCw />
-        </button>
+        <span className="assignment-cases-count">
+          {cargando ? "Cargando…" : `${resumen.total} casos`}
+        </span>
+
+          <button
+            type="button"
+            className="equipment-icon-btn"
+            onClick={cargar}
+            title="Actualizar"
+          >
+            <FiRefreshCw />
+          </button>
+        </div>
       </div>
 
       {error && <p className="equipment-error">{error}</p>}
@@ -192,7 +394,7 @@ export default function AssignmentCases() {
         <p className="assignment-muted">Cargando casos especiales…</p>
       ) : incidentes.length === 0 ? (
         <p className="assignment-muted">
-          No hay casos especiales con estos filtros. Se crean desde una descarga
+          No hay casos especiales con estos filtros. Se crean desde un cierre
           con novedad.
         </p>
       ) : (
@@ -226,9 +428,9 @@ export default function AssignmentCases() {
                   <small>Trabajador</small>
                   {incidente.trabajador?.nombre || "—"}
                 </span>
-                <span>
+                <span title={incidente.origen?.nombre || ""}>
                   <small>Origin</small>
-                  {incidente.origen?.codigo || "—"}
+                  {incidente.origen?.codigo || incidente.origen?.nombre || "—"}
                 </span>
                 <span>
                   <small>Reportado</small>

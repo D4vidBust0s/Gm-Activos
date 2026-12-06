@@ -1,0 +1,208 @@
+<section class="chapter" data-num="8" data-part="III" data-title="Assignments: entrega y cierre" data-summary="Cómo se registra la custodia de los equipos entregados a un trabajador: creación, equipos adicionales, adicionales no inventariables, aceptación de la entrega, cierre con o sin novedad y anulación." data-highlights="Estados|Listado y filtros|Creación|Equipos adicionales|Adicionales no inventariables|Cierre|Anulación|Cambios en GM Citytv|Aviso de aprobación">
+  <h2>Qué es una Assignment y en qué se diferencia de una reserva</h2>
+  <p class="lead">Este capítulo explica cómo se registra la custodia de los equipos que salen del almacén con un trabajador. Una Assignment prueba quién recibió qué equipo, para qué evento y cuándo lo devolvió; mientras esté abierta, el equipo queda bloqueado y no puede entregarse a nadie más.</p>
+  <p>El flujo empieza en GM Citytv, cuando un gestor aprueba o agenda un Programmer o un Requirement con personal y equipos. En ese momento se crean las reservas: cada placa queda comprometida para una franja concreta. La reserva, sin embargo, no dice nada sobre la entrega física. La Assignment aparece cuando el almacenista alista los equipos y los pone en manos del trabajador. Por eso el sistema maneja dos bloqueos complementarios: la reserva protege la franja del evento y la custodia protege el equipo hasta que alguien lo recibe de vuelta.</p>
+  <table class="grid" data-caption="Diferencias entre una reserva y una Assignment.">
+    <thead><tr><th>Aspecto</th><th>Reserva</th><th>Assignment (custodia)</th></tr></thead>
+    <tbody>
+      <tr><td>Origen</td><td>Se crea al aprobar o agendar el requerimiento.</td><td>La crea un almacenista en GM-Activos.</td></tr>
+      <tr><td>Qué bloquea</td><td>Una placa en una franja de fecha y hora.</td><td>La placa completa, sin importar la fecha.</td></tr>
+      <tr><td>Qué prueba</td><td>Que el equipo está comprometido para un evento.</td><td>Que el trabajador lo recibió y lo devolvió.</td></tr>
+      <tr><td>Cuándo termina</td><td>Al rechazar, editar con cambios logísticos o eliminar el origen.</td><td>Al cerrar o anular la custodia.</td></tr>
+    </tbody>
+  </table>
+  <p>La consecuencia práctica es que un equipo con custodia no se puede reservar en otro Programmer o Requirement aunque las franjas no se crucen, y tampoco se puede inactivar, enviar a mantenimiento ni retirar del requerimiento. El bloqueo es duro a propósito: si el equipo está físicamente en manos de una persona, el inventario no puede prometerlo a un segundo evento.</p>
+  <aside class="callout callout--note"><b>Nota</b> En la interfaz el cierre de la custodia se llama <b>Cerrar</b>. Las rutas internas conservan el nombre <b>descargar</b>; son la misma operación.</aside>
+
+  <h2>Estados de una Assignment</h2>
+  <p>Cada estado determina qué acciones están disponibles en el listado y en el detalle, y qué le ocurre al equipo en el inventario.</p>
+  <table class="grid" data-caption="Estados de una Assignment y su significado operativo.">
+    <thead><tr><th>Estado</th><th>Significado</th><th>Acciones disponibles</th></tr></thead>
+    <tbody>
+      <tr><td>Pendiente</td><td>Los equipos están apartados y bloqueados, pero el trabajador todavía no ha recibido.</td><td>Confirmar, agregar equipos, anular, ver detalle.</td></tr>
+      <tr><td>Activa</td><td>La entrega ya se registró y el trabajador tiene los equipos. Corre la antigüedad.</td><td>Cerrar, agregar equipos, ver detalle.</td></tr>
+      <tr><td>Cerrada</td><td>Se recibieron y revisaron los equipos y se registró el resultado. La custodia terminó.</td><td>Solo consulta e historial.</td></tr>
+      <tr><td>Anulada</td><td>La entrega nunca ocurrió. Los equipos se liberan y la reserva del requerimiento sigue viva.</td><td>Solo consulta e historial.</td></tr>
+    </tbody>
+  </table>
+  <p>Las transiciones válidas son pocas: una pendiente pasa a activa al confirmar la entrega y a anulada al anularla con motivo; una activa vuelve a pendiente si se le agregan equipos, porque la entrega debe confirmarse otra vez con el inventario completo, y pasa a cerrada cuando se cierra. No existe el paso inverso: una Assignment cerrada o anulada no se reabre.</p>
+  <p>El estado del equipo se deriva de la custodia: pendiente o activa lo muestran como <b>Activo / Asignado</b> con el código y el trabajador; sin novedad vuelve a <b>Activo / Disponible</b>; con novedad queda <b>Inactivo</b> por <b>Mantenimiento</b> o por <b>Novedad</b>, fuera de disponibilidad.</p>
+
+  <h2>El listado de Assignments</h2>
+  <p>La pantalla <b>Assignments → Current</b> es el tablero de custodia. Abre sin filtro de fecha para que el almacenista no pierda de vista un equipo que salió y no ha vuelto; la fecha se acota con el calendario o con <b>Hoy</b>, y <b>Todos</b> quita ese filtro.</p>
+  <figure data-img="16-assignments.png" data-caption="Listado de Assignments con los indicadores, los filtros y las columnas de responsable y antigüedad."></figure>
+  <p>Arriba hay cuatro indicadores: <b>Pendientes</b>, <b>Activas</b>, <b>Equipos en custodia</b> y <b>Novedades abiertas</b>. El tercero cuenta placas, no documentos, y por eso puede ser mayor que la suma de los dos primeros; el cuarto enlaza con los casos especiales del capítulo 10.</p>
+  <ul class="bullets">
+    <li><b>Estado</b>: Actuales (inicial, reúne pendientes y activas), Pendientes, Activas, Cerradas, Anuladas y Todas.</li>
+    <li><b>Origen</b>: todos, Programmer o Requirement.</li>
+    <li><b>Evento</b>: eventos con Assignments en la fecha elegida o en todas las fechas.</li>
+    <li><b>Responsable</b>: todos, Míos (el almacenista de la sesión) o Sin responsable.</li>
+    <li><b>Vencidas</b>: deja solo las custodias con severidad vencida o crítica.</li>
+    <li><b>Fecha del evento</b>: campo de fecha con los atajos Hoy y Todos.</li>
+  </ul>
+  <p>La búsqueda libre encuentra por código de la Assignment, nombre del trabajador, código o nombre del origin y placa. Las columnas son Código —que abre el detalle—, Trabajador con su cargo, Origin con su estado, Equipos, Estado, Responsable, Antigüedad, Creada, Aceptación, Cierre y el grupo de acciones.</p>
+  <p><b>Responsable</b> es el almacenista que responde por la custodia en este momento. Nace con quien la crea y se transfiere al recibir un acta de turno. Si el cierre lo firmó otra persona, debajo del nombre aparece <b>Cerrada por relevo</b>. <b>Antigüedad</b> es un cálculo, no un campo guardado: una pendiente con fecha de evento vence al final de ese día más 2 horas; una activa, al final del día más 12 horas; sin fecha de evento, la ventana es de 24 horas si está pendiente y 48 si está activa. Superado el vencimiento cambia la severidad y, 24 horas después, la custodia pasa a crítica.</p>
+  <p>El indicador sirve para priorizar. Una pendiente vencida significa que el trabajador espera equipos que debieron entregarse; una activa vencida, que hay equipos fuera del almacén sin devolución registrada.</p>
+  <figure data-img="36-assignment-pendiente.png" data-caption="Assignment en estado Pendiente dentro del listado, con las acciones Confirmar, Agregar equipos y Anular."></figure>
+  <p>Las acciones cambian con el estado: el ojo abre el detalle, el ícono de suma abre <b>Agregar equipos</b> en pendientes y activas, <b>Confirmar</b> y la anulación aparecen solo en pendientes, y <b>Cerrar</b> solo en activas.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Use <b>Míos</b> al empezar el turno y <b>Vencidas</b> al terminarlo. La primera vista le dice qué le corresponde; la segunda, qué quedó debiendo.</aside>
+
+  <h2>Crear una Assignment</h2>
+  <p>Crear una Assignment es apartar formalmente los equipos de un requerimiento para un trabajador concreto. El origen debe estar <b>Aprobada</b> o <b>Agendado</b>, porque antes de esa decisión los equipos no están reservados ni el personal confirmado. Verifique también que el trabajador esté activo en la nómina, con grupo asignado, y que los equipos sigan sin custodia.</p>
+  <ol class="steps">
+    <li><b>Abra Assignments → New</b> con el botón <b>Nueva Assignment</b>. Si llegó desde el aviso de aprobación, el requerimiento ya viene preseleccionado.</li>
+    <li><b>Ubique el requerimiento</b> con la búsqueda por código o nombre, el tipo y el rango de fechas, que por defecto cubre desde hoy hasta 30 días adelante.</li>
+    <li><b>Seleccione la tarjeta.</b> Muestra código, estado, nombre, fecha, número de personas y equipos reservados, además de cuántos están en custodia y cuántos pendientes. Si le falta personal o equipos, aparece <b>Sin equipos o personal pendiente</b>.</li>
+    <li><b>Elija el trabajador.</b> La lista trae nombre, cargo y grupo, y excluye a quienes ya tienen custodia activa en ese requerimiento.</li>
+    <li><b>Marque los equipos.</b> Cada opción muestra imagen genérica, placa, descripción y restricciones. Los no asignables aparecen deshabilitados con el motivo: en custodia de otro trabajador, reservados en otro origen o no disponibles.</li>
+    <li><b>Escriba observaciones</b> si necesita dejar constancia para el turno siguiente. Es opcional y queda en el documento y en el historial.</li>
+    <li><b>Confirme con Crear Assignment.</b> El botón se habilita solo con requerimiento, trabajador y al menos un equipo.</li>
+    <li><b>Confirme la entrega</b> en el modal que se abre, o elija <b>Ir a Current</b> para hacerlo después. La custodia queda <b>Pendiente</b> hasta ese momento; el procedimiento está en el capítulo 9.</li>
+  </ol>
+  <figure data-img="17-nueva-assignment.png" data-caption="Pantalla New Assignment con la lista de requerimientos elegibles y el formulario de trabajador y equipos."></figure>
+  <p><b>Resultado esperado.</b> Se crea la Assignment con código propio en estado <b>Pendiente</b>, cada equipo queda <b>Activo / Asignado</b> con el identificador de la custodia y el historial registra la creación con nombre, identificador y fecha del almacenista.</p>
+  <p><b>Si algo falla.</b> Las validaciones del formulario aparecen en rojo y desaparecen al corregir la selección. Los rechazos del servidor se resumen en la tabla siguiente.</p>
+  <table class="grid" data-caption="Mensajes frecuentes al crear una Assignment y cómo resolverlos.">
+    <thead><tr><th>Mensaje</th><th>Causa</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Selecciona un Programmer o Requirement.</td><td>No hay tarjeta elegida.</td><td>Haga clic en una tarjeta del panel izquierdo.</td></tr>
+      <tr><td>Selecciona el trabajador que recibirá los equipos.</td><td>Lista vacía o sin elegir.</td><td>Elija otro trabajador o revise si todos ya tienen custodia.</td></tr>
+      <tr><td>Selecciona al menos un equipo.</td><td>No hay placas marcadas.</td><td>Marque una o varias placas asignables.</td></tr>
+      <tr><td>Solo se pueden asignar origenes Aprobados o Agendados.</td><td>El requerimiento cambió de estado.</td><td>Actualice el panel y elija otro requerimiento.</td></tr>
+      <tr><td>El trabajador ya tiene una Assignment activa para este requerimiento.</td><td>Otro almacenista se adelantó.</td><td>Elija otro trabajador o cierre la custodia existente.</td></tr>
+      <tr><td>El equipo X ya tiene una Assignment activa.</td><td>La placa salió con otra custodia.</td><td>Quite esa placa y actualice el detalle.</td></tr>
+      <tr><td>El equipo X no tiene una reserva activa de este requerimiento.</td><td>La reserva se liberó o el equipo no pertenece al origen.</td><td>Verifique el requerimiento en GM Citytv.</td></tr>
+      <tr><td>Máximo 50 equipos por Assignment.</td><td>Se superó el tope de placas por custodia.</td><td>Divida la entrega o reduzca la selección.</td></tr>
+    </tbody>
+  </table>
+  <p>Hay dos bloqueos que no dependen del formulario. Si el trabajador arrastra una custodia vencida, no recibe equipos nuevos: el sistema abre un modal de bloqueo que solo un supervisor puede autorizar con su usuario, su contraseña y el motivo. Si el almacenista acumula demasiadas custodias abiertas, la Assignment se crea igual pero aparece un aviso que sugiere entregar el turno. La diferencia es intencional: el primero protege al trabajador y al inventario; el segundo solo advierte del riesgo operativo.</p>
+
+  <h2>Agregar equipos adicionales</h2>
+  <p>El requerimiento casi nunca cubre todo lo que el trabajador necesita. Agregar equipos permite incluir placas no solicitadas y deja constancia en el origin de que la entrega creció. Solo aplica a custodias <b>Pendiente</b> o <b>Activa</b>, y solo con equipos activos y sin custodia: una reserva activa del mismo origen se consume y una de otro origen rechaza la operación.</p>
+  <ol class="steps">
+    <li><b>Abra Agregar equipos</b> desde la fila del listado o desde el detalle.</li>
+    <li><b>Filtre el inventario</b> por placa, categoría o descripción, y con los selectores de categoría, subcategoría, ubicación y disponibilidad (todo el inventario activo, solo disponibles, en custodia o reservados).</li>
+    <li><b>Marque los equipos.</b> Los no asignables se ven deshabilitados con su motivo y sus restricciones.</li>
+    <li><b>Escriba el motivo</b> en observaciones. Es opcional, pero es el único lugar donde queda explicado por qué se agregó el equipo.</li>
+    <li><b>Confirme.</b> Si la custodia estaba activa, el sistema pide una confirmación adicional porque se reabrirá.</li>
+  </ol>
+  <figure data-img="19-assignment-agregar.png" data-caption="Modal Agregar equipos con los filtros de inventario y la selección de placas adicionales."></figure>
+  <p><b>Resultado esperado.</b> Las placas quedan bloqueadas por la misma custodia y el requerimiento recibe una línea marcada como <b>Equipo adicional</b> con la nota <b>Equipo adicional · Assignment código</b>, una entrada en su historial y un incremento de revisión. No se crea reserva nueva: la custodia ya bloquea el equipo.</p>
+  <p>Si la custodia ya había sido aceptada, vuelve a <b>Pendiente</b> y se reinicia la aceptación. El modal avisa que la custodia se reabrió y exige confirmar de nuevo con el almacenista o con cédula y PIN. La razón es que la aceptación anterior cubría un inventario que ya no es el mismo.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Los equipos se suman, nunca se reemplazan. Si entregó la placa equivocada, cierre la custodia con el resultado que corresponda y cree la custodia correcta.</aside>
+
+  <h2>Detalle e historial</h2>
+  <p>El detalle concentra todo lo que se sabe de una custodia y es la pantalla que se consulta en una auditoría. Se abre con el código o con el ojo de la fila.</p>
+  <figure data-img="18-assignment-detalle.png" data-caption="Detalle de una Assignment con las secciones de trabajador, equipos, aceptación, cierre e historial."></figure>
+  <ul class="bullets">
+    <li><b>Trabajador</b>: nombre, cargo, grupo y origin con su estado.</li>
+    <li><b>Equipos</b>: una tarjeta por placa con imagen, descripción, marca de adicional, restricciones y resultado del cierre.</li>
+    <li><b>Aceptación</b>: método, estado, quién registró, quién capturó, si la cédula quedó verificada y la fecha. Si la verificación está bloqueada, aquí aparece el aviso y el botón <b>Reiniciar intentos</b>.</li>
+    <li><b>Cierre y anulación</b>: resultado, autor, fecha y observaciones; o el motivo de la anulación.</li>
+    <li><b>Historial</b>: línea de tiempo con tipo de evento, detalle, autor y fecha.</li>
+  </ul>
+  <p>El historial es la parte más valiosa en una reclamación: registra la creación, cada equipo agregado, cada intento fallido, el bloqueo, el reinicio, la aceptación, el cierre y la anulación, siempre con el autor. Por eso varios almacenistas pueden intervenir sin perder trazabilidad.</p>
+
+  <h2>Confirmar la entrega</h2>
+  <p>Confirmar la entrega convierte una custodia pendiente en activa. Exige declarar que el trabajador revisó físicamente los equipos y se hace con uno de tres métodos: a nombre del almacenista de la sesión, con la cédula y el PIN del trabajador, o desde la app móvil, que está visible pero aún no habilitada. Se lanza desde el listado con <b>Confirmar</b>, desde el detalle con <b>Confirmar entrega</b> o al terminar de crear la Assignment. El procedimiento, las validaciones y el bloqueo por intentos se explican en el capítulo 9.</p>
+
+  <h2>Adicionales no inventariables</h2>
+  <p>Además de los equipos del inventario, una entrega puede incluir insumos o materiales que no tienen placa ni ficha de equipo: baterías, cinta, telas, cables, cuarzos y similares. Estos <b>adicionales</b> no se reservan, no bloquean inventario, no se devuelven y no generan mantenimiento. Su único propósito es dejar constancia de que salieron con el trabajador.</p>
+  <table class="grid" data-caption="Diferencias entre un equipo adicional y un adicional no inventariable.">
+    <thead><tr><th>Aspecto</th><th>Equipo adicional</th><th>Adicional no inventariable</th></tr></thead>
+    <tbody>
+      <tr><td>Inventario</td><td>Sí, tiene placa y ficha</td><td>No</td></tr>
+      <tr><td>Reserva</td><td>Puede consumir una reserva</td><td>No</td></tr>
+      <tr><td>Devolución</td><td>Sí, al cerrar la Assignment</td><td>No</td></tr>
+      <tr><td>Mantenimiento o caso</td><td>Sí, si llega con novedad</td><td>No</td></tr>
+      <tr><td>Dónde se registra</td><td>En los equipos de la Assignment</td><td>En los adicionales de la Assignment</td></tr>
+    </tbody>
+  </table>
+  <p>Se agregan <b>uno por uno</b> desde la sección <b>Adicionales no inventariables</b> del modal <b>Confirmar entrega</b> o del detalle de la Assignment. También se pueden quitar mientras la custodia siga pendiente o activa; cada alta y cada retiro quedan en el historial.</p>
+  <ol class="steps">
+    <li><b>Escriba la descripción</b> del insumo si la necesita. Es opcional: sirve para identificar el material, por ejemplo «Baterías AA» o «Cinta negra».</li>
+    <li><b>Indique la cantidad</b> en unidades. Debe ser un número entero entre 1 y 999.</li>
+    <li><b>Pulse Agregar.</b> El adicional aparece en la lista con la cantidad, el almacenista que lo registró y la fecha. Repita el paso para cada insumo.</li>
+    <li><b>Confirme la entrega</b> cuando termine. Los adicionales quedan incluidos en la constancia; no se piden al cerrar la Assignment.</li>
+  </ol>
+  <p><b>Resultado esperado:</b> la lista muestra cada adicional y el total de unidades; el historial registra quién lo agregó y cuándo. Si la descripción se deja vacía, la constancia indica «sin descripción». <b>Si algo falla:</b> revise que la cantidad sea un entero entre 1 y 999, que la Assignment no esté cerrada o anulada y que no haya un cierre en proceso.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Un adicional no inventariable no es un equipo en custodia: no se puede reservar, no aparece en los selectores de disponibilidad y no se reclama en el cierre. Si el material debe devolverse o controlarse por placa, regístrelo como equipo adicional del inventario.</aside>
+
+  <h2>Cerrar la Assignment</h2>
+  <p>El cierre es la devolución. Un almacenista revisa físicamente cada equipo y registra qué encontró; el sistema libera la reserva del requerimiento, quita el bloqueo y actualiza el inventario. El cierre es total: no existe cierre parcial. Si el trabajador devuelve la mitad del inventario, la custodia sigue abierta hasta que vuelva todo.</p>
+  <p>Verifique que la custodia esté <b>Activa</b>: una pendiente se anula, no se cierra, y el sistema responde <b>Solo se puede cerrar una Assignment activa</b>.</p>
+  <ol class="steps">
+    <li><b>Abra Cerrar</b> desde la fila del listado o con <b>Cerrar Assignment</b> en el detalle.</li>
+    <li><b>Revise el resumen</b> superior: total de equipos, cuántos sin novedad y cuántos con novedad. Se actualiza a medida que registra cada resultado. Los adicionales no inventariables aparecen aparte, como constancia, y no se revisan en este paso.</li>
+    <li><b>Indique el resultado de cada equipo</b>: <b>Sin novedad</b> o <b>Con novedad</b>. Cada tarjeta muestra imagen, placa, descripción y, si aplica, la marca <b>Adicional</b>.</li>
+    <li><b>Complete la novedad</b> cuando corresponda: <b>Tipo</b> (Daño, Pérdida u Otro), <b>Acción</b> (Mantenimiento o Caso especial) y <b>Descripción</b>. Los tres datos son obligatorios.</li>
+    <li><b>Escriba las observaciones generales</b> si necesita ampliar el contexto. Son opcionales.</li>
+    <li><b>Marque la casilla de revisión física.</b> Declara que revisó todos los equipos y aprueba el cierre con el resultado registrado; sin esa marca el formulario no avanza.</li>
+    <li><b>Confirme con Cerrar Assignment</b> y acepte el diálogo, que recuerda cuántos equipos se cierran y si se creará una novedad.</li>
+  </ol>
+  <figure data-img="20-assignment-cerrar.png" data-caption="Modal Cerrar Assignment con el resultado por equipo, la acción de la novedad y la confirmación de revisión física."></figure>
+  <h3 class="sub">Cierre sin novedad</h3>
+  <p>Cada equipo pasa de <b>Asignado</b> a <b>Disponible</b>, la reserva del origin se libera y la hoja de vida registra <b>Equipo descargado sin novedad</b> con el código de la custodia y el nombre del trabajador. La Assignment queda <b>Cerrada</b> con resultado <b>Sin novedad</b>.</p>
+  <h3 class="sub">Cierre con novedad</h3>
+  <p>Si al menos un equipo presenta daño, pérdida u otra novedad, se crea una novedad en el grupo del trabajador y cada equipo afectado se trata según la acción elegida. La novedad queda vinculada a los casos especiales que se generen, de modo que ambos registros se mantengan sincronizados.</p>
+  <table class="grid" data-caption="Acciones posibles para un equipo con novedad en el cierre.">
+    <thead><tr><th>Acción</th><th>Qué ocurre con el equipo</th><th>Dónde se sigue</th></tr></thead>
+    <tbody>
+      <tr><td>Mantenimiento</td><td>Queda inactivo por mantenimiento, con un registro correctivo y un seguimiento pendiente.</td><td>Maintenance → Monitoring.</td></tr>
+      <tr><td>Caso especial</td><td>Queda inactivo por Novedad y se abre un caso con placa, trabajador, origin, tipo y descripción.</td><td>Assignments → Cases.</td></tr>
+    </tbody>
+  </table>
+  <p>Un mismo cierre puede mezclar resultados. El resultado general será <b>Con novedad</b> y la novedad agrupará los equipos afectados, porque resolverla desde el grupo exige indicar el resultado del equipo y ese resultado se aplica a todos los casos abiertos vinculados.</p>
+  <p><b>Resultado esperado.</b> La custodia queda cerrada con resultado, autor y fecha. Los equipos sin novedad vuelven a <b>Disponible</b>; los afectados quedan no disponibles hasta que se cierren su mantenimiento o su caso. El historial agrega el cierre y, si hubo relevo, conserva creador, responsable y firmante.</p>
+  <p><b>Si algo falla</b>, revise estos mensajes: <b>La Assignment no tiene equipos para cerrar</b>; <b>Indica el resultado del equipo X</b>; <b>Describe la novedad del equipo X</b>; <b>Confirma que revisaste físicamente los equipos</b>; <b>El cierre de esta Assignment ya está en proceso</b>, cuando otro almacenista tomó el cierre en los últimos cinco minutos; y <b>Uno de los equipos ya no está bloqueado por esta Assignment</b>, cuando el inventario cambió por debajo. Si el cierre falla a mitad de camino, el sistema revierte los cambios aplicados.</p>
+  <aside class="callout callout--note"><b>Nota</b> Cualquier almacenista puede cerrar una custodia, aunque el responsable sea otro. En ese caso el cierre queda <b>por relevo</b> y el historial conserva los tres nombres.</aside>
+
+  <h2>Anular una Assignment pendiente</h2>
+  <p>Anular es reconocer que la entrega nunca ocurrió: el trabajador no llegó, el evento se canceló o los equipos se alistaron para otra persona. Solo se anula una custodia <b>Pendiente</b>, porque una activa ya tiene equipos en manos de alguien y debe cerrarse con su resultado real.</p>
+  <ol class="steps">
+    <li><b>Haga clic en el ícono de anulación</b> de la fila. Solo aparece en custodias pendientes.</li>
+    <li><b>Escriba el motivo.</b> El sistema no permite continuar sin él: es la única explicación que quedará del cambio de planes.</li>
+    <li><b>Confirme con Anular.</b> El diálogo advierte que los equipos quedarán libres, pero la reserva del requerimiento seguirá activa.</li>
+  </ol>
+  <p><b>Resultado esperado.</b> La custodia queda <b>Anulada</b> con autor, motivo y fecha. Los equipos pierden el bloqueo y vuelven a estar disponibles; la reserva original no se libera, así que otro almacenista puede crear una nueva Assignment con esas mismas placas. El historial conserva creación y anulación.</p>
+  <aside class="callout callout--warning"><b>Importante</b> Anular no corrige un cierre. Si los equipos ya se entregaron, el estado lo impide: cierre con el resultado que corresponda y deje la observación.</aside>
+
+  <h2>Reglas de integridad y bloqueos</h2>
+  <p>Las reglas existen para que el inventario nunca prometa dos veces el mismo equipo y para que toda salida tenga un responsable identificable.</p>
+  <ul class="bullets">
+    <li>Un equipo con custodia activa no se puede reservar en otro Programmer o Requirement, aunque las franjas no se crucen.</li>
+    <li>Un origin con custodia activa no se puede editar, rechazar, eliminar ni quedarse sin el trabajador que tiene los equipos. La guarda considera las custodias en estado <b>Pendiente</b> o <b>Activa</b>.</li>
+    <li>Un equipo con custodia no se puede inactivar ni pasar a mantenimiento por el cambio de estado genérico.</li>
+    <li>Solo se agregan equipos a custodias pendientes o activas, y solo equipos activos y sin custodia.</li>
+    <li>Un trabajador con custodia vencida no recibe equipos nuevos hasta cerrarla, salvo autorización de un supervisor.</li>
+    <li>La anulación exige motivo y solo aplica a pendientes; el cierre solo aplica a activas y siempre es completo.</li>
+    <li>Las escrituras están reservadas al perfil de almacén; la lectura está abierta a quien tenga acceso al inventario.</li>
+  </ul>
+  <p>El motivo de fondo es siempre el mismo: la custodia es la única prueba de que un equipo salió con una persona. Si se pudiera reservar un equipo en custodia, el segundo evento se quedaría sin equipo el día del montaje; si se pudiera cerrar sin revisión física, se perdería la oportunidad de detectar el daño cuando todavía se sabe quién lo tuvo.</p>
+
+  <h2>Cuando un requerimiento cambia o se elimina en GM Citytv</h2>
+  <p>Un Programmer o un Requirement puede cambiar después de aprobarse, o desaparecer por completo. GM-Activos no guarda una copia aparte: lee el requerimiento vivo y conserva una fotografía en cada custodia, reserva y caso. Por eso una eliminación no borra la historia de los equipos; lo que hace es liberar lo que estaba comprometido y bloquear el borrado cuando hay equipos en manos de un trabajador.</p>
+  <table class="grid" data-caption="Efecto en GM-Activos de los cambios hechos en GM Citytv.">
+    <thead><tr><th>Cambio en GM Citytv</th><th>Qué ocurre en GM-Activos</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cambiar nombre, descripción, observación, solicitante o prioridad</b></td><td>La aprobación y las reservas se conservan. El nombre corregido se refleja en las reservas activas y en las listas.</td></tr>
+      <tr><td><b>Cambiar fecha, horario, locación, personal o equipos</b></td><td>La solicitud vuelve a <b>Pendiente</b>, se liberan las reservas y debe aprobarse otra vez. Si había equipos entregados, el cambio se rechaza.</td></tr>
+      <tr><td><b>Eliminar sin equipos entregados</b></td><td>Se liberan las reservas activas y el requerimiento desaparece de las listas y del tablero. Las Assignments cerradas, los casos y las actas se conservan.</td></tr>
+      <tr><td><b>Eliminar con equipos entregados</b></td><td>El sistema rechaza la eliminación. Primero debe cerrarse la Assignment en GM-Activos.</td></tr>
+      <tr><td><b>Editar una solicitud rechazada</b></td><td>Vuelve a <b>Pendiente</b> para una nueva revisión.</td></tr>
+    </tbody>
+  </table>
+  <p>El efecto es inmediato en las pantallas: la lista de requerimientos elegibles, el tablero y el aviso de aprobación se actualizan solos. Si el formulario de <b>Nueva Assignment</b> tenía seleccionado un requerimiento que acaba de eliminarse o reabrirse, el sistema limpia la selección y pide elegir otro; nunca envía una entrega con datos viejos.</p>
+  <aside class="callout callout--warning"><b>Importante</b> La liberación de una reserva no borra su registro: queda como <b>Liberada</b> para explicar por qué el equipo estuvo comprometido. La custodia, el caso y el acta son la prueba de lo que ocurrió y no se eliminan en cascada.</aside>
+
+  <h2>Aviso de aprobación en tiempo real</h2>
+  <p>Cuando GM Citytv aprueba un Programmer o un Requirement, el almacenista debe enterarse de inmediato: los equipos de un evento próximo se alistan con horas o días de anticipación. Por eso el sistema muestra un aviso global encima de cualquier pantalla.</p>
+  <ol class="steps">
+    <li><b>Espere el aviso</b> después de la aprobación. Indica el tipo, el código, el estado, la fecha, el horario, el número de personas y el número de equipos.</li>
+    <li><b>Revise los equipos solicitados.</b> Se listan las primeras placas con imagen y descripción, y se avisa si hay más equipos en el requerimiento.</li>
+    <li><b>Elija Preparar entrega</b> para ir a New Assignment con el requerimiento ya seleccionado, o <b>Ahora no</b> para descartarlo y seguir trabajando.</li>
+  </ol>
+  <p>Los avisos se acumulan en una cola de hasta cuatro y se muestran de uno en uno; el contador del pie indica en cuál va, por ejemplo <b>1 de 3 avisos</b>. Cada aviso se cierra con la equis, con la tecla Escape o haciendo clic fuera del cuadro. El sistema evita duplicados durante 90 segundos para que el evento en tiempo real y el sondeo no generen dos veces el mismo modal.</p>
+  <p>El sondeo de respaldo consulta cada dos minutos los requerimientos elegibles y recupera los avisos perdidos con la conexión caída; al abrir la aplicación se siembra la lista sin mostrar avisos, para no inundar la pantalla con aprobaciones antiguas.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Si el aviso no aparece y el requerimiento sí está aprobado, espere el siguiente sondeo o recargue la lista de elegibles en New Assignment. El aviso es una ayuda: la creación de la custodia funciona igual desde la pantalla.</aside>
+</section>

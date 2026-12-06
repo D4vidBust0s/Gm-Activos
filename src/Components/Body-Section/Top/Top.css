@@ -134,6 +134,38 @@
     
 }
 
+/* 
+  Indicador de pendientes de Operaciones.
+
+  Antes era un hijo más del flex del Top: al pasar de "Al día" a "2 pendientes"
+  cambiaba de ancho y empujaba la fecha/hora, que quedaba descentrada. Ahora se
+  ancla a la derecha (junto al avatar) y deja la fecha como único hijo en flujo,
+  siempre centrada y sin moverse cuando cambia el texto o aparece el globito de
+  actas por recibir.
+*/
+.container > .operaciones-indicador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 9.75rem;
+  margin: auto 0;
+  height: fit-content;
+  z-index: 1;
+}
+
+/* Respiradero extra cuando la barra se estrecha. */
+@media (max-width: 1100px) {
+  .container > .operaciones-indicador {
+    right: 9rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .container > .operaciones-indicador {
+    right: 8.5rem;
+  }
+}
+
 /* Aviso persistente de recordatorios en la barra superior */
 .top-reminder-indicator {
   position: absolute;

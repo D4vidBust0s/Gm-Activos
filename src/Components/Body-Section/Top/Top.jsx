@@ -7,6 +7,7 @@ import { useUserActivity, DEFAULT_IDLE_TIMEOUT_MS } from '../../../hooks/useUser
 import { authApi } from '../../../api/auth';
 import { ROL_CANONICO } from '../../../config/access';
 import TaskReminderIndicator from './TaskReminderIndicator';
+import OperacionesIndicator from './OperacionesIndicator';
 import "./Top.css";
 
 /**
@@ -147,6 +148,7 @@ function Top({ sidebarCollapsed = false, onToggleSidebar, idleTimeoutMs = DEFAUL
           />
         </button>
         <TaskReminderIndicator />
+        <OperacionesIndicator />
         <span className="fecha">
           {dateState}
           <br />

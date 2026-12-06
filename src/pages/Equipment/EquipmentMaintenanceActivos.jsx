@@ -33,6 +33,8 @@ import {
 } from "../../utils/equipmentView";
 import MaintenanceAttachments from "./MaintenanceAttachments";
 import MaintenancePhotoViewer from "./MaintenancePhotoViewer";
+import SeverityBadge from "../../Components/Operaciones/SeverityBadge";
+import PausaMantenimientoModal from "../../Components/Operaciones/PausaMantenimientoModal";
 import "./Equipment.css";
 
 const ordenarMantenimientos = (lista = []) =>
@@ -60,6 +62,7 @@ export default function EquipmentMaintenanceActivos() {
   const [guardando, setGuardando] = useState(false);
   const [visorFotos, setVisorFotos] = useState(null);
   const [timelineAbiertos, setTimelineAbiertos] = useState({});
+  const [pausaItem, setPausaItem] = useState(null);
   const detalleRef = useRef(null);
 
   const {
@@ -153,11 +156,19 @@ export default function EquipmentMaintenanceActivos() {
     }
   }, [seleccionadoId, setParametros]);
 
+  const justificarPausa = async ({ nota }) => {
+    if (!detalle?.id || !pausaItem?.id) {
+      throw new Error("No se pudo identificar el mantenimiento");
+    }
+
+    await equipmentApi.pauseMaintenance(detalle.id, pausaItem.id, { nota });
+    await cargarDetalle();
+  };
+
   useEffect(() => {
     const id = parametros.get("equipo") ?? "";
     setSeleccionadoId(id);
   }, [parametros]);
-
   useEffect(() => {
     cargarDetalle();
   }, [cargarDetalle]);
@@ -972,6 +983,41 @@ export default function EquipmentMaintenanceActivos() {
                                   {mantenimiento.descripcion ||
                                     "Sin descripción"}
                                 </p>
+                            {mantenimiento.estado === "En proceso" &&
+                              mantenimiento.operacionMantenimiento && (
+                                <div className="maintenance-operacion">
+                                  <SeverityBadge
+                                    item={{
+                                      severidad:
+                                        mantenimiento.operacionMantenimiento
+                                          .severidad,
+                                      venceEn:
+                                        mantenimiento.operacionMantenimiento
+                                          .venceEn,
+                                      horasVencidas:
+                                        mantenimiento.operacionMantenimiento
+                                          .horasVencidas,
+                                      estancado:
+                                        mantenimiento.operacionMantenimiento
+                                          .estancado,
+                                    }}
+                                    mostrarVencimiento
+                                  />
+                                  <small>
+                                    Responsable:{" "}
+                                    {mantenimiento.responsable?.nombre ||
+                                      mantenimiento.iniciadoPor ||
+                                      "Sin asignar"}
+                                  </small>
+                                  <button
+                                    type="button"
+                                    className="equipment-btn equipment-btn--ghost equipment-btn--sm"
+                                    onClick={() => setPausaItem(mantenimiento)}
+                                  >
+                                    Justificar pausa
+                                  </button>
+                                </div>
+                              )}
                             <small>
                               Iniciado por:{" "}
                               {mantenimiento.iniciadoPor || "Sin registrar"} ·{" "}
@@ -1244,6 +1290,19 @@ export default function EquipmentMaintenanceActivos() {
           pasoNumero={visorFotos.pasoNumero}
           pasoTexto={visorFotos.pasoTexto}
           onClose={() => setVisorFotos(null)}
+        />
+      )}
+
+      {pausaItem && (
+        <PausaMantenimientoModal
+          item={{
+            ...pausaItem,
+            titulo: `${detalle?.placa || "Equipo"} · ${
+              pausaItem.descripcion || "mantenimiento"
+            }`,
+          }}
+          onClose={() => setPausaItem(null)}
+          onDone={justificarPausa}
         />
       )}
     </div>

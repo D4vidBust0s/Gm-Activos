@@ -1,0 +1,54 @@
+/* Badges compartidos por el tablero, el dashboard y las listas. */
+
+.operaciones-badge-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+.operaciones-severidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.operaciones-severidad svg {
+  flex-shrink: 0;
+}
+
+.operaciones-severidad--critica {
+  background: #fdecec;
+  border-color: #f0b4b4;
+  color: #a01c1c;
+}
+
+.operaciones-severidad--vencida {
+  background: #fff5e6;
+  border-color: #f2c98a;
+  color: #8a5a00;
+}
+
+.operaciones-severidad--por-vencer {
+  background: #eef4ff;
+  border-color: #bcd3f7;
+  color: #1e4b8f;
+}
+
+.operaciones-severidad--en-tiempo {
+  background: #eef7f1;
+  border-color: #bfe3cc;
+  color: #1d7a3c;
+}
+
+.operaciones-badge-detalle {
+  color: #6b7280;
+  font-size: 0.68rem;
+}

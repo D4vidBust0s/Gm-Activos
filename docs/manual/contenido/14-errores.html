@@ -1,0 +1,119 @@
+<section class="chapter"
+         data-num="14"
+         data-part="V"
+         data-title="Mensajes, errores y solución de problemas"
+         data-summary="Interpretación de los mensajes del sistema, causas frecuentes y qué hacer cuando una pantalla no carga o no se actualiza."
+         data-highlights="Errores 409|Verificación bloqueada|Placa duplicada|Acceso y sesión|Tiempo real|Checklist diario">
+
+  <h2>Cómo leer un mensaje del sistema</h2>
+  <p class="lead">La mayoría de los mensajes de GM-Activos no son fallas técnicas: son reglas de negocio que impiden una operación para proteger el inventario o la trazabilidad. Este capítulo explica qué significa cada mensaje, por qué aparece y qué hacer para resolverlo sin recurrir a soporte.</p>
+  <p>Los mensajes llegan como un aviso breve en pantalla, muchas veces con un código de estado HTTP detrás. Conviene distinguir tres familias. Los errores <b>400</b> indican que falta un dato o que un valor no es válido. Los errores <b>409</b> indican un conflicto con el estado actual: el equipo ya está ocupado, el trabajador tiene un cierre vencido o el acta no se ha recibido. El error <b>429</b> aparece cuando se agotaron los intentos de verificación. Los errores de acceso, en cambio, no son de negocio: significan que la sesión venció o que el rol no tiene permiso.</p>
+
+  <h2>Mensajes de bloqueo operativo</h2>
+  <p>Estos mensajes aparecen cuando una regla del módulo Operaciones está configurada en modo bloqueo. El sistema muestra el motivo y, cuando la regla lo permite, ofrece la autorización de un supervisor.</p>
+  <table class="grid" data-caption="Mensajes de bloqueo operativo, causa y solución.">
+    <thead>
+      <tr><th>Mensaje</th><th>Causa</th><th>Solución</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>El trabajador tiene cierres vencidos sin resolver (CIERRES_PENDIENTES)</td><td>El trabajador tiene una custodia pendiente o activa vencida y la regla R1 está en bloqueo.</td><td>Cierre o anule la custodia vencida desde Assignments. Si la entrega es imprescindible, pida a un supervisor que autorice la excepción.</td></tr>
+      <tr><td>Tienes demasiados mantenimientos en proceso (WIP_MANTENIMIENTO)</td><td>Se alcanzó el umbral de mantenimientos en proceso del mismo almacenista y la regla R3 está en bloqueo.</td><td>Finalice algún mantenimiento o registre una pausa justificada. También puede autorizarlo un supervisor.</td></tr>
+      <tr><td>Tienes actas de turno sin recibir (RECEPCION_PENDIENTE)</td><td>Hay un acta abierta a nombre del usuario después del tiempo de gracia y la regla R6 está en bloqueo.</td><td>Reciba el turno desde Operaciones → Mi turno. Esta regla no admite autorización de supervisor.</td></tr>
+      <tr><td>Recibe el turno antes de continuar (puerta de recepción)</td><td>El usuario inició sesión y tiene una o más actas de turno abiertas a su nombre. La interfaz no permite usar el sistema hasta recibirlas.</td><td>Marque la casilla de revisión, escriba observaciones de recepción si las hay y pulse Recibir turno y continuar. Si hay varias actas, recíbalas en orden. Si la cuenta no es la correcta, use Cerrar sesión; si el servidor no responde, use Reintentar. La puerta no se puede omitir.</td></tr>
+      <tr><td>La verificación está bloqueada. Reinicia los intentos para continuar (429)</td><td>Se acumularon cinco intentos fallidos de cédula o PIN en una aceptación.</td><td>Abra el detalle de la Assignment y use la opción de reiniciar intentos; después confirme de nuevo con los datos correctos.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mensajes de inventario y custodia</h2>
+  <p>Estos mensajes protegen la coherencia entre el inventario, las reservas y las custodias. Casi siempre indican que el equipo cambió de estado mientras la pantalla estaba abierta o que la operación intenta saltarse un paso del flujo.</p>
+  <table class="grid" data-caption="Mensajes de inventario y custodia, causa y solución.">
+    <thead>
+      <tr><th>Mensaje</th><th>Causa</th><th>Solución</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>El equipo ya tiene una Assignment activa</td><td>El equipo tiene una custodia activa y está bloqueado hasta su cierre, sin importar la fecha.</td><td>Cierre la custodia vigente desde Assignments antes de volver a entregarlo.</td></tr>
+      <tr><td>El equipo no tiene una reserva activa de este requerimiento</td><td>El equipo no fue reservado en el Programmer o Requirement elegido, o su reserva ya se liberó.</td><td>Verifique que el equipo pertenezca al requerimiento y que la reserva siga vigente en GM Citytv.</td></tr>
+      <tr><td>El equipo está reservado para el requerimiento…</td><td>Otro origin tiene una reserva activa sobre ese equipo en una franja que se cruza.</td><td>Elija otro equipo o libere la reserva del otro requerimiento.</td></tr>
+      <tr><td>El equipo está en estado Mantenimiento, Protegido, Novedad o Baja</td><td>El equipo no está activo y por tanto no es asignable.</td><td>Finalice el mantenimiento, active el equipo protegido o resuelva la novedad según corresponda.</td></tr>
+      <tr><td>El trabajador ya tiene una Assignment activa para este requerimiento</td><td>Existe una custodia vigente del mismo trabajador para el mismo origin.</td><td>Cierre la custodia existente o agregue los equipos a esa Assignment en lugar de crear otra.</td></tr>
+      <tr><td>Solo se pueden asignar origenes Aprobados o Agendados</td><td>El Programmer o Requirement no está en un estado que permita entregar equipos.</td><td>Espere la aprobación en GM Citytv o elija un origin con estado válido.</td></tr>
+      <tr><td>El Programmer/Requirement ya no está disponible: fue eliminado, rechazado o reabierto</td><td>El origen seleccionado cambió en GM Citytv mientras el formulario estaba abierto.</td><td>Elija otro requerimiento de la lista, que se actualiza sola. No se envió ninguna entrega.</td></tr>
+      <tr><td>La solicitud no existe / El requerimiento no existe</td><td>El requerimiento se eliminó en GM Citytv o el enlace de un aviso quedó obsoleto.</td><td>Vuelva a la lista de elegibles y seleccione un requerimiento vigente.</td></tr>
+      <tr><td>El requerimiento tiene equipos cargados a un trabajador. Descarga las Assignments antes de eliminarlo</td><td>El Programmer o Requirement tiene una Assignment en estado Pendiente o Activa; el borrado se hace en GM Citytv.</td><td>Cierre la Assignment en GM-Activos y vuelva a intentar la eliminación en GM Citytv.</td></tr>
+      <tr><td>Solo se pueden agregar equipos a una Assignment pendiente o activa</td><td>La custodia ya fue cerrada o anulada.</td><td>Cree una Assignment nueva para el trabajador.</td></tr>
+      <tr><td>La cantidad debe ser un número entero entre 1 y 999</td><td>El adicional se envió sin cantidad, con cero, con decimales o fuera del rango.</td><td>Escriba una cantidad entera entre 1 y 999 y vuelva a agregarlo.</td></tr>
+      <tr><td>La descripción no puede superar 200 caracteres</td><td>El texto del adicional es demasiado largo.</td><td>Acorte la descripción; el límite es de 200 caracteres.</td></tr>
+      <tr><td>Solo se pueden registrar adicionales en una Assignment pendiente o activa</td><td>La custodia ya fue cerrada o anulada, o está en proceso de cierre.</td><td>Registre el adicional antes de cerrar. Después del cierre la constancia es de solo lectura.</td></tr>
+      <tr><td>Máximo 50 adicionales por Assignment</td><td>La custodia alcanzó el límite de líneas de adicionales.</td><td>Agrupe cantidades en una misma línea o use las observaciones del cierre.</td></tr>
+      <tr><td>El cierre de esta Assignment ya está en proceso</td><td>Otro usuario está cerrando la misma custodia.</td><td>Actualice la pantalla y verifique el estado antes de reintentar.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mantenimiento y placa duplicada</h2>
+  <p>El estado de mantenimiento no se cambia desde el formulario genérico de estado del equipo. Entrar o salir de mantenimiento solo ocurre por el proceso de Maintenance, y el sistema responde con un conflicto si se intenta forzar el cambio por otra vía. Esta restricción existe para que todo mantenimiento tenga bitácora, responsable y fechas; un cambio directo de estado dejaría un equipo inactivo sin historia que explicar.</p>
+  <p>La placa es el identificador visible del equipo y debe ser única. Al crear o editar un equipo, el sistema comprueba en vivo si la placa ya existe y lo advierte antes de guardar; si aun así se intenta, responde que ya existe un equipo con esa placa. Antes de cambiar una placa, confirme que no se trate del mismo equipo en otra pestaña y use el verificador con el identificador excluido para descartar falsos positivos.</p>
+  <table class="grid" data-caption="Mensajes de mantenimiento y de identificación del equipo.">
+    <thead>
+      <tr><th>Mensaje</th><th>Causa</th><th>Solución</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>El mantenimiento se gestiona desde Maintenance → Activos, no con un cambio de estado</td><td>Se intentó inactivar el equipo por mantenimiento desde el cambio de estado genérico.</td><td>Use Equipment → Maintenance para iniciar el mantenimiento; el cambio de estado no permite ese motivo.</td></tr>
+      <tr><td>Ya existe un equipo con esa placa</td><td>Otro equipo tiene la misma placa, aunque esté inactivo.</td><td>Consulte el inventario por esa placa y corrija el valor; si es el mismo equipo, edite el registro existente.</td></tr>
+      <tr><td>La placa es obligatoria o no puede superar 80 caracteres</td><td>El campo quedó vacío o excede la longitud permitida.</td><td>Escriba una placa válida y vuelva a guardar.</td></tr>
+      <tr><td>El equipo tiene reservas activas. Libéralas antes de cambiar a un estado inactivo</td><td>El equipo está comprometido con una reserva o una entrega vigente.</td><td>Libere la reserva o cierre la custodia antes de inactivarlo.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Acceso, sesión y app móvil</h2>
+  <p>Los mensajes de acceso no se resuelven reintentando la operación: indican que la sesión dejó de ser válida o que el rol no tiene permiso. El login de GM-Activos solo admite el rol Almacenista y no guarda la sesión cuando el rol no corresponde, así que un usuario de otro rol debe usar GM Citytv para las tareas administrativas.</p>
+  <table class="grid" data-caption="Mensajes de acceso, sesión y funciones no habilitadas.">
+    <thead>
+      <tr><th>Mensaje</th><th>Causa</th><th>Solución</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Debes iniciar sesión para gestionar el inventario</td><td>La sesión venció o se borraron los datos del navegador.</td><td>Cierre la sesión y vuelva a ingresar con su usuario de almacén.</td></tr>
+      <tr><td>El usuario no existe o está inactivo</td><td>El usuario fue desactivado en la base de usuarios.</td><td>Solicite al administrador que reactive el usuario.</td></tr>
+      <tr><td>Tu rol no tiene permiso para gestionar el inventario</td><td>El usuario entró con un rol distinto al de almacén.</td><td>Ingrese con un usuario de almacén; el login rechaza los roles gestores de GM Citytv y no guarda su sesión.</td></tr>
+      <tr><td>El rol … pertenece a GM Citytv. GM-Activos es exclusivo del rol Almacenista</td><td>Se intentó ingresar con un rol administrativo o gestor.</td><td>Use GM Citytv para las tareas administrativas o solicite el rol Almacenista si su cargo lo requiere.</td></tr>
+      <tr><td>Solo el almacén puede gestionar las Assignments</td><td>Se intentó una escritura de custodia con un rol sin permiso.</td><td>Realice la operación con un usuario de almacén.</td></tr>
+      <tr><td>La aceptación desde la app móvil aún no está habilitada</td><td>Se intentó confirmar una entrega con el método App móvil.</td><td>Use la confirmación por almacenista o por cédula y PIN. La opción de app aparece deshabilitada a propósito.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cuando una pantalla no carga o no se actualiza</h2>
+  <p>La mayoría de estos casos se explican por la conexión con la API o con el canal de tiempo real. Siga este orden antes de escalar el problema, porque resuelve la mayor parte de las situaciones sin intervención técnica.</p>
+  <ol class="steps">
+    <li><b>Mire el indicador de tiempo real.</b> Si dice Reconectando…, el canal en vivo está caído: la pantalla sigue funcionando con el sondeo de respaldo, pero los cambios de otros usuarios tardan en aparecer.</li>
+    <li><b>Use el botón de actualizar</b> de la pantalla o recargue el navegador. Al reconectar, el sistema vuelve a pedir todos los datos para recuperar los eventos perdidos.</li>
+    <li><b>Verifique la red y la disponibilidad de la API.</b> Si otras pantallas tampoco cargan, el problema es de conexión, no de la pantalla.</li>
+    <li><b>Confirme la sesión.</b> Si el sistema pide iniciar sesión, vuelva a ingresar; la sesión vencida también produce listados vacíos.</li>
+    <li><b>Revise los filtros aplicados.</b> Un filtro de fecha o de severidad puede dejar la lista vacía sin que exista un error.</li>
+    <li><b>Reproduzca el caso en otra pestaña</b> y anote la hora y la pantalla. Si el problema persiste, esa información acelera el diagnóstico.</li>
+  </ol>
+  <p>Los indicadores del tablero pueden quedar desactualizados si una de las fuentes falla: el encabezado lo advierte y el resto de los bloques sigue visible. En ese caso, actualice la pantalla; si el aviso continúa, revise la conexión antes de suponer que los datos se perdieron.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> No cierre ni anule registros para “destrabar” una pantalla. Casi siempre el problema es de conexión o de sesión, y una anulación innecesaria deja un rastro que después hay que explicar.</aside>
+
+  <h2>Checklist diario del almacenista</h2>
+  <p>Este es el recorrido mínimo recomendado para mantener la operación al día. No reemplaza los procedimientos de cada módulo, pero evita que un cierre vencido sorprenda al final del turno.</p>
+  <table class="grid" data-caption="Actividades recomendadas al inicio, durante y al cierre del turno.">
+    <thead>
+      <tr><th>Momento</th><th>Qué revisar</th><th>Para qué</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Al iniciar</td><td>Actas por recibir, pendientes críticos y vencidos, requerimientos aprobados de la semana y estado del tiempo real.</td><td>Recibir el turno antes de crear entregas nuevas y priorizar lo que ya está vencido.</td></tr>
+      <tr><td>Durante el turno</td><td>Cierres pendientes, mantenimientos en proceso, seguimientos y casos especiales abiertos.</td><td>Resolver lo que se pueda cerrar y justificar las esperas reales.</td></tr>
+      <tr><td>Antes de entregar</td><td>Pendientes propios, notas del acta y observaciones generales.</td><td>Dejar por escrito lo que queda abierto y con instrucciones claras.</td></tr>
+      <tr><td>Al cerrar</td><td>Actas abiertas, equipos bloqueados y avisos de carga.</td><td>Entregar el turno y confirmar que no quedan cierres sin responsable.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Buenas prácticas</h2>
+  <ul class="bullets">
+    <li>Lea el mensaje completo antes de reintentar: casi todos indican el pendiente exacto que debe resolverse.</li>
+    <li>Actualice la pantalla cuando dos personas trabajan sobre el mismo equipo; el estado pudo cambiar desde que abrió el formulario.</li>
+    <li>No comparta su contraseña ni el PIN de un trabajador; la autorización de supervisor es personal y queda registrada.</li>
+    <li>Anote en el acta lo que no se alcanzó a cerrar, con la acción esperada; una nota clara evita llamadas fuera de horario.</li>
+    <li>Si un error se repite con los mismos datos, capture la pantalla y la hora; eso permite reconstruir el caso.</li>
+  </ul>
+
+</section>

@@ -5,9 +5,15 @@ import {
   claseEstadoAssignment,
   crearEstadosDescarga,
   etiquetaEstadoAssignment,
+  etiquetaMetodoAceptacion,
   motivoAnulacionValido,
+  normalizarCedula,
+  resumenAdicionales,
   resumenDesdeAssignments,
   resumenDescarga,
+  textoAdicional,
+  validarAdicional,
+  validarFormularioAceptacion,
   validarFormularioDescarga,
   formatearOrigen,
   pluralizar,
@@ -122,3 +128,122 @@ test("resumen de la descarga", () => {
   assert.equal(resumen.sinNovedad, 1);
   assert.equal(resumen.conNovedad, 1);
 });
+
+test("acepta la entrega a nombre del almacenista", () => {
+  const resultado = validarFormularioAceptacion({
+    metodo: "almacenista",
+    revisadoFisicamente: true,
+  });
+
+  assert.equal(resultado.error, undefined);
+  assert.deepEqual(resultado.payload, {
+    metodo: "almacenista",
+    revisadoFisicamente: true,
+  });
+});
+
+test("valida cédula y PIN del trabajador", () => {
+  const resultado = validarFormularioAceptacion({
+    metodo: "cedula_pin",
+    cedula: "1.020.304.050",
+    pin: "0000",
+    revisadoFisicamente: true,
+  });
+
+  assert.equal(resultado.error, undefined);
+  assert.equal(resultado.payload.cedula, "1020304050");
+  assert.equal(resultado.payload.pin, "0000");
+  assert.equal(resultado.payload.metodo, "cedula_pin");
+  assert.equal(normalizarCedula(" 1 020 304 "), "1020304");
+});
+
+test("rechaza cédula vacía, PIN inválido y app pendiente", () => {
+  assert.match(
+    validarFormularioAceptacion({
+      metodo: "cedula_pin",
+      cedula: "",
+      pin: "0000",
+      revisadoFisicamente: true,
+    }).error,
+    /cédula/
+  );
+
+  assert.match(
+    validarFormularioAceptacion({
+      metodo: "cedula_pin",
+      cedula: "1020304",
+      pin: "12",
+      revisadoFisicamente: true,
+    }).error,
+    /4 dígitos/
+  );
+
+  assert.match(
+    validarFormularioAceptacion({
+      metodo: "app",
+      revisadoFisicamente: true,
+    }).error,
+    /app móvil/
+  );
+});
+
+test("exige la revisión física y etiqueta los métodos", () => {
+  assert.match(
+    validarFormularioAceptacion({
+      metodo: "almacenista",
+      revisadoFisicamente: false,
+    }).error,
+    /revisó y recibió/
+  );
+
+  assert.equal(etiquetaMetodoAceptacion("almacenista"), "Almacenista");
+  assert.equal(etiquetaMetodoAceptacion("cedula_pin"), "Cédula + PIN");
+  assert.equal(etiquetaMetodoAceptacion("app"), "App móvil");
+  assert.equal(
+    etiquetaMetodoAceptacion("temporal"),
+    "Código temporal (histórico)"
+  );
+  assert.equal(etiquetaMetodoAceptacion("otro"), "Sin definir");
+});
+
+test("valida y resume los adicionales no inventariables", () => {
+  const valido = validarAdicional({
+    descripcion: "  Baterías AA  ",
+    cantidad: 4,
+  });
+  assert.equal(valido.error, undefined);
+  assert.equal(valido.payload.descripcion, "Baterías AA");
+  assert.equal(valido.payload.cantidad, 4);
+
+  assert.equal(validarAdicional({ cantidad: 2 }).payload.descripcion, "");
+
+  for (const cantidad of [0, -1, 1.5, 1000, "x", null, undefined]) {
+    assert.equal(
+      validarAdicional({ descripcion: "Cinta", cantidad }).error,
+      "La cantidad debe ser un número entero entre 1 y 999"
+    );
+  }
+
+  assert.match(
+    validarAdicional({
+      descripcion: "x".repeat(201),
+      cantidad: 1,
+    }).error,
+    /200 caracteres/
+  );
+
+  assert.deepEqual(
+    resumenAdicionales([
+      { cantidad: 4, descripcion: "Baterías" },
+      { cantidad: 2, descripcion: "" },
+    ]),
+    { lineas: 2, unidades: 6 }
+  );
+
+  assert.equal(
+    textoAdicional({ cantidad: 4, descripcion: "Baterías" }),
+    "4 × Baterías"
+  );
+  assert.equal(textoAdicional({ cantidad: 1 }), "1 × sin descripción");
+});
+

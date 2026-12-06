@@ -1,14 +1,13 @@
 /**
  * Control de acceso de GM-Activos.
  *
- * GM-Activos es el sistema del almacén: solo entra el rol Almacenista
- * (se tolera `Almaceneista` por datos antiguos). Los roles gestores de
- * GM Citytv ya no tienen acceso. Ver D-032.
+ * GM-Activos es el sistema del almacén: solo entra el rol Almacenista.
+ * Los roles gestores de GM Citytv ya no tienen acceso. Ver D-032 y D-045.
  */
 
 export const ROL_CANONICO = "Almacenista";
 
-export const ROLES_ALMACEN = [ROL_CANONICO, "Almaceneista"];
+export const ROLES_ALMACEN = [ROL_CANONICO];
 
 export const ROLES_GESTORES = [
   "Administrador",

@@ -1,0 +1,168 @@
+<section class="chapter" data-num="5" data-part="II" data-title="Inventario de equipos" data-summary="El inventario es la fuente única de verdad de los equipos del canal: qué existe, en qué estado está, quién lo tiene y qué le ha pasado." data-highlights="Campos|Estados|Ficha|Alta|Bloqueos|Errores">
+  <h2>Qué es el inventario y por qué es la fuente única</h2>
+  <p class="lead">El inventario de GM-Activos reúne todos los equipos del canal y es la referencia que consultan los demás procesos: los selectores de Programmer y Requirements de GM Citytv, las Assignments y el mantenimiento. Ningún equipo existe por fuera de este registro, y ninguna entrega puede usar una placa que no esté aquí.</p>
+  <p>Por esa razón el inventario no es un listado informativo: cada dato que se diligencia aquí tiene efecto en la operación. La categoría y la subcategoría determinan qué imagen y qué descripción muestra el equipo; el estado decide si puede reservarse; la ubicación orienta la búsqueda física; las restricciones viajan con el equipo hasta la persona que lo recibe. Cuando un gestor aprueba un Programmer o un Requirement, el sistema consulta la disponibilidad en este mismo inventario; cuando se crea una Assignment, el equipo pasa a custodia y deja de estar disponible para cualquier otro origen. Esa coordinación evita que un mismo equipo se prometa dos veces en franjas que se cruzan.</p>
+
+  <h2>Los campos del equipo</h2>
+  <p>Un equipo se describe con un conjunto acotado de campos. Conocerlos evita dos extremos frecuentes: registrar información que el sistema no usa y omitir la que sí bloquea o habilita procesos.</p>
+  <table class="grid" data-caption="Campos del equipo, qué guarda cada uno y cómo se comporta.">
+    <thead><tr><th>Campo</th><th>Qué guarda</th><th>Comportamiento</th></tr></thead>
+    <tbody>
+      <tr><td>Placa</td><td>Código único del equipo</td><td>Se puede escanear con lector de código de barras. Se valida contra una clave única; no admite repetidos.</td></tr>
+      <tr><td>Categoría</td><td>Grupo mayor del catálogo</td><td>Obligatoria. Se administra en Catálogos.</td></tr>
+      <tr><td>Subcategoría</td><td>Nivel opcional dentro de la categoría</td><td>Obligatoria cuando la categoría tiene subcategorías activas.</td></tr>
+      <tr><td>Estado</td><td>Situación del equipo</td><td>Se guarda como Activo o Inactivo con su motivo: Mantenimiento, Protegido o Baja.</td></tr>
+      <tr><td>Ubicación</td><td>Sitio físico donde está</td><td>Obligatoria. Se administra en Catálogos.</td></tr>
+      <tr><td>Hoja de vida</td><td>Historial de movimientos</td><td>Se agrega, nunca se edita ni se borra; en la ficha se lee en orden ascendente.</td></tr>
+      <tr><td>Imagen</td><td>Imagen genérica del nivel</td><td>No es propia: se hereda de la subcategoría o de la categoría.</td></tr>
+      <tr><td>Descripción</td><td>Descripción técnica</td><td>No es propia: se hereda de la subcategoría o de la categoría.</td></tr>
+      <tr><td>Observaciones</td><td>Notas del almacén</td><td>Lista de entradas con autor y fecha; se agregan, editan y eliminan.</td></tr>
+      <tr><td>Restricciones</td><td>Condiciones de uso</td><td>Tarjetas con autor y fecha; se agregan y se eliminan una por una. Se muestran al solicitar y al asignar el equipo.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout--note"><b>Nota</b> El formulario no pide imagen ni descripción. Ambos datos llegan del catálogo, de modo que se escriben una sola vez y todos los equipos del mismo tipo los comparten.</aside>
+
+  <h2>La imagen y la descripción se heredan</h2>
+  <p>La imagen del equipo es siempre genérica: primero se busca la de la subcategoría; si no existe, la de la categoría; si tampoco hay, se muestra un marcador de posición. La descripción sigue el mismo camino y solo recurre al texto legado de registros anteriores cuando el catálogo aún está incompleto.</p>
+  <p>La consecuencia práctica es valiosa: cambiar la imagen o la descripción de una subcategoría actualiza de inmediato a todos sus equipos, sin tocarlos uno por uno. Por eso la descripción técnica se redacta en Catálogos y no en el alta; si necesita una aclaración de una placa concreta, use Observaciones.</p>
+
+  <h2>Estados y estado operativo</h2>
+  <p>El estado se compone de una situación persistida y un motivo. Persistido, un equipo está Activo o Inactivo; cuando está inactivo, el motivo explica por qué. El estado que se ve en pantalla combina ambos datos y añade la custodia.</p>
+  <table class="grid" data-caption="Estados del equipo, significado operativo y efecto sobre la asignación.">
+    <thead><tr><th>Estado</th><th>Qué significa</th><th>¿Se puede asignar?</th></tr></thead>
+    <tbody>
+      <tr><td>Disponible</td><td>Activo, sin custodia y sin una reserva que cubra la franja consultada.</td><td>Sí.</td></tr>
+      <tr><td>Asignado</td><td>Tiene una reserva o una Assignment activa con custodia.</td><td>No: la custodia es un bloqueo duro, independiente de la fecha.</td></tr>
+      <tr><td>Protegido</td><td>Existe y está registrado, pero se reserva como respaldo.</td><td>No, hasta que se active desde la ficha.</td></tr>
+      <tr><td>Mantenimiento</td><td>Está en el proceso de mantenimiento.</td><td>No, hasta finalizar el mantenimiento.</td></tr>
+      <tr><td>Novedad</td><td>Caso especial abierto a partir de una descarga.</td><td>No, hasta cerrar el caso.</td></tr>
+      <tr><td>Baja</td><td>Retirado del inventario de forma definitiva.</td><td>No; es terminal y conserva todo el registro.</td></tr>
+    </tbody>
+  </table>
+  <p>La diferencia entre una reserva y una custodia es crucial. La reserva tiene una franja concreta: un equipo reservado para el jueves puede estar libre el viernes. La custodia no tiene fecha de fin: nace con la Assignment y solo termina cuando un almacenista descarga el equipo. El listado resume esa situación como «Activo / Asignado», con el trabajador y el código de la entrega.</p>
+  <aside class="callout callout--warning"><b>Importante</b> No se puede inactivar un equipo con reservas o custodia activas. Primero se liberan las reservas o se descarga la custodia; de lo contrario, el cambio de estado se rechaza.</aside>
+
+  <h2>Listado, búsqueda y filtros</h2>
+  <p>Inventory muestra primero seis tarjetas de conteo —total, disponibles, asignados, mantenimiento, protegidos y de baja— que cambian con los filtros aplicados. Esa cifra superior es la que conviene mirar antes de concluir que un equipo no existe: puede estar simplemente fuera del filtro vigente.</p>
+  <figure data-img="04-inventario.png" data-caption="Inventory con las tarjetas de conteo, la barra de búsqueda, los filtros y el listado de equipos."></figure>
+  <p>La búsqueda se ejecuta contra el servidor, así que no depende de lo que ya esté cargado en la tabla. Acepta placa, descripción, nombre de categoría, ubicación, texto de observaciones y de restricciones. Los filtros son categoría, subcategoría, ubicación, estado y custodia; el de subcategoría se deshabilita cuando la categoría elegida no tiene ninguna, y el de motivo solo aparece con el estado Inactivo.</p>
+  <ol class="steps">
+    <li><b>Escriba la placa</b> en la barra de búsqueda, o escanee el código de barras con el lector.</li>
+    <li><b>Acote con los filtros</b> si necesita un grupo: categoría, subcategoría, ubicación, estado, motivo o custodia.</li>
+    <li><b>Revise las tarjetas de conteo</b> para confirmar cuántos equipos entran en la combinación elegida.</li>
+    <li><b>Pulse «Limpiar»</b> para volver al listado completo cuando termine.</li>
+  </ol>
+  <p>Resultado esperado: la tabla muestra solo los equipos que cumplen la búsqueda y los filtros, con un mensaje claro cuando no hay coincidencias. Si un equipo conocido no aparece, limpie los filtros y repita la búsqueda por placa antes de suponer que fue eliminado: en este inventario los equipos no se borran, pasan a Baja.</p>
+  <p>La tabla muestra la imagen heredada, la placa, la categoría con su subcategoría, la ubicación, la descripción, el estado, el número de restricciones, la reserva o el número de observaciones y el botón «Ver». Las filas de equipos dados de baja se distinguen visualmente.</p>
+
+  <h2>La ficha del equipo</h2>
+  <p>La ficha concentra todo lo que se sabe de una placa. Se abre como ventana sobre el listado, se organiza en siete pestañas y en su encabezado repite la imagen, la placa, la descripción y el estado.</p>
+  <figure data-img="32-equipo-ficha.png" data-caption="Ficha del equipo con las pestañas Datos, Estado, Hoja de vida, Observaciones, Restricciones, Mantenimientos y Reservas."></figure>
+  <table class="grid" data-caption="Pestañas de la ficha del equipo y qué se hace en cada una.">
+    <thead><tr><th>Pestaña</th><th>Contenido</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr><td>Datos</td><td>Categoría, subcategoría, ubicación, estado, origen de la imagen, fecha de creación, descripción técnica y restricciones vigentes.</td><td>Editar datos: placa, categoría, subcategoría y ubicación.</td></tr>
+      <tr><td>Estado</td><td>Estado actual y la advertencia del caso.</td><td>Cambiar entre Activo e Inactivo con su motivo y una nota opcional.</td></tr>
+      <tr><td>Hoja de vida</td><td>Línea de tiempo ascendente de todos los movimientos.</td><td>Consulta, sin edición.</td></tr>
+      <tr><td>Observaciones</td><td>Notas del almacén con autor y fecha.</td><td>Agregar, editar y eliminar.</td></tr>
+      <tr><td>Restricciones</td><td>Tarjetas de condiciones de uso con autor y fecha.</td><td>Agregar y eliminar.</td></tr>
+      <tr><td>Mantenimientos</td><td>Registros de mantenimiento con técnico, fechas, resultado, seguimiento y adjuntos.</td><td>Finalizar un mantenimiento en proceso y cerrar un seguimiento pendiente.</td></tr>
+      <tr><td>Reservas</td><td>Custodia activa y reservas vigentes con su franja.</td><td>Consulta.</td></tr>
+    </tbody>
+  </table>
+  <p>En la pestaña Datos, la descripción técnica aparece como texto heredado: si necesita cambiarla, hágalo en el catálogo. Las restricciones vigentes se muestran en un recuadro de advertencia antes de cualquier acción.</p>
+
+  <h2>Observaciones: notas con autor y fecha</h2>
+  <p>Las observaciones son el lugar correcto para lo que ocurre con una placa concreta: un accesorio que falta, una prueba pendiente, una aclaración de entrega. Cada entrada guarda quién la escribió y cuándo, de modo que la nota conserva su contexto aunque pase el tiempo.</p>
+  <ol class="steps">
+    <li><b>Abra la ficha</b> del equipo y entre a la pestaña Observaciones.</li>
+    <li><b>Escriba la nota</b> en el campo «Nueva observación del almacén».</li>
+    <li><b>Pulse «Agregar».</b> La nota aparece de inmediato al inicio de la lista con su autor y su fecha.</li>
+    <li><b>Para corregir,</b> pulse «Editar», ajuste el texto y confirme; para retirarla, pulse «Eliminar» y acepte la confirmación.</li>
+  </ol>
+  <p>Resultado esperado: el aviso «Observación agregada» y la nota visible con autor y fecha. Si el botón está deshabilitado, el campo está vacío o el sistema aún está guardando; si el error persiste, actualice la ficha y repita. Para describir el equipo en general use la descripción de la subcategoría, no una observación.</p>
+
+  <h2>Restricciones: condiciones que viajan con el equipo</h2>
+  <p>Una restricción es una condición de uso, no una nota. Puede decir, por ejemplo, que el equipo solo se usa en estudio o que no debe salir a exteriores. Su valor está en que se muestra en dos momentos críticos: cuando alguien solicita el equipo desde GM Citytv y cuando el almacenista lo asigna en Assignments. Así, la advertencia llega a quien decide, no queda escondida en una pestaña.</p>
+  <ol class="steps">
+    <li><b>Entre a la pestaña Restricciones</b> de la ficha del equipo.</li>
+    <li><b>Escriba la condición</b> en el campo de texto, de forma breve y accionable.</li>
+    <li><b>Pulse «Agregar».</b> La restricción queda como tarjeta con el autor y la fecha.</li>
+    <li><b>Para retirarla,</b> pulse «Eliminar» y confirme. La acción no se puede deshacer.</li>
+  </ol>
+  <p>Resultado esperado: la tarjeta aparece o desaparece de la lista de inmediato, y el inventario actualiza el número junto al símbolo de advertencia. Las restricciones no se editan: si el texto cambió, elimine la anterior y cree la nueva, para que el autor y la fecha correspondan al texto vigente.</p>
+
+  <h2>Hoja de vida</h2>
+  <p>La hoja de vida es el relato cronológico del equipo y se construye sola con cada acción. Es de solo adición: no se edita ni se borra, y en la ficha se lee en orden ascendente, del movimiento más antiguo al más reciente. Cada entrada muestra un icono según el tipo de evento, un título, el detalle cuando lo hay, el autor y la fecha con hora; en los cambios de estado se agrega la transición, del estado anterior al nuevo.</p>
+  <p>Los eventos registrados cubren el ciclo completo: ingreso, cambio de estado, reubicación, actualización de datos, observaciones y restricciones, inicio y finalización de mantenimiento, asignación y liberación. Si la hoja está vacía, la pantalla indica que el equipo aún no tiene movimientos. Ante una discrepancia sobre quién tuvo el equipo o cuándo cambió de estado, esta pestaña es la prueba documental.</p>
+
+  <h2>Alta de un equipo paso a paso</h2>
+  <p>El alta crea un registro nuevo. Antes de empezar, tenga a mano la placa física y confirme que existan la categoría y la ubicación; si falta alguna, puede crearla durante el mismo alta.</p>
+  <ol class="steps">
+    <li><b>Abra Inventory</b> y pulse «Nuevo equipo». También puede llegar desde el menú Equipment.</li>
+    <li><b>Escanee o escriba la placa.</b> El campo acepta el lector de código de barras. Espere el resultado de la verificación antes de continuar.</li>
+    <li><b>Elija la categoría.</b> Si no existe, use el botón «+» para crearla con un nombre y continúe.</li>
+    <li><b>Elija la subcategoría</b> entre las tarjetas de la categoría. Si la categoría tiene subcategorías activas, la elección es obligatoria.</li>
+    <li><b>Elija la ubicación.</b> También puede crearla con el botón «+» si el sitio aún no está en el catálogo.</li>
+    <li><b>Revise la descripción y la imagen heredadas.</b> No se editan aquí: confirme que correspondan al tipo de equipo.</li>
+    <li><b>Deje el estado inicial en Protegido.</b> Es el valor de respaldo: el equipo queda registrado pero no puede asignarse hasta que se active.</li>
+    <li><b>Agregue restricciones iniciales</b> si el equipo las tiene. Cada una se guarda como tarjeta independiente.</li>
+    <li><b>Escriba las observaciones iniciales,</b> una por línea. Cada línea se convierte en una entrada con autor y fecha.</li>
+    <li><b>Pulse «Crear equipo»</b> y confirme el aviso «Equipo creado».</li>
+  </ol>
+  <figure data-img="05-alta-equipo.png" data-caption="Pantalla de alta de equipo con el menú Equipment abierto, la placa, la categoría, las subcategorías y el estado inicial."></figure>
+  <p>Resultado esperado: el equipo aparece en el listado con su placa, su imagen heredada y el estado Protegido, y su hoja de vida registra el ingreso. Si algo falla, el formulario conserva lo diligenciado y señala el campo: placa duplicada, categoría o ubicación sin elegir, subcategoría faltante o verificación en curso. Corrija y vuelva a guardar; no recargue la página, porque perdería el avance.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Deje el equipo en Protegido hasta probarlo. Activarlo antes de verificar su funcionamiento lo expone a una reserva inmediata y a una entrega con un equipo que no está listo.</aside>
+
+  <h2>Crear una subcategoría desde el alta</h2>
+  <p>Si la categoría todavía no tiene la subcategoría que necesita, no hace falta salir del alta. La opción «+ Agregar subcategoría» abre un formulario corto que crea el nivel en el catálogo y lo deja seleccionado en el equipo.</p>
+  <figure data-img="06-alta-subcategorias.png" data-caption="Creación de una subcategoría desde el alta del equipo, con nombre, descripción técnica e imagen genérica."></figure>
+  <ol class="steps">
+    <li><b>Seleccione primero la categoría.</b> La subcategoría siempre se crea dentro de una categoría.</li>
+    <li><b>Pulse «+ Agregar subcategoría»</b> en el bloque de subcategorías.</li>
+    <li><b>Escriba el nombre</b> y la descripción técnica. La descripción es obligatoria en este nivel.</li>
+    <li><b>Agregue la imagen genérica</b> en JPG, PNG o WebP de máximo 4 MB; el sistema genera la miniatura.</li>
+    <li><b>Pulse «Guardar».</b> El aviso confirma «Subcategoría creada y seleccionada».</li>
+  </ol>
+  <p>Resultado esperado: la nueva tarjeta aparece seleccionada y la descripción heredada se actualiza con el texto escrito. La categoría no se puede cambiar aquí, porque se toma de la que ya eligió en el alta.</p>
+
+  <h2>Verificación de placa duplicada</h2>
+  <p>La placa identifica el equipo de forma única en todo el canal. Para evitar duplicados, el formulario consulta al servidor mientras usted escribe, tras una pausa breve para no saturar la consulta.</p>
+  <table class="grid" data-caption="Mensajes de la verificación de placa y qué hacer en cada caso.">
+    <thead><tr><th>Mensaje</th><th>Significado</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Verificando placa…</td><td>La consulta está en curso.</td><td>Espere; el botón de guardar permanece bloqueado.</td></tr>
+      <tr><td>Placa disponible</td><td>Ningún equipo usa esa placa.</td><td>Continúe con el resto del formulario.</td></tr>
+      <tr><td>La placa «X» ya está registrada</td><td>Existe otro equipo con esa placa.</td><td>Corrija la placa. Si el equipo ya existe, ábralo desde el listado en lugar de crearlo.</td></tr>
+      <tr><td>No se pudo verificar la placa</td><td>La consulta falló por red o servicio.</td><td>Vuelva a escribir la placa para reintentar; si persiste, no guarde a ciegas.</td></tr>
+    </tbody>
+  </table>
+  <p>Al editar un equipo, la verificación excluye su propio registro, de modo que puede conservar la placa original sin que se marque como duplicada. Guardar con una placa repetida termina en un rechazo del servidor: el formulario muestra el error y no crea el equipo.</p>
+
+  <h2>Cambio de estado y bloqueos</h2>
+  <p>El cambio de estado se hace desde la pestaña Estado de la ficha, con una nota opcional que queda en la hoja de vida. Las combinaciones permitidas son limitadas a propósito, porque cada estado tiene un proceso propio.</p>
+  <ul class="bullets">
+    <li><b>Activo a Inactivo:</b> requiere elegir motivo Protegido o Baja.</li>
+    <li><b>Inactivo a Activo:</b> devuelve el equipo a Disponible si no tiene custodia ni reservas.</li>
+    <li><b>Mantenimiento:</b> solo se entra y se sale por el proceso de mantenimiento; el cambio de estado genérico no lo permite.</li>
+    <li><b>Novedad:</b> se cierra desde Assignments, en la lista de casos, o resolviendo la novedad vinculada indicando si el equipo vuelve a Disponible o pasa a Baja.</li>
+    <li><b>Baja:</b> es terminal; el equipo no se puede reactivar y conserva su registro y su hoja de vida.</li>
+  </ul>
+  <p>Los bloqueos existen para que el estado nunca contradiga la realidad física. Un equipo con custodia está en manos de un trabajador; inactivarlo dejaría una entrega abierta apuntando a un equipo fuera de servicio. Del mismo modo, el mantenimiento no se simula con un cambio de estado: tiene bitácora, responsable, progreso y cierre.</p>
+  <p>Al intentar una combinación no permitida, la pestaña Estado no ofrece el control y explica el motivo: un equipo de baja no se reactiva y uno en mantenimiento remite a Maintenance.</p>
+
+  <h2>Errores comunes y cómo resolverlos</h2>
+  <table class="grid" data-caption="Errores frecuentes en el inventario, su causa y la solución.">
+    <thead><tr><th>Lo que ve</th><th>Causa probable</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td>«La placa ya está registrada»</td><td>Otra placa igual existe en el inventario.</td><td>Verifique la placa física y corrija el valor; si el equipo ya existe, ábralo y actualícelo.</td></tr>
+      <tr><td>«Selecciona una subcategoría para esta categoría»</td><td>La categoría tiene subcategorías activas y no se eligió ninguna.</td><td>Elija una tarjeta o cree la subcategoría desde el alta.</td></tr>
+      <tr><td>«Selecciona una ubicación»</td><td>Falta el sitio físico.</td><td>Cree la ubicación con el botón «+» y selecciónela.</td></tr>
+      <tr><td>El equipo no aparece en los selectores de GM Citytv</td><td>Está inactivo, en custodia o reservado en esa franja.</td><td>Revise su estado y su custodia en la ficha; los selectores solo muestran disponibles.</td></tr>
+      <tr><td>No hay campo para subir imagen en el equipo</td><td>La imagen es genérica por diseño.</td><td>Cambie la imagen en Catálogos, en la categoría o subcategoría correspondiente.</td></tr>
+      <tr><td>El equipo no se puede inactivar</td><td>Tiene custodia o reservas activas.</td><td>Descargue la custodia o libere la reserva y repita la operación.</td></tr>
+      <tr><td>La descripción no coincide con el equipo</td><td>La descripción es de la subcategoría o de la categoría.</td><td>Corrija el texto en Catálogos; el cambio se propaga a todos los equipos del nivel.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout callout--note"><b>Nota</b> Los equipos no se eliminan. Cuando un equipo sale de operación se marca como Baja, de modo que el historial y las entregas anteriores conservan su referencia.</aside>
+</section>

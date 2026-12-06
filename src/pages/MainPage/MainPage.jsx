@@ -22,12 +22,16 @@ import EquipmentCatalogs from '../../pages/Equipment/EquipmentCatalogs';
 import AssignmentsList from '../../pages/Assignments/AssignmentsList';
 import NewAssignment from '../../pages/Assignments/NewAssignment';
 import AssignmentCases from '../../pages/Assignments/AssignmentCases';
+import OperacionesPage from '../../pages/Operaciones/OperacionesPage';
 import PlannerReadOnlyPage from '../../pages/MainPlanner/PlannerReadOnlyPage';
 import GroupNoveltiesPage from '../../pages/GroupNovelties/GroupNoveltiesPage';
 import NotFound from '../../pages/NotFound/NotFoundPage';
+import RequerimientoAprobadoWatcher from '../../Components/Operaciones/RequerimientoAprobadoWatcher';
 
 /* Contextos */
 import { ChatProvider } from '../../context/ChatContext';
+import OperacionesProvider from '../../context/OperacionesProvider';
+import TurnoRecepcionGate from '../../Components/Operaciones/TurnoRecepcionGate';
 
 /**
  * Shell de GM-Activos.
@@ -71,70 +75,80 @@ function MainPage({ onLogout }) {
 
   return (
     <ChatProvider>
-      <BrowserRouter>
-        <div className={`Container${sidebarCollapsed ? ' Container--sidebar-collapsed' : ''}`}>
-          <Sidebar
-            onLogout={onLogout}
-            collapsed={sidebarCollapsed}
-            onToggleCollapsed={handleToggleSidebar}
-            puedeTools={puedeTools}
-            puedeAssignments={puedeTools}
-          />
-          <div className="content">
-            <Top sidebarCollapsed={sidebarCollapsed} onToggleSidebar={handleToggleSidebar} />
-            <Footer />
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route
-                path="/chat"
-                element={puedeTools ? <Chat /> : <Navigate to="/equipment" replace />}
-              />
-              <Route
-                path="/tasks"
-                element={puedeTools ? <Tasks /> : <Navigate to="/equipment" replace />}
-              />
-              <Route path="/equipment" element={<EquipmentInventory />} />
-              <Route path="/equipment/new" element={<EquipmentNew />} />
-              <Route path="/equipment/catalogs" element={<EquipmentCatalogs />} />
-              <Route
-                path="/mainplanner"
-                element={<PlannerReadOnlyPage variante="mainplanner" />}
-              />
-              <Route
-                path="/mainplanner-plus"
-                element={<PlannerReadOnlyPage variante="mainplanner-plus" />}
-              />
-              <Route
-                path="/mainplanner+"
-                element={<PlannerReadOnlyPage variante="mainplanner-plus" />}
-              />
-              <Route
-                path="/equipment/maintenance/activos"
-                element={<EquipmentMaintenanceActivos />}
-              />
-              <Route
-                path="/equipment/maintenance/monitoring"
-                element={<EquipmentMaintenanceMonitoring />}
-              />
-              <Route path="/equipment/maintenance" element={<EquipmentMaintenance />} />
-              <Route
-                path="/assignments"
-                element={puedeTools ? <AssignmentsList /> : <Navigate to="/equipment" replace />}
-              />
-              <Route
-                path="/assignments/new"
-                element={puedeTools ? <NewAssignment /> : <Navigate to="/equipment" replace />}
-              />
-              <Route
-                path="/assignments/cases"
-                element={puedeTools ? <AssignmentCases /> : <Navigate to="/equipment" replace />}
-              />
-              <Route path="/group-novelties/:id/*" element={<GroupNoveltiesPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+      <OperacionesProvider>
+        {/* Recepción obligatoria: sin recibir el turno no se monta el shell */}
+        <TurnoRecepcionGate onLogout={onLogout}>
+          <BrowserRouter>
+          <div className={`Container${sidebarCollapsed ? ' Container--sidebar-collapsed' : ''}`}>
+            <Sidebar
+              onLogout={onLogout}
+              collapsed={sidebarCollapsed}
+              onToggleCollapsed={handleToggleSidebar}
+              puedeTools={puedeTools}
+              puedeAssignments={puedeTools}
+            />
+            <div className="content">
+              <Top sidebarCollapsed={sidebarCollapsed} onToggleSidebar={handleToggleSidebar} />
+              <Footer />
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route
+                  path="/chat"
+                  element={puedeTools ? <Chat /> : <Navigate to="/equipment" replace />}
+                />
+                <Route
+                  path="/tasks"
+                  element={puedeTools ? <Tasks /> : <Navigate to="/equipment" replace />}
+                />
+                <Route path="/equipment" element={<EquipmentInventory />} />
+                <Route path="/equipment/new" element={<EquipmentNew />} />
+                <Route path="/equipment/catalogs" element={<EquipmentCatalogs />} />
+                <Route
+                  path="/mainplanner"
+                  element={<PlannerReadOnlyPage variante="mainplanner" />}
+                />
+                <Route
+                  path="/mainplanner-plus"
+                  element={<PlannerReadOnlyPage variante="mainplanner-plus" />}
+                />
+                <Route
+                  path="/mainplanner+"
+                  element={<PlannerReadOnlyPage variante="mainplanner-plus" />}
+                />
+                <Route
+                  path="/equipment/maintenance/activos"
+                  element={<EquipmentMaintenanceActivos />}
+                />
+                <Route
+                  path="/equipment/maintenance/monitoring"
+                  element={<EquipmentMaintenanceMonitoring />}
+                />
+                <Route path="/equipment/maintenance" element={<EquipmentMaintenance />} />
+                <Route
+                  path="/assignments"
+                  element={puedeTools ? <AssignmentsList /> : <Navigate to="/equipment" replace />}
+                />
+                <Route
+                  path="/assignments/new"
+                  element={puedeTools ? <NewAssignment /> : <Navigate to="/equipment" replace />}
+                />
+                <Route
+                  path="/assignments/cases"
+                  element={puedeTools ? <AssignmentCases /> : <Navigate to="/equipment" replace />}
+                />
+                <Route
+                  path="/operaciones"
+                  element={puedeTools ? <OperacionesPage /> : <Navigate to="/equipment" replace />}
+                />
+                <Route path="/group-novelties/:id/*" element={<GroupNoveltiesPage />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </div>
           </div>
-        </div>
-      </BrowserRouter>
+          <RequerimientoAprobadoWatcher />
+        </BrowserRouter>
+        </TurnoRecepcionGate>
+      </OperacionesProvider>
     </ChatProvider>
   );
 }

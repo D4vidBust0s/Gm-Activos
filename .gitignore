@@ -17,6 +17,14 @@ dist-ssr
 # Temporales de esbuild (ver scripts/build.mjs)
 .tmp-esbuild
 
+# Entorno de capturas del manual (ver scripts/manual/entorno.mjs)
+.tmp-manual
+.env.manual
+
+# Temporales de construcción del Cuaderno de Aprendizaje
+.tmp-build
+.tmp-toc-test.docx
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

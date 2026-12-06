@@ -2,10 +2,14 @@
    Equipment y agrega solo los bloques propios de la custodia. */
 
 .assignments-page {
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 4px 2px 24px;
+  /* Mismo marco que las páginas tipo content (Assignments → Special Cases y
+     el resto de Equipment): evita que el contenido quede pegado al borde. */
+  padding: 1.5rem 2rem;
 }
 
 .assignments-kpis {
@@ -203,6 +207,57 @@
   color: #888;
   font-size: 0.74rem;
   font-weight: 500;
+}
+
+.assignment-add-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assignment-add-toolbar .equipment-search-wrap {
+  flex: 1;
+}
+
+.assignment-add-count {
+  flex: 0 0 auto;
+  color: #777;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.assignment-add-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.assignment-add-filters .equipment-filter {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.assignment-add-filters .equipment-btn {
+  flex: 0 0 auto;
+}
+
+.assignment-add-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #f7f7f7;
+  color: #444;
+  font-size: 0.8rem;
+}
+
+.assignment-add-selection__placas {
+  flex: 1;
+  min-width: 160px;
+  color: #666;
 }
 
 .assignment-equipment-picker {
@@ -422,6 +477,11 @@
   color: #8a5a00;
 }
 
+.assignment-chip--adicional {
+  background: #e8f0ff;
+  color: #2b4f8a;
+}
+
 .assignment-result {
   display: inline-flex;
   gap: 4px;
@@ -466,6 +526,10 @@
 
 .assignment-modal--download {
   width: min(960px, 100%);
+}
+
+.assignment-modal--add {
+  width: min(880px, 100%);
 }
 
 .assignment-modal__head {
@@ -535,6 +599,53 @@
   font-size: 0.84rem;
 }
 
+/* Lista de equipos del modal de entrega: imagen, placa y descripción. */
+.assignment-accept-equipment {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.assignment-accept-equipment li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.assignment-accept-equipment__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.assignment-accept-equipment__info strong {
+  font-size: 0.86rem;
+  color: #2b2b2b;
+}
+
+.assignment-accept-equipment__info small {
+  color: #666;
+  font-size: 0.76rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assignment-accept-equipment .assignment-chip {
+  flex: 0 0 auto;
+}
+
 .assignment-check {
   display: flex;
   align-items: flex-start;
@@ -551,26 +662,139 @@
   margin-top: 3px;
 }
 
-.assignment-code-box {
-  border: 1px solid #e8c27a;
-  background: #fffaf0;
-  border-radius: 12px;
-  padding: 12px;
+.assignment-method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.assignment-code-box__head {
+.assignment-method-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.assignment-method-card:hover {
+  border-color: #c9a0a0;
+}
+
+.assignment-method-card.is-active {
+  border-color: #890000;
+  background: #fff7f7;
+  box-shadow: 0 0 0 1px #890000 inset;
+}
+
+.assignment-method-card.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+  background: #fafafa;
+}
+
+.assignment-method-card > input[type="radio"] {
+  margin-top: 4px;
+  accent-color: #890000;
+}
+
+.assignment-method-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 9px;
+  background: #f2f2f4;
+  color: #890000;
+  font-size: 1rem;
+}
+
+.assignment-method-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.assignment-method-card__title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
   font-weight: 700;
-  color: #6b4b00;
+  color: #333;
+  font-size: 0.9rem;
 }
 
-.assignment-code-box__hint {
-  margin: 4px 0 8px;
-  color: #7a5a13;
+.assignment-method-card__desc {
+  color: #777;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.assignment-credential-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.assignment-credential-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   font-size: 0.8rem;
+  color: #555;
+}
+
+.assignment-credential-field > span {
+  font-weight: 700;
+  color: #444;
+}
+
+.assignment-credential-field small {
+  color: #777;
+  font-size: 0.72rem;
+}
+
+.assignment-cedula-input,
+.assignment-pin-input {
+  width: 100%;
+  border: 1px solid #d3d3d3;
+  background: #fff;
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 1rem;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.assignment-cedula-input:focus,
+.assignment-pin-input:focus {
+  outline: none;
+  border-color: #890000;
+  box-shadow: 0 0 0 2px rgba(137, 0, 0, 0.12);
+}
+
+.assignment-pin-input {
+  letter-spacing: 0.35em;
+  text-align: center;
+  font-weight: 700;
+}
+
+.assignment-tag--pending {
+  background: #f3c14b;
+  color: #4a3500;
+}
+
+@media (max-width: 560px) {
+  .assignment-credential-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .assignment-tag {
@@ -587,20 +811,6 @@
 .assignment-tag--temporal {
   background: #f3c14b;
   color: #4a3500;
-}
-
-.assignment-code-input {
-  width: 100%;
-  border: 1px solid #d6b16a;
-  background: #fff;
-  border-radius: 9px;
-  padding: 10px 12px;
-  font-size: 1.2rem;
-  letter-spacing: 0.35em;
-  text-align: center;
-  font-weight: 700;
-  color: #3a2a00;
-  box-sizing: border-box;
 }
 
 .assignment-modal__note {
@@ -692,6 +902,92 @@
 
 .assignment-equipment-row__info {
   min-width: 0;
+  flex: 1 1 auto;
+}
+
+.assignment-equipment-row__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* La ubicación es el dato que se consulta al pie del almacén: siempre visible. */
+.assignment-equipment-row__ubicacion {
+  display: block;
+  margin-top: 2px;
+  color: #666;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+/* Tarjeta con la ficha del equipo desplegada en la misma tarjeta. */
+.assignment-equipment-row--compact.assignment-equipment-row--open {
+  align-items: flex-start;
+  background: #fff;
+}
+
+.assignment-equipment-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  color: #890000;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.assignment-equipment-toggle:hover {
+  background: #faf2f2;
+  border-color: #c9a3a3;
+}
+
+.assignment-equipment-toggle:focus-visible {
+  outline: 2px solid #890000;
+  outline-offset: 2px;
+}
+
+.assignment-equipment-detail {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e2e2;
+}
+
+.assignment-detail-grid.assignment-detail-grid--equipo {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 12px;
+}
+
+.assignment-detail-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.assignment-equipment-detail__restricciones {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff8e8;
+  border: 1px solid #f0d7a0;
+}
+
+.assignment-equipment-detail__restricciones small {
+  color: #8a6d1f;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.assignment-equipment-detail__restricciones ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #6b5314;
+  font-size: 0.78rem;
 }
 
 .equipment-filter.equipment-filter--event {
@@ -809,6 +1105,92 @@
   color: #333;
 }
 
+/* Adicionales no inventariables */
+.assignment-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assignment-extra__resumen {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #555;
+  font-size: 0.82rem;
+}
+
+.assignment-extra__resumen strong {
+  color: #333;
+}
+
+.assignment-extra__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px auto;
+  gap: 10px;
+  align-items: end;
+  padding: 10px;
+  border: 1px dashed #e0d6d6;
+  border-radius: 10px;
+  background: #fffaf9;
+}
+
+.assignment-extra__cantidad input {
+  text-align: right;
+}
+
+.assignment-extra__add {
+  min-height: 38px;
+}
+
+.assignment-extra__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.assignment-extra__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.assignment-extra__row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.assignment-extra__row strong {
+  font-size: 0.85rem;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.assignment-extra__row small {
+  color: #888;
+  font-size: 0.74rem;
+}
+
+@media (max-width: 640px) {
+  .assignment-extra__form {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-extra__add {
+    width: 100%;
+  }
+}
+
 .assignment-detail-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -863,10 +1245,46 @@
   color: #888;
 }
 
+/* La página de casos usa el mismo marco de las páginas tipo content. */
+.assignments-page--cases {
+  width: 100%;
+}
+
+.assignments-page--cases .equipment-btn:disabled,
+.assignments-page--cases .equipment-btn:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.assignment-cases-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.assignment-cases-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.assignment-cases-dates .equipment-filter {
+  min-width: 132px;
+}
+
+.assignment-cases-count {
+  color: #777;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
 .assignment-cases-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 12px;
+  width: 100%;
 }
 
 .assignment-case-card {
@@ -900,7 +1318,7 @@
 
 .assignment-case-meta {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 8px;
 }
 

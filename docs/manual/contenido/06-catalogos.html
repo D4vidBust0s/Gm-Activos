@@ -1,0 +1,76 @@
+<section class="chapter" data-num="6" data-part="II" data-title="Catálogos e imágenes genéricas" data-summary="Los catálogos definen la estructura del inventario y concentran la imagen y la descripción que todos los equipos de un mismo tipo heredan." data-highlights="Jerarquía|Imagen genérica|Descripción|Borrado bloqueado|Tiempo real">
+  <h2>Qué son los catálogos y por qué se administran aparte</h2>
+  <p class="lead">Los catálogos son la estructura sobre la que se construye el inventario: las categorías, las subcategorías y las ubicaciones. En ellos se define una sola vez la imagen y la descripción de cada tipo de equipo, de modo que el alta solo tenga que elegir, no volver a escribir.</p>
+  <p>Separar el catálogo del equipo tiene una razón práctica. En un canal con cientos de placas del mismo modelo, repetir la imagen y la descripción en cada registro garantiza que queden distintas y desactualizadas. Al concentrarlas en el nivel común, una sola edición corrige a todo el grupo y el inventario conserva coherencia sin trabajo adicional.</p>
+  <p>Catálogos se abre desde el inventario con el botón «Catálogos» o desde el menú Equipment. La pantalla tiene tres pestañas —Categorías, Subcategorías y Ubicaciones—, cada una con su conteo entre paréntesis, y un botón para crear el elemento del tipo activo.</p>
+
+  <h2>La jerarquía: categoría, subcategoría y equipo</h2>
+  <ul class="bullets">
+    <li><b>Categoría:</b> el grupo mayor. Es obligatoria en todo equipo y puede tener o no subcategorías.</li>
+    <li><b>Subcategoría:</b> un nivel más específico que pertenece a una sola categoría. Es opcional para la categoría, pero obligatoria para el equipo cuando la categoría tiene subcategorías activas.</li>
+    <li><b>Equipo:</b> la placa concreta, que siempre cuelga de una categoría y, si existe, de una subcategoría.</li>
+  </ul>
+  <p>De esa forma, una categoría como iluminación puede agrupar varias subcategorías —focos, paneles, rebotadores— y cada subcategoría reúne sus propias placas. Si una categoría no necesita subdivisiones, los equipos se crean directamente en ella y la descripción se escribe en la categoría.</p>
+
+  <h2>Por qué la imagen y la descripción se definen una sola vez</h2>
+  <p>El equipo no guarda imagen ni descripción propias. La imagen se resuelve en este orden: subcategoría, categoría y, si no hay ninguna, un marcador de posición. La descripción sigue el mismo camino, con un tercer nivel de respaldo que solo existe para que los registros anteriores al cambio de modelo sigan mostrando algo mientras el catálogo se completa.</p>
+  <p>Esto explica varias cosas que a primera vista sorprenden: no hay campo para subir imagen en el alta, la descripción no se edita desde la ficha y cambiar la imagen de una categoría modifica de golpe la de todos sus equipos. No es una limitación, es el diseño que evita duplicar el mismo dato cientos de veces.</p>
+  <aside class="callout callout--note"><b>Nota</b> Si un equipo necesita una aclaración propia, escríbala en Observaciones. Las observaciones sí son del equipo; la descripción es del tipo.</aside>
+
+  <h2>Categorías</h2>
+  <p>La pestaña Categorías lista cada grupo con su imagen, su nombre, su descripción, el número de subcategorías, el número de equipos que la usan, su estado y las acciones disponibles.</p>
+  <figure data-img="07-catalogos-categorias.png" data-caption="Catálogos · pestaña Categorías con imagen, descripción, número de subcategorías, equipos y estado."></figure>
+  <ol class="steps">
+    <li><b>Pulse «Nueva categoría».</b> Se abre el formulario con nombre, descripción, orden, estado e imagen genérica.</li>
+    <li><b>Escriba el nombre</b> con el criterio del canal; será el texto que vea todo el mundo en los filtros.</li>
+    <li><b>Redacte la descripción</b> si la categoría no tendrá subcategorías. Si las tendrá, la descripción técnica se escribe en cada subcategoría.</li>
+    <li><b>Defina el orden</b> para controlar la posición del elemento en las listas.</li>
+    <li><b>Agregue la imagen</b> en JPG, PNG o WebP de máximo 4 MB. El sistema genera la miniatura automáticamente.</li>
+    <li><b>Pulse «Guardar»</b> y confirme el aviso de categoría creada.</li>
+  </ol>
+  <figure data-img="10-nueva-categoria.png" data-caption="Formulario de nueva categoría con nombre, descripción, orden, estado e imagen genérica con vista previa."></figure>
+  <p>Resultado esperado: la categoría aparece en la tabla con su imagen y queda disponible en el alta de equipos. Si el guardado falla, revise que el nombre no esté vacío y que la imagen no supere el tamaño permitido; el formulario no cierra y conserva lo diligenciado.</p>
+  <p>Para modificar una categoría, pulse «Editar», ajuste los campos y guarde. Para retirarla de las listas de alta sin afectar a sus equipos, pulse «Desactivar»: la categoría queda marcada como Desactivada y deja de ofrecerse en registros nuevos, pero los equipos que ya la usan la conservan.</p>
+
+  <h2>Subcategorías</h2>
+  <p>La pestaña Subcategorías agrega la columna de categoría, porque cada subcategoría pertenece a una sola. Es el nivel donde vive la descripción técnica obligatoria y, por tanto, el que más cuidado merece.</p>
+  <figure data-img="08-catalogos-subcategorias.png" data-caption="Catálogos · pestaña Subcategorías con la categoría a la que pertenece cada nivel y los equipos que lo usan."></figure>
+  <ol class="steps">
+    <li><b>Pulse «Nueva subcategoría».</b></li>
+    <li><b>Seleccione la categoría.</b> Si edita una existente, la categoría no se puede cambiar.</li>
+    <li><b>Escriba el nombre</b> y la descripción técnica. La descripción es obligatoria: es la que heredarán todos los equipos.</li>
+    <li><b>Ajuste el orden y el estado,</b> y agregue la imagen genérica si desea una distinta a la de la categoría.</li>
+    <li><b>Pulse «Guardar».</b> El aviso confirma la creación o la actualización.</li>
+  </ol>
+  <p>Resultado esperado: la subcategoría aparece en su categoría y en el alta del equipo como una tarjeta con su imagen y su descripción. Si el sistema rechaza el guardado, casi siempre es por nombre vacío o por descripción vacía. También puede crear una subcategoría sin salir del alta del equipo, con la opción «+ Agregar subcategoría».</p>
+
+  <h2>Ubicaciones</h2>
+  <p>Las ubicaciones describen el sitio físico donde está el equipo y no tienen imagen: se identifican por su nombre. Son obligatorias en el alta y sirven para filtrar el inventario y para orientar la búsqueda cuando hay que ir a recoger un equipo.</p>
+  <figure data-img="09-catalogos-ubicaciones.png" data-caption="Catálogos · pestaña Ubicaciones con el nombre, la descripción, los equipos asociados y el estado."></figure>
+  <ol class="steps">
+    <li><b>Pulse «Nueva ubicación».</b></li>
+    <li><b>Escriba el nombre</b> del sitio con un criterio estable: el mismo lugar debe llamarse siempre igual.</li>
+    <li><b>Agregue una descripción</b> si ayuda a distinguir sedes parecidas, y ajuste el orden y el estado.</li>
+    <li><b>Pulse «Guardar»</b> y verifique que aparezca en el filtro de ubicación del inventario.</li>
+  </ol>
+  <p>Resultado esperado: la ubicación queda disponible en el alta y en los filtros. Si un equipo no aparece al filtrar por un sitio, confirme que la ubicación asignada sea exactamente la que está consultando; los nombres parecidos generan duplicados que conviene corregir a tiempo.</p>
+
+  <h2>Reglas de borrado y desactivación</h2>
+  <p>Los catálogos no se borran a la ligera, porque sostienen registros históricos. El sistema bloquea la eliminación cuando dejaría equipos o subcategorías huérfanos y ofrece la desactivación como salida ordenada: el elemento deja de ofrecerse, pero lo existente sigue funcionando.</p>
+  <table class="grid" data-caption="Reglas de borrado y desactivación de los catálogos.">
+    <thead><tr><th>Elemento</th><th>Se puede eliminar cuando</th><th>Si está en uso</th></tr></thead>
+    <tbody>
+      <tr><td>Categoría</td><td>No tiene subcategorías ni equipos asociados.</td><td>El borrado se bloquea; se desactiva.</td></tr>
+      <tr><td>Subcategoría</td><td>No tiene equipos asociados.</td><td>El borrado se bloquea; se desactiva.</td></tr>
+      <tr><td>Ubicación</td><td>No tiene equipos asociados.</td><td>El borrado se bloquea; se desactiva.</td></tr>
+    </tbody>
+  </table>
+  <p>Antes de confirmar una eliminación, el sistema muestra el nombre del elemento junto con el número de subcategorías y de equipos que lo usan. Ese dato es la última advertencia: si la cifra no es cero, el borrado no procederá y el camino correcto es desactivar.</p>
+  <p>Desactivar tiene un efecto preciso. El elemento deja de aparecer en las listas de creación, pero los equipos que ya lo tienen asignado lo siguen mostrando; en el formulario de edición de un equipo aparece marcado como «(desactivada)» para que nadie lo cambie por error. Reactivar es igual de simple: pulse «Activar» y el elemento vuelve a estar disponible.</p>
+
+  <h2>Efecto en los equipos y en tiempo real</h2>
+  <p>Cuando se guarda un cambio en una categoría o subcategoría, el sistema emite un evento de actualización. Los equipos que heredan ese dato refrescan su imagen y su descripción sin que nadie los abra, y el inventario refleja el cambio en la siguiente carga. No se escribe historial individual en cada equipo: la hoja de vida registra lo que pasó con la placa, no los cambios del catálogo.</p>
+  <p>El efecto alcanza también a los consumidores externos. La interfaz de programación sigue entregando el campo de descripción ya resuelto, de modo que GM Citytv muestra el texto vigente sin conocer la jerarquía. Los buscadores del inventario y de disponibilidad encuentran un equipo por el nombre de su subcategoría o de su categoría, además de la placa y de sus propios textos.</p>
+  <p>Por eso conviene planear los cambios de catálogo: una edición de imagen afecta a todas las placas del grupo, y un cambio de nombre altera la forma en que se busca. Antes de renombrar, verifique cuántos equipos usan el elemento; después de guardar, revise el inventario para confirmar que la herencia se aplicó.</p>
+  <aside class="callout callout--tip"><b>Consejo</b> Estandarice nombres y descripciones antes de cargar equipos. Corregir el catálogo después es posible, pero cada cambio se propaga a todos los equipos del nivel y conviene saberlo de antemano.</aside>
+</section>

@@ -1,0 +1,137 @@
+.operaciones-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1200;
+}
+
+.operaciones-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px 22px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+}
+
+.operaciones-modal--bloqueo {
+  border-top: 4px solid #eb464b;
+}
+
+.operaciones-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.operaciones-modal__titulo {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.operaciones-modal__titulo svg {
+  color: #eb464b;
+  font-size: 1.3rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.operaciones-modal__titulo h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: #1f2937;
+}
+
+.operaciones-modal__titulo p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.operaciones-modal__cerrar {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  padding: 2px;
+}
+
+.operaciones-modal__lista {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.operaciones-modal__lista li {
+  background: #fdf3f3;
+  border: 1px solid #f6d5d5;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.operaciones-modal__lista small {
+  color: #8a5a5a;
+  font-size: 0.72rem;
+}
+
+.operaciones-modal__nota {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: #6b7280;
+  background: #f8f9fb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+}
+
+.operaciones-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.operaciones-modal__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.operaciones-modal__form input,
+.operaciones-modal__form textarea,
+.operaciones-modal__form select {
+  border: 1px solid #d7dbe2;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: #1f2937;
+}
+
+.operaciones-modal__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}

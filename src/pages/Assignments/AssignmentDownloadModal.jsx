@@ -11,6 +11,7 @@ import {
 
 import { assignmentsApi } from "../../api/assignments";
 import { imagenEquipoSrc } from "../../api/equipment";
+import AssignmentAdicionales from "./AssignmentAdicionales";
 import {
   ACCIONES_NOVEDAD,
   TIPOS_NOVEDAD,
@@ -74,7 +75,7 @@ export default function AssignmentDownloadModal({
     const confirmacion = await Swal.fire({
       icon: "warning",
       title: "¿Cerrar la Assignment?",
-      html: `Se descargarán <strong>${pluralizar(
+      html: `Se cerrará la Assignment con <strong>${pluralizar(
         equipos.length,
         "equipo",
         "equipos"
@@ -84,7 +85,7 @@ export default function AssignmentDownloadModal({
           : ""
       }`,
       showCancelButton: true,
-      confirmButtonText: "Sí, aprobar descarga",
+      confirmButtonText: "Sí, cerrar Assignment",
       cancelButtonText: "Cancelar",
       confirmButtonColor: "#890000",
       cancelButtonColor: "#EB464B",
@@ -100,10 +101,10 @@ export default function AssignmentDownloadModal({
         observaciones: observaciones.trim(),
         equipos: validacion.items,
       });
-      toast.success("Descarga registrada correctamente.");
+      toast.success("Assignment cerrada correctamente.");
       onDone?.(respuesta?.assignment);
     } catch (err) {
-      setError(err?.message || "No se pudo descargar la Assignment");
+      setError(err?.message || "No se pudo cerrar la Assignment");
     } finally {
       setGuardando(false);
     }
@@ -114,7 +115,7 @@ export default function AssignmentDownloadModal({
       <div className="assignment-modal assignment-modal--download">
         <header className="assignment-modal__head">
           <div>
-            <h3>Descargar equipos</h3>
+            <h3>Cerrar Assignment</h3>
             <p>
               {assignment.codigo} ·{" "}
               {assignment.trabajadorNombre || assignment.trabajador?.nombre}
@@ -139,6 +140,14 @@ export default function AssignmentDownloadModal({
               {resumen.conNovedad} con novedad
             </span>
           </div>
+
+          {Array.isArray(assignment.adicionales) &&
+            assignment.adicionales.length > 0 && (
+              <section className="assignment-section">
+                <h4>Adicionales entregados (no se devuelven)</h4>
+                <AssignmentAdicionales assignment={assignment} readOnly />
+              </section>
+            )}
 
           <div className="assignment-equipment-list">
             {equipos.map((equipo) => {
@@ -173,6 +182,11 @@ export default function AssignmentDownloadModal({
                       <div className="assignment-equipment-row__info">
                         <strong>{equipo.placa || "Equipo"}</strong>
                         <p>{equipo.descripcion || equipo.categoria || ""}</p>
+                        {equipo.adicional && (
+                          <span className="assignment-chip assignment-chip--adicional">
+                            Adicional
+                          </span>
+                        )}
                       </div>
                     </div>
                     <div className="assignment-radio-group">
@@ -282,7 +296,7 @@ export default function AssignmentDownloadModal({
               onChange={(evento) => setRevisado(evento.target.checked)}
             />
             <span>
-              Revisé físicamente todos los equipos y apruebo la descarga con el
+              Revisé físicamente todos los equipos y apruebo el cierre con el
               resultado registrado.
             </span>
           </label>
@@ -312,7 +326,7 @@ export default function AssignmentDownloadModal({
             onClick={confirmar}
             disabled={guardando}
           >
-            <FiCheck /> {guardando ? "Descargando…" : "Cerrar Assignment"}
+            <FiCheck /> {guardando ? "Cerrando…" : "Cerrar Assignment"}
           </button>
         </footer>
       </div>

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Swal from 'sweetalert2'
 import { useChat } from '../../context/ChatContext'
+import { useOperaciones } from '../../context/OperacionesContext'
 import styled from 'styled-components'
 
 /* Estilos */
@@ -20,6 +21,7 @@ import tools2 from '../../assets/tools2.svg'
 import employee from '../../assets/employee.svg'
 import plan from '../../assets/plan.svg'
 import gear from '../../assets/gear.svg'
+import inquiries from '../../assets/inquiries.svg'
 
 /**
  * Sidebar de GM-Activos.
@@ -40,6 +42,12 @@ function Sidebar({
 
   // Contador de mensajes no leídos del chat corporativo
   const { totalNoLeidos, limpiarContadorGlobal, cerrarSesionSocket } = useChat();
+
+  // Pendientes operativos: alimentan el badge del menú de Operaciones
+  const { resumen: resumenOperaciones } = useOperaciones();
+  const pendientesCriticos =
+    (Number(resumenOperaciones?.criticas) || 0) +
+    (Number(resumenOperaciones?.vencidas) || 0);
 
   // Manejo de acordeón con auto-colapso exclusivo
   const toggleMenu = (menuName) => {
@@ -71,6 +79,8 @@ function Sidebar({
 
     if (path.startsWith('/equipment/maintenance')) {
       setActiveMenu('maintenance');
+    } else if (path.startsWith('/operaciones')) {
+      setActiveMenu('operaciones');
     } else if (path.startsWith('/equipment')) {
       setActiveMenu('equipment');
     } else if (path.startsWith('/assignments')) {
@@ -315,6 +325,52 @@ function Sidebar({
                     }`}
                   >
                     Cases
+                  </Link>
+                </li>
+              </ul>
+            </li>
+          )}
+
+          {/* OPERACIONES — pendientes, turno y acta de entrega */}
+          {puedeAssignments && (
+            <li className="list__item list__item--click">
+              <div
+                className={`list__buttom list__buttom--click ${
+                  activeMenu === 'operaciones' ? 'arrow' : ''
+                }`}
+                onClick={() => handleGroupClick('operaciones')}
+              >
+                <img src={inquiries} alt="operaciones" className="list__img" />
+                <span
+                  className={`nav__link ${
+                    isPathActive('/operaciones') ? 'nav__link--active' : ''
+                  }`}
+                >
+                  Operaciones
+                  {pendientesCriticos > 0 && (
+                    <ToolBadge className="nav__badge--alerta">
+                      {pendientesCriticos}
+                    </ToolBadge>
+                  )}
+                </span>
+                <img src={arrow} alt="item1" className="list__arrow" />
+              </div>
+
+              <ul
+                className={`list__show ${
+                  activeMenu === 'operaciones' ? 'list__show--open' : ''
+                }`}
+              >
+                <li className="list__inside">
+                  <Link
+                    to="/operaciones"
+                    className={`nav__link nav__link--inside ${
+                      location.pathname === '/operaciones'
+                        ? 'nav__link--active'
+                        : ''
+                    }`}
+                  >
+                    Mi turno
                   </Link>
                 </li>
               </ul>

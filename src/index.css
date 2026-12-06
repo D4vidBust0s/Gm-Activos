@@ -1,0 +1,16 @@
+/*
+  Estilos globales de GM-Activos.
+
+  SweetAlert2 se monta directamente en <body> con z-index 1060 (su valor por
+  defecto). Los modales de la app usan capas muy superiores:
+  asignaciones 1200, tareas 1500, equipos 9000/9500.
+  Por eso, cuando se abre un Swal.fire desde dentro de un modal (por ejemplo la
+  confirmación de "Cerrar asignación"), el diálogo quedaba DEBAJO de la página
+  aunque siguiera siendo interactivo.
+
+  Esta regla deja cualquier diálogo de SweetAlert (confirmaciones, formularios,
+  toasts) siempre por encima de la interfaz.
+*/
+.swal2-container {
+  z-index: 100000 !important;
+}

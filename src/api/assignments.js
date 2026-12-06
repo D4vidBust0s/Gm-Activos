@@ -27,6 +27,26 @@ export const assignmentsApi = {
   getById: (id, config) =>
     api.get(`/assignments/${id}`, config).then((r) => r.data),
 
+  getAddableEquipment: (id, params, config) =>
+    api
+      .get(`/assignments/${id}/equipos-disponibles`, { ...config, params })
+      .then((r) => r.data),
+
+  addEquipment: (id, payload, config) =>
+    api
+      .post(`/assignments/${id}/equipos`, payload, config)
+      .then((r) => r.data),
+
+  addAdicional: (id, payload, config) =>
+    api
+      .post(`/assignments/${id}/adicionales`, payload, config)
+      .then((r) => r.data),
+
+  removeAdicional: (id, adicionalId, config) =>
+    api
+      .delete(`/assignments/${id}/adicionales/${adicionalId}`, config)
+      .then((r) => r.data),
+
   create: (payload, config) =>
     api.post("/assignments", payload, config).then((r) => r.data),
 

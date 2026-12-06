@@ -1,0 +1,55 @@
+.operaciones-indicador {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.operaciones-indicador:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.operaciones-indicador--ok {
+  background: #eaf6ee;
+  border-color: #b9e2c6;
+  color: #1d7a3c;
+}
+
+.operaciones-indicador--vencida {
+  background: #fff5e6;
+  border-color: #f2c98a;
+  color: #8a5a00;
+}
+
+.operaciones-indicador--critica {
+  background: #fdecec;
+  border-color: #f0b4b4;
+  color: #a01c1c;
+}
+
+.operaciones-indicador__acta {
+  background: #a01c1c;
+  color: #fff;
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 900px) {
+  .operaciones-indicador__texto {
+    display: none;
+  }
+}

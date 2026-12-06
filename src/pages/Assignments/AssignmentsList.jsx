@@ -5,9 +5,10 @@ import { toast } from "react-hot-toast";
 import {
   FiAlertTriangle,
   FiCheck,
-  FiDownload,
+  FiCheckCircle,
   FiEye,
   FiPlus,
+  FiPlusCircle,
   FiRefreshCw,
   FiSearch,
   FiXCircle,
@@ -16,14 +17,18 @@ import {
 import BaseOperations2 from "../../Components/Body-Section/Bases/BaseOperations2";
 import { assignmentsApi } from "../../api/assignments";
 import { useAssignments } from "../../hooks/useAssignments";
+import { useOperaciones } from "../../context/OperacionesContext";
+import SeverityBadge from "../../Components/Operaciones/SeverityBadge";
 import {
   claseEstadoAssignment,
   etiquetaEstadoAssignment,
+  etiquetaMetodoAceptacion,
   formatearFechaHoraAssignment,
   formatearOrigen,
   resumenDesdeAssignments,
 } from "../../utils/assignmentView";
 import AssignmentAcceptModal from "./AssignmentAcceptModal";
+import AssignmentAddEquipmentModal from "./AssignmentAddEquipmentModal";
 import AssignmentDownloadModal from "./AssignmentDownloadModal";
 import AssignmentDetailModal from "./AssignmentDetailModal";
 import "./Assignments.css";
@@ -43,15 +48,22 @@ const fechaLocalISO = (fecha = new Date()) => {
 
 export default function AssignmentsList() {
   const hoy = fechaLocalISO();
+  const { usuario } = useOperaciones();
+  const usuarioId = String(usuario?.id ?? usuario?._id ?? "");
   const [estado, setEstado] = useState("Actuales");
   const [origenTipo, setOrigenTipo] = useState("");
   const [evento, setEvento] = useState("");
   const [eventos, setEventos] = useState([]);
   const [busqueda, setBusqueda] = useState("");
-  const [dia, setDia] = useState(hoy);
+  const [filtroResponsable, setFiltroResponsable] = useState("");
+  const [soloVencidas, setSoloVencidas] = useState(false);
+  // Sin fecha por defecto: la lista muestra todas las custodias vigentes.
+  // La fecha se elige con el calendario o con "Hoy"; "Todos" la quita.
+  const [dia, setDia] = useState("");
   const [detalleId, setDetalleId] = useState(null);
   const [aceptar, setAceptar] = useState(null);
   const [descargar, setDescargar] = useState(null);
+  const [agregar, setAgregar] = useState(null);
   const solicitudEventosRef = useRef(0);
 
   const { assignments, resumen, cargando, error, recargar } = useAssignments({
@@ -103,12 +115,35 @@ export default function AssignmentsList() {
     };
   }, [assignments, resumen]);
 
-  const confirmar = (assignment) => {
-    setAceptar(assignment);
+  const assignmentsVisibles = useMemo(
+    () =>
+      assignments.filter((assignment) => {
+        const severidad = assignment.operacion?.severidad;
+        if (soloVencidas && !["vencida", "critica"].includes(severidad)) {
+          return false;
+        }
+
+        const responsableId = String(assignment.responsable?.id ?? "");
+        if (filtroResponsable === "mios") return responsableId === usuarioId;
+        if (filtroResponsable === "sin") {
+          return !responsableId || !assignment.responsable?.nombre;
+        }
+
+        return true;
+      }),
+    [assignments, soloVencidas, filtroResponsable, usuarioId]
+  );
+
+  const confirmar = (assignment) => {    setAceptar(assignment);
   };
 
   const abrirDescarga = (assignment) => {
     setDescargar(assignment);
+  };
+
+  const abrirAgregar = (assignment) => {
+    setDetalleId(null);
+    setAgregar(assignment);
   };
 
   const anular = async (assignment) => {
@@ -208,14 +243,34 @@ export default function AssignmentsList() {
           ))}
         </select>
 
+        <select
+          className="equipment-filter"
+          value={filtroResponsable}
+          onChange={(seleccion) => setFiltroResponsable(seleccion.target.value)}
+          aria-label="Filtrar por responsable"
+        >
+          <option value="">Todos los responsables</option>
+          <option value="mios">Míos</option>
+          <option value="sin">Sin responsable</option>
+        </select>
+
+        <label className="operaciones-check" title="Solo cierres vencidos">
+          <input
+            type="checkbox"
+            checked={soloVencidas}
+            onChange={(seleccion) => setSoloVencidas(seleccion.target.checked)}
+          />
+          Vencidas
+        </label>
+
         <div className="assignment-day-filter">
           <input
             type="date"
             className="equipment-filter"
             value={dia}
             onChange={(evento) => setDia(evento.target.value)}
-            aria-label="Filtrar por día"
-            title="Filtrar por día"
+            aria-label="Filtrar por fecha del evento"
+            title="Filtrar por fecha del evento"
           />
           <button
             type="button"
@@ -262,22 +317,24 @@ export default function AssignmentsList() {
               <th scope="col">Origin</th>
               <th scope="col">Equipos</th>
               <th scope="col">Estado</th>
+              <th scope="col">Responsable</th>
+              <th scope="col">Antigüedad</th>
               <th scope="col">Creada</th>
               <th scope="col">Aceptación</th>
-              <th scope="col">Descarga</th>
+              <th scope="col">Cierre</th>
               <th scope="col" />
             </tr>
           </thead>
           <tbody>
             {cargando && assignments.length === 0 ? (
               <tr>
-                <td colSpan="9" className="equipment-empty">
+                <td colSpan="11" className="equipment-empty">
                   Cargando Assignments…
                 </td>
               </tr>
-            ) : assignments.length === 0 ? (
+            ) : assignmentsVisibles.length === 0 ? (
               <tr>
-                <td colSpan="9" className="equipment-empty">
+                <td colSpan="11" className="equipment-empty">
                   {dia
                     ? "No hay Assignments para el día seleccionado con estos filtros."
                     : "No hay Assignments con estos filtros."}{" "}
@@ -285,7 +342,7 @@ export default function AssignmentsList() {
                 </td>
               </tr>
             ) : (
-              assignments.map((assignment) => (
+              assignmentsVisibles.map((assignment) => (
                 <tr key={assignment.id}>
                   <td>
                     <button
@@ -308,7 +365,15 @@ export default function AssignmentsList() {
                       {assignment.origen?.estado || ""}
                     </small>
                   </td>
-                  <td>{assignment.equipos?.length ?? 0}</td>
+                  <td>
+                    {assignment.equipos?.length ?? 0}
+                    {Array.isArray(assignment.adicionales) &&
+                    assignment.adicionales.length > 0 ? (
+                      <small className="equipment-subcategory-label">
+                        {assignment.adicionales.length} adicionales
+                      </small>
+                    ) : null}
+                  </td>
                   <td>
                     <span
                       className={`assignment-status ${claseEstadoAssignment(
@@ -318,11 +383,38 @@ export default function AssignmentsList() {
                       {etiquetaEstadoAssignment(assignment)}
                     </span>
                   </td>
+                  <td>
+                    {assignment.responsable?.nombre || "Sin asignar"}
+                    {assignment.descarga?.porRelevo ? (
+                      <small className="equipment-subcategory-label">
+                        Cerrada por relevo
+                      </small>
+                    ) : null}
+                  </td>
+                  <td>
+                    <SeverityBadge
+                      item={{
+                        severidad: assignment.operacion?.severidad,
+                        venceEn: assignment.operacion?.venceEn,
+                        horasVencidas: assignment.operacion?.horasVencidas,
+                      }}
+                      mostrarVencimiento
+                    />
+                  </td>
                   <td>{formatearFechaHoraAssignment(assignment.creadaEn)}</td>
                   <td>
-                    {assignment.aceptacion?.estado === "Aceptada"
-                      ? assignment.aceptacion?.registradaPor || "Aceptada"
-                      : "Pendiente"}
+                    {assignment.aceptacion?.estado === "Aceptada" ? (
+                      <>
+                        {assignment.aceptacion?.registradaPor || "Aceptada"}
+                        <small className="equipment-subcategory-label">
+                          {etiquetaMetodoAceptacion(
+                            assignment.aceptacion?.metodo
+                          )}
+                        </small>
+                      </>
+                    ) : (
+                      "Pendiente"
+                    )}
                   </td>
                   <td>
                     {assignment.descarga?.resultado ? (
@@ -353,6 +445,18 @@ export default function AssignmentsList() {
                         <FiEye />
                       </button>
 
+                      {(assignment.estado === "Pendiente" ||
+                        assignment.estado === "Activa") && (
+                        <button
+                          type="button"
+                          className="equipment-icon-btn"
+                          title="Agregar equipos"
+                          onClick={() => abrirAgregar(assignment)}
+                        >
+                          <FiPlusCircle />
+                        </button>
+                      )}
+
                       {assignment.estado === "Pendiente" && (
                         <>
                           <button
@@ -377,9 +481,16 @@ export default function AssignmentsList() {
                         <button
                           type="button"
                           className="equipment-btn equipment-btn--sm"
+                          title={
+                            assignment.responsable?.id &&
+                            usuarioId &&
+                            String(assignment.responsable.id) !== usuarioId
+                              ? "Cerrar por relevo (la responsabilidad es de otro almacenista)"
+                              : "Cerrar Assignment"
+                          }
                           onClick={() => abrirDescarga(assignment)}
                         >
-                          <FiDownload /> Descargar
+                          <FiCheckCircle /> Cerrar
                         </button>
                       )}
                     </div>
@@ -404,6 +515,7 @@ export default function AssignmentsList() {
             setDetalleId(null);
             setDescargar(assignment);
           }}
+          onAddEquipment={abrirAgregar}
         />
       )}
 
@@ -411,6 +523,7 @@ export default function AssignmentsList() {
         <AssignmentAcceptModal
           assignment={aceptar}
           onClose={() => setAceptar(null)}
+          onChanged={actualizarTodo}
           onDone={async () => {
             setAceptar(null);
             await actualizarTodo();
@@ -425,6 +538,20 @@ export default function AssignmentsList() {
           onDone={async () => {
             setDescargar(null);
             await actualizarTodo();
+          }}
+        />
+      )}
+
+      {agregar && (
+        <AssignmentAddEquipmentModal
+          assignment={agregar}
+          onClose={() => setAgregar(null)}
+          onDone={async (respuesta) => {
+            setAgregar(null);
+            await actualizarTodo();
+            if (respuesta?.reabierta && respuesta.assignment) {
+              setAceptar(respuesta.assignment);
+            }
           }}
         />
       )}

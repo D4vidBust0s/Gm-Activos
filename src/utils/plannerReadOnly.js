@@ -190,7 +190,13 @@ export const calcularBloqueTurno = (
     label = programa?.nombre || eventName || "—";
     color = programa?.Color || "#0c0c0c";
   } else if (tipo === "Programmer") {
-    label = programmer?.Nombre || eventName || "—";
+    // Un Programmer eliminado deja turnos del planner sin referencia. El id
+    // crudo no aporta nada al almacenista.
+    const referenciado = /^[a-f0-9]{24}$/i.test(eventName);
+    label =
+      programmer?.Nombre ||
+      (referenciado ? "Programmer eliminado" : eventName) ||
+      "—";
     color = programmer?.Color || turno?.Color || "#0c0c0c";
   } else if (tipo === "TimeOut") {
     label = "TimeOut";

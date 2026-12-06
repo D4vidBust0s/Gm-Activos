@@ -157,6 +157,16 @@ export const equipmentApi = {
         config
       )
       .then((r) => r.data),
+
+  /** Pausa justificada: renueva 48 h la ventana de "sin avance". */
+  pauseMaintenance: (id, mantenimientoId, payload, config) =>
+    api
+      .post(
+        `/equipment/${id}/mantenimientos/${mantenimientoId}/pausa`,
+        payload,
+        config
+      )
+      .then((r) => r.data),
 };
 
 /** URL absoluta del archivo de un adjunto de mantenimiento. */

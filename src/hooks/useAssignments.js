@@ -85,6 +85,7 @@ export const useAssignments = (filtros = {}) => {
 
   useRealtimeEvent("assignment:changed", recargarSiActivo);
   useRealtimeEvent("equipment-incident:changed", recargarSiActivo);
+  useRealtimeEvent("connect", recargarSiActivo);
 
   useEffect(() => {
     const alEnfocar = () => {

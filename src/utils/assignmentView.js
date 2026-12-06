@@ -1,13 +1,82 @@
 /**
  * Etiquetas, filtros y validaciones de las Assignments de equipos.
  *
- * La Assignment es la custodia de un trabajador. El código de aprobación es
- * temporal (fase de pruebas) y se reemplazará por la app móvil.
+ * La Assignment es la custodia de un trabajador. La recepción se registra a
+ * nombre del almacenista o del trabajador con su cédula y PIN de 4 dígitos.
  */
 
 import { formatearFecha, formatearFechaHora } from "./equipmentView.js";
 
-export const CODIGO_TEMPORAL_FALLBACK = "123";
+export const PIN_POR_DEFECTO = "0000";
+
+export const ETIQUETAS_METODO_ACEPTACION = {
+  almacenista: "Almacenista",
+  cedula_pin: "Cédula + PIN",
+  app: "App móvil",
+  temporal: "Código temporal (histórico)",
+};
+
+export const etiquetaMetodoAceptacion = (metodo) =>
+  ETIQUETAS_METODO_ACEPTACION[String(metodo ?? "").trim()] || "Sin definir";
+
+export const normalizarCedula = (valor) =>
+  String(valor ?? "").replace(/\D+/g, "");
+
+/**
+ * Valida el formulario de confirmación de entrega.
+ * Devuelve { error } o { payload } listo para POST /assignments/:id/aceptar.
+ */
+export const validarFormularioAceptacion = ({
+  metodo = "almacenista",
+  cedula = "",
+  pin = "",
+  revisadoFisicamente = false,
+} = {}) => {
+  if (!revisadoFisicamente) {
+    return {
+      error: "Confirma que el trabajador revisó y recibió los equipos.",
+    };
+  }
+
+  if (metodo === "almacenista") {
+    return {
+      payload: {
+        metodo: "almacenista",
+        revisadoFisicamente: true,
+      },
+    };
+  }
+
+  if (metodo === "cedula_pin") {
+    const cedulaNormalizada = normalizarCedula(cedula);
+    if (!cedulaNormalizada) {
+      return { error: "Escribe el número de cédula del trabajador." };
+    }
+
+    const pinNormalizado = String(pin ?? "").trim();
+    if (!/^\d{4}$/.test(pinNormalizado)) {
+      return { error: "El PIN debe tener 4 dígitos." };
+    }
+
+    return {
+      payload: {
+        metodo: "cedula_pin",
+        cedula: cedulaNormalizada,
+        pin: pinNormalizado,
+        revisadoFisicamente: true,
+      },
+    };
+  }
+
+  if (metodo === "app") {
+    return {
+      error:
+        "La aceptación desde la app móvil aún no está habilitada. Usa al almacenista o la cédula y el PIN del trabajador.",
+    };
+  }
+
+  return { error: "Selecciona cómo se registra la recepción." };
+};
 
 export const ESTADOS_ASSIGNMENT = ["Pendiente", "Activa", "Cerrada", "Anulada"];
 
@@ -96,7 +165,7 @@ export const validarFormularioDescarga = ({
 
   const lista = Array.isArray(equipos) ? equipos : [];
   if (lista.length === 0) {
-    return { error: "La Assignment no tiene equipos para descargar" };
+    return { error: "La Assignment no tiene equipos para cerrar" };
   }
 
   const items = [];
@@ -163,3 +232,56 @@ export const resumenDescarga = (items = []) => {
 
 export const motivoAnulacionValido = (motivo) =>
   Boolean(String(motivo ?? "").trim());
+
+/* --- Adicionales no inventariables ---------------------------------- */
+
+export const LARGO_MAX_DESCRIPCION_ADICIONAL = 200;
+
+/**
+ * Valida un adicional antes de enviarlo al backend.
+ * La descripción es opcional; la cantidad es entera y obligatoria.
+ */
+export const validarAdicional = ({ descripcion = "", cantidad } = {}) => {
+  const descripcionFinal = String(descripcion ?? "").trim();
+
+  if (descripcionFinal.length > LARGO_MAX_DESCRIPCION_ADICIONAL) {
+    return {
+      error: `La descripción no puede superar ${LARGO_MAX_DESCRIPCION_ADICIONAL} caracteres`,
+    };
+  }
+
+  const cantidadFinal = Number(cantidad);
+  if (
+    !Number.isInteger(cantidadFinal) ||
+    cantidadFinal < 1 ||
+    cantidadFinal > 999
+  ) {
+    return {
+      error: "La cantidad debe ser un número entero entre 1 y 999",
+    };
+  }
+
+  return {
+    payload: {
+      descripcion: descripcionFinal,
+      cantidad: cantidadFinal,
+    },
+  };
+};
+
+export const resumenAdicionales = (adicionales = []) => {
+  const lista = Array.isArray(adicionales) ? adicionales : [];
+  return {
+    lineas: lista.length,
+    unidades: lista.reduce(
+      (total, item) => total + (Number(item?.cantidad) || 0),
+      0
+    ),
+  };
+};
+
+export const textoAdicional = (item = {}) =>
+  `${Number(item?.cantidad) || 0} × ${
+    String(item?.descripcion ?? "").trim() || "sin descripción"
+  }`;
+

@@ -1,0 +1,359 @@
+.operaciones-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.operaciones-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.operaciones-kpi {
+  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.operaciones-kpi span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+.operaciones-kpi strong {
+  font-size: 1.7rem;
+  color: #1f2937;
+  line-height: 1.1;
+}
+
+.operaciones-kpi--critica {
+  border-color: #f0b4b4;
+  background: #fffafa;
+}
+
+.operaciones-kpi--critica strong {
+  color: #a01c1c;
+}
+
+.operaciones-kpi--vencida {
+  border-color: #f2c98a;
+  background: #fffdf8;
+}
+
+.operaciones-kpi--vencida strong {
+  color: #8a5a00;
+}
+
+.operaciones-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+.operaciones-tabs__spacer {
+  flex: 1;
+}
+
+/* Estado de la conexión en vivo: verde = los eventos llegan al instante. */
+.operaciones-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #e6e8ec;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.operaciones-live__punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+
+.operaciones-live--ok {
+  border-color: #b9e2c6;
+  background: #f2fbf5;
+  color: #1d7a3c;
+}
+
+.operaciones-live--ok .operaciones-live__punto {
+  background: #1d7a3c;
+  box-shadow: 0 0 0 3px rgba(29, 122, 60, 0.15);
+}
+
+.operaciones-live--off {
+  border-color: #f2c98a;
+  background: #fffaf1;
+  color: #8a5a00;
+}
+
+.operaciones-live--off .operaciones-live__punto {
+  background: #d97706;
+}
+
+.operaciones-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.operaciones-tab--activa {
+  background: #fdf2f2;
+  color: #890000;
+}
+
+.operaciones-turno {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.operaciones-card {
+  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.operaciones-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.operaciones-card__head h3 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.operaciones-card__head p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.operaciones-card__acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Calendario para consultar las actas de un día (Mi turno e Historial) */
+.operaciones-day-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.operaciones-day-filter__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.operaciones-day-filter__input {
+  min-width: 9.5rem;
+}
+
+.operaciones-page .equipment-btn:disabled,
+.operaciones-page .equipment-btn:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.operaciones-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff5e6;
+  border: 1px solid #f2c98a;
+  color: #8a5a00;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  margin: 0 0 12px;
+}
+
+.operaciones-vacio {
+  margin: 0;
+  padding: 16px;
+  background: #f8f9fb;
+  border-radius: 10px;
+  color: #6b7280;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.operaciones-acta-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid #eceef2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fafbfc;
+}
+
+.operaciones-acta-resumen strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.operaciones-acta-resumen small {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.operaciones-acta-resumen__acciones {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.operaciones-por-recibir {
+  margin-top: 16px;
+}
+
+.operaciones-por-recibir h4 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.operaciones-por-recibir__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid #f0d9a8;
+  background: #fffdf6;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.operaciones-por-recibir__item strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.operaciones-por-recibir__item small {
+  color: #6b7280;
+  font-size: 0.74rem;
+}
+
+.operaciones-por-recibir__item p {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+.operaciones-mini-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.operaciones-mini-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f8f9fb;
+}
+
+.operaciones-mini-lista strong {
+  display: block;
+  font-size: 0.83rem;
+  color: #1f2937;
+}
+
+.operaciones-mini-lista small {
+  color: #6b7280;
+  font-size: 0.73rem;
+}
+
+.operaciones-filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.operaciones-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #374151;
+  cursor: pointer;
+}
+
+.operaciones-acta-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 16px;
+  overflow-y: auto;
+  z-index: 1300;
+}
+
+.operaciones-acta-modal {
+  width: min(900px, 100%);
+}
+
+@media (max-width: 720px) {
+  .operaciones-turno {
+    grid-template-columns: 1fr;
+  }
+}

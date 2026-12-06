@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import PropTypes from "prop-types";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import {
   FiCheck,
@@ -12,7 +11,6 @@ import {
 
 import BaseOperations2 from "../../Components/Body-Section/Bases/BaseOperations2";
 import { assignmentsApi } from "../../api/assignments";
-import { imagenEquipoSrc } from "../../api/equipment";
 import {
   useEligibleOrigin,
   useEligibleOrigins,
@@ -22,6 +20,8 @@ import {
   pluralizar,
 } from "../../utils/assignmentView";
 import AssignmentAcceptModal from "./AssignmentAcceptModal";
+import BloqueoEntregaModal from "../../Components/Operaciones/BloqueoEntregaModal";
+import EquipmentThumb from "./EquipmentThumb";
 import "./Assignments.css";
 import "../Equipment/Equipment.css";
 
@@ -36,39 +36,9 @@ const sumarDias = (dias) => {
   return fechaLocal(fecha);
 };
 
-function EquipmentThumb({ equipo }) {
-  const src = equipo?.imagen ? imagenEquipoSrc(equipo, "thumb") : "";
-  const [fallo, setFallo] = useState(false);
-
-  useEffect(() => {
-    setFallo(false);
-  }, [src]);
-
-  return (
-    <span className="assignment-equipment-option__thumb">
-      {src && !fallo ? (
-        <img
-          src={src}
-          alt={`Equipo ${equipo.placa}`}
-          loading="lazy"
-          onError={() => setFallo(true)}
-        />
-      ) : (
-        <span aria-hidden="true">📷</span>
-      )}
-    </span>
-  );
-}
-
-EquipmentThumb.propTypes = {
-  equipo: PropTypes.shape({
-    placa: PropTypes.string,
-    imagen: PropTypes.object,
-  }).isRequired,
-};
-
 export default function NewAssignment() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [origenTipo, setOrigenTipo] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [desde, setDesde] = useState(fechaLocal());
@@ -81,6 +51,12 @@ export default function NewAssignment() {
   const [creada, setCreada] = useState(null);
   const [mostrarAceptacion, setMostrarAceptacion] = useState(false);
   const [error, setError] = useState(null);
+  const [bloqueo, setBloqueo] = useState(null);
+
+  // El aviso de aprobación abre esta pantalla con el origen ya elegido.
+  const origenTipoParam = searchParams.get("origenTipo");
+  const origenIdParam = searchParams.get("origenId");
+  const paramsAplicadosRef = useRef("");
 
   const { origenes, cargando, error: errorOrigenes, recargar } =
     useEligibleOrigins({
@@ -90,10 +66,25 @@ export default function NewAssignment() {
       q: busqueda,
     });
 
+  useEffect(() => {
+    const clave = `${origenTipoParam ?? ""}:${origenIdParam ?? ""}`;
+    if (!origenTipoParam || !origenIdParam) return;
+    if (paramsAplicadosRef.current === clave) return;
+
+    const existe = origenes.some(
+      (origen) => origen.tipo === origenTipoParam && origen.id === origenIdParam
+    );
+    if (!existe) return;
+
+    paramsAplicadosRef.current = clave;
+    setSeleccionado({ tipo: origenTipoParam, id: origenIdParam });
+  }, [origenes, origenTipoParam, origenIdParam]);
+
   const {
     data: detalle,
     cargando: cargandoDetalle,
     error: errorDetalle,
+    estadoError: estadoErrorDetalle,
     recargar: recargarDetalle,
   } = useEligibleOrigin(seleccionado?.tipo, seleccionado?.id);
 
@@ -103,6 +94,29 @@ export default function NewAssignment() {
     setObservaciones("");
     setError(null);
   }, [seleccionado?.tipo, seleccionado?.id]);
+
+  // El origen pudo eliminarse, rechazarse o reabrirse mientras el formulario
+  // estaba abierto. Se limpia la selección para no enviar una entrega obsoleta.
+  useEffect(() => {
+    if (!seleccionado || cargandoDetalle) return;
+
+    if (estadoErrorDetalle === 404) {
+      setSeleccionado(null);
+      toast.error(
+        "El Programmer/Requirement fue eliminado en GM Citytv. Elige otro."
+      );
+      recargar();
+      return;
+    }
+
+    if (estadoErrorDetalle === 409) {
+      setSeleccionado(null);
+      toast.error(
+        "El Programmer/Requirement ya no está aprobado o fue reabierto. Elige otro."
+      );
+      recargar();
+    }
+  }, [estadoErrorDetalle, cargandoDetalle, seleccionado, recargar]);
 
   // Si el detalle se refresca, descarta equipos o trabajador que ya no estén
   // disponibles para evitar enviar una selección obsoleta al backend.
@@ -179,8 +193,8 @@ export default function NewAssignment() {
     );
   };
 
-  const crear = async (evento) => {
-    evento.preventDefault();
+  const crear = async (evento, autorizacion = null) => {
+    if (evento?.preventDefault) evento.preventDefault();
     setError(null);
 
     if (!seleccionado) {
@@ -204,12 +218,25 @@ export default function NewAssignment() {
         trabajadorId,
         equipos: equiposSeleccionados,
         observaciones: observaciones.trim(),
+        ...(autorizacion ? { autorizacion } : {}),
       });
 
+      setBloqueo(null);
       setCreada(respuesta?.assignment ?? null);
       setMostrarAceptacion(true);
+
+      if (respuesta?.avisoCarga?.aviso) {
+        toast(respuesta.avisoCarga.mensaje, { icon: "⚠️", duration: 7000 });
+      }
+
       toast.success("Assignment creada. Confirma la entrega con el código.");
     } catch (err) {
+      const data = err?.response?.data;
+      if (data?.bloqueo || data?.codigo) {
+        setBloqueo(err);
+        return;
+      }
+
       setError(err?.message || "No se pudo crear la Assignment");
     } finally {
       setCreando(false);
@@ -221,10 +248,11 @@ export default function NewAssignment() {
       <div className="assignments-banner">
         <FiClock />
         <div>
-          <strong>Modo de aceptación manual temporal</strong>
+          <strong>Confirmación de la entrega</strong>
           <p>
-            El almacenista confirma la entrega con el código temporal. Cuando
-            exista la app móvil, el trabajador aceptará desde su dispositivo.
+            Al confirmar, el almacenista puede registrar la recepción a su
+            nombre o validar la cédula y el PIN de 4 dígitos del trabajador. La
+            aceptación desde la app móvil queda pendiente de vincularse.
           </p>
         </div>
       </div>
@@ -233,7 +261,7 @@ export default function NewAssignment() {
         <section className="assignment-created-panel">
           <h3>Assignment {creada.codigo} creada</h3>
           <p>
-            {creada.trabajadorNombre} ·{" "}
+            {creada.trabajador?.nombre || creada.trabajadorNombre} ·{" "}
             {pluralizar(creada.equipos?.length ?? 0, "equipo", "equipos")}.
             Queda pendiente hasta confirmar la entrega.
           </p>
@@ -580,6 +608,17 @@ export default function NewAssignment() {
           assignment={creada}
           onClose={() => setMostrarAceptacion(false)}
           onDone={() => navigate("/assignments")}
+        />
+      )}
+
+      {bloqueo && (
+        <BloqueoEntregaModal
+          error={bloqueo}
+          onClose={() => setBloqueo(null)}
+          onAutorizado={(autorizacion) => {
+            setBloqueo(null);
+            crear(null, autorizacion);
+          }}
         />
       )}
     </div>
