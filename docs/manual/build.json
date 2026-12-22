@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-04T16:45:36.620Z",
-  "totalPaginas": 146,
-  "paginasContenido": 132,
+  "generadoEn": "2026-12-21T22:27:52.155Z",
+  "totalPaginas": 147,
+  "paginasContenido": 133,
   "hojasIndice": 7,
   "offset": 10,
   "figuras": 46,
@@ -279,742 +279,748 @@
     {
       "nivel": 2,
       "num": "5.6",
-      "titulo": "La ficha del equipo",
+      "titulo": "Reporte PDF del equipo",
       "pagina": 38
     },
     {
       "nivel": 2,
       "num": "5.7",
-      "titulo": "Observaciones: notas con autor y fecha",
-      "pagina": 40
+      "titulo": "La ficha del equipo",
+      "pagina": 39
     },
     {
       "nivel": 2,
       "num": "5.8",
-      "titulo": "Restricciones: condiciones que viajan con el equipo",
-      "pagina": 40
+      "titulo": "Observaciones: notas con autor y fecha",
+      "pagina": 41
     },
     {
       "nivel": 2,
       "num": "5.9",
-      "titulo": "Hoja de vida",
-      "pagina": 40
+      "titulo": "Restricciones: condiciones que viajan con el equipo",
+      "pagina": 41
     },
     {
       "nivel": 2,
       "num": "5.10",
-      "titulo": "Alta de un equipo paso a paso",
-      "pagina": 40
+      "titulo": "Hoja de vida",
+      "pagina": 41
     },
     {
       "nivel": 2,
       "num": "5.11",
-      "titulo": "Crear una subcategoría desde el alta",
-      "pagina": 42
+      "titulo": "Alta de un equipo paso a paso",
+      "pagina": 41
     },
     {
       "nivel": 2,
       "num": "5.12",
-      "titulo": "Verificación de placa duplicada",
-      "pagina": 42
+      "titulo": "Crear una subcategoría desde el alta",
+      "pagina": 43
     },
     {
       "nivel": 2,
       "num": "5.13",
-      "titulo": "Cambio de estado y bloqueos",
+      "titulo": "Verificación de placa duplicada",
       "pagina": 43
     },
     {
       "nivel": 2,
       "num": "5.14",
-      "titulo": "Errores comunes y cómo resolverlos",
+      "titulo": "Cambio de estado y bloqueos",
       "pagina": 44
+    },
+    {
+      "nivel": 2,
+      "num": "5.15",
+      "titulo": "Errores comunes y cómo resolverlos",
+      "pagina": 45
     },
     {
       "nivel": 1,
       "num": "6",
       "titulo": "Catálogos e imágenes genéricas",
       "parte": "II",
-      "pagina": 45
+      "pagina": 46
     },
     {
       "nivel": 2,
       "num": "6.1",
       "titulo": "Qué son los catálogos y por qué se administran aparte",
-      "pagina": 46
+      "pagina": 47
     },
     {
       "nivel": 2,
       "num": "6.2",
       "titulo": "La jerarquía: categoría, subcategoría y equipo",
-      "pagina": 46
+      "pagina": 47
     },
     {
       "nivel": 2,
       "num": "6.3",
       "titulo": "Por qué la imagen y la descripción se definen una sola vez",
-      "pagina": 46
+      "pagina": 47
     },
     {
       "nivel": 2,
       "num": "6.4",
       "titulo": "Categorías",
-      "pagina": 46
+      "pagina": 47
     },
     {
       "nivel": 2,
       "num": "6.5",
       "titulo": "Subcategorías",
-      "pagina": 48
+      "pagina": 49
     },
     {
       "nivel": 2,
       "num": "6.6",
       "titulo": "Ubicaciones",
-      "pagina": 49
+      "pagina": 50
     },
     {
       "nivel": 2,
       "num": "6.7",
       "titulo": "Reglas de borrado y desactivación",
-      "pagina": 50
+      "pagina": 51
     },
     {
       "nivel": 2,
       "num": "6.8",
       "titulo": "Efecto en los equipos y en tiempo real",
-      "pagina": 51
+      "pagina": 52
     },
     {
       "nivel": 1,
       "num": "7",
       "titulo": "Mantenimiento y seguimiento",
       "parte": "II",
-      "pagina": 52
+      "pagina": 53
     },
     {
       "nivel": 2,
       "num": "7.1",
       "titulo": "Cuándo se entra a mantenimiento",
-      "pagina": 53
+      "pagina": 54
     },
     {
       "nivel": 2,
       "num": "7.2",
       "titulo": "Iniciar un mantenimiento",
-      "pagina": 53
+      "pagina": 54
     },
     {
       "nivel": 2,
       "num": "7.3",
       "titulo": "Activos: estado, progreso y línea de tiempo",
-      "pagina": 55
+      "pagina": 56
     },
     {
       "nivel": 2,
       "num": "7.4",
       "titulo": "Bitácora de pasos: avance e imágenes",
-      "pagina": 56
+      "pagina": 57
     },
     {
       "nivel": 2,
       "num": "7.5",
       "titulo": "Adjuntos del mantenimiento",
-      "pagina": 57
+      "pagina": 58
     },
     {
       "nivel": 2,
       "num": "7.6",
       "titulo": "Pausa justificada",
-      "pagina": 57
+      "pagina": 58
     },
     {
       "nivel": 2,
       "num": "7.7",
       "titulo": "Finalizar: Disponible o Baja",
-      "pagina": 57
+      "pagina": 58
     },
     {
       "nivel": 2,
       "num": "7.8",
       "titulo": "Reingreso a mantenimiento",
-      "pagina": 58
+      "pagina": 59
     },
     {
       "nivel": 2,
       "num": "7.9",
       "titulo": "Seguimiento y Monitoring",
-      "pagina": 58
+      "pagina": 59
     },
     {
       "nivel": 2,
       "num": "7.10",
       "titulo": "Vencimientos, estancamiento y severidades",
-      "pagina": 59
+      "pagina": 60
     },
     {
       "nivel": 2,
       "num": "7.11",
       "titulo": "Cierre por relevo",
-      "pagina": 60
+      "pagina": 61
     },
     {
       "nivel": 2,
       "num": "7.12",
       "titulo": "Errores frecuentes",
-      "pagina": 61
+      "pagina": 62
     },
     {
       "nivel": 1,
       "num": "8",
       "titulo": "Assignments: entrega y cierre",
       "parte": "III",
-      "pagina": 62
+      "pagina": 63
     },
     {
       "nivel": 2,
       "num": "8.1",
       "titulo": "Qué es una Assignment y en qué se diferencia de una reserva",
-      "pagina": 63
+      "pagina": 64
     },
     {
       "nivel": 2,
       "num": "8.2",
       "titulo": "Estados de una Assignment",
-      "pagina": 63
+      "pagina": 64
     },
     {
       "nivel": 2,
       "num": "8.3",
       "titulo": "El listado de Assignments",
-      "pagina": 64
+      "pagina": 65
     },
     {
       "nivel": 2,
       "num": "8.4",
       "titulo": "Crear una Assignment",
-      "pagina": 66
+      "pagina": 67
     },
     {
       "nivel": 2,
       "num": "8.5",
       "titulo": "Agregar equipos adicionales",
-      "pagina": 68
+      "pagina": 69
     },
     {
       "nivel": 2,
       "num": "8.6",
       "titulo": "Detalle e historial",
-      "pagina": 69
+      "pagina": 70
     },
     {
       "nivel": 2,
       "num": "8.7",
       "titulo": "Confirmar la entrega",
-      "pagina": 70
+      "pagina": 71
     },
     {
       "nivel": 2,
       "num": "8.8",
       "titulo": "Adicionales no inventariables",
-      "pagina": 70
+      "pagina": 71
     },
     {
       "nivel": 2,
       "num": "8.9",
       "titulo": "Cerrar la Assignment",
-      "pagina": 71
+      "pagina": 72
     },
     {
       "nivel": 2,
       "num": "8.10",
       "titulo": "Anular una Assignment pendiente",
-      "pagina": 73
+      "pagina": 74
     },
     {
       "nivel": 2,
       "num": "8.11",
       "titulo": "Reglas de integridad y bloqueos",
-      "pagina": 74
+      "pagina": 75
     },
     {
       "nivel": 2,
       "num": "8.12",
       "titulo": "Cuando un requerimiento cambia o se elimina en GM Citytv",
-      "pagina": 74
+      "pagina": 75
     },
     {
       "nivel": 2,
       "num": "8.13",
       "titulo": "Aviso de aprobación en tiempo real",
-      "pagina": 75
+      "pagina": 76
     },
     {
       "nivel": 1,
       "num": "9",
       "titulo": "Aceptación con cédula y PIN",
       "parte": "III",
-      "pagina": 76
+      "pagina": 77
     },
     {
       "nivel": 2,
       "num": "9.1",
       "titulo": "Los tres métodos de recepción",
-      "pagina": 77
+      "pagina": 78
     },
     {
       "nivel": 2,
       "num": "9.2",
       "titulo": "Qué es el PIN de equipos",
-      "pagina": 78
+      "pagina": 79
     },
     {
       "nivel": 2,
       "num": "9.3",
       "titulo": "Confirmar la entrega con cédula y PIN",
-      "pagina": 80
+      "pagina": 81
     },
     {
       "nivel": 2,
       "num": "9.4",
       "titulo": "Validaciones de la cédula y del PIN",
-      "pagina": 83
+      "pagina": 84
     },
     {
       "nivel": 2,
       "num": "9.5",
       "titulo": "Intentos, bloqueo y reinicio",
-      "pagina": 84
+      "pagina": 85
     },
     {
       "nivel": 2,
       "num": "9.6",
       "titulo": "Qué queda registrado",
-      "pagina": 88
+      "pagina": 89
     },
     {
       "nivel": 2,
       "num": "9.7",
       "titulo": "Errores y casos límite",
-      "pagina": 89
+      "pagina": 90
     },
     {
       "nivel": 2,
       "num": "9.8",
       "titulo": "Buenas prácticas de seguridad",
-      "pagina": 89
+      "pagina": 90
     },
     {
       "nivel": 1,
       "num": "10",
       "titulo": "Casos especiales y novedades",
       "parte": "III",
-      "pagina": 91
+      "pagina": 92
     },
     {
       "nivel": 2,
       "num": "10.1",
       "titulo": "Qué es un caso especial",
-      "pagina": 92
+      "pagina": 93
     },
     {
       "nivel": 2,
       "num": "10.2",
       "titulo": "Listado y filtros",
-      "pagina": 92
+      "pagina": 93
     },
     {
       "nivel": 2,
       "num": "10.3",
       "titulo": "Detalle, notas y cierre",
-      "pagina": 93
+      "pagina": 94
     },
     {
       "nivel": 2,
       "num": "10.4",
       "titulo": "Relación con la novedad vinculada",
-      "pagina": 94
+      "pagina": 95
     },
     {
       "nivel": 2,
       "num": "10.5",
       "titulo": "Vencimientos",
-      "pagina": 95
+      "pagina": 96
     },
     {
       "nivel": 1,
       "num": "11",
       "titulo": "Operaciones y entrega de turno",
       "parte": "IV",
-      "pagina": 96
+      "pagina": 97
     },
     {
       "nivel": 2,
       "num": "11.1",
       "titulo": "Para qué sirve el módulo Operaciones",
-      "pagina": 97
+      "pagina": 98
     },
     {
       "nivel": 2,
       "num": "11.2",
       "titulo": "Vencimientos y acuerdo de servicio",
-      "pagina": 97
+      "pagina": 98
     },
     {
       "nivel": 2,
       "num": "11.3",
       "titulo": "Las siete reglas y su efecto",
-      "pagina": 98
+      "pagina": 99
     },
     {
       "nivel": 2,
       "num": "11.4",
       "titulo": "Mi turno",
-      "pagina": 99
+      "pagina": 100
     },
     {
       "nivel": 2,
       "num": "11.5",
       "titulo": "Entregar el turno paso a paso",
-      "pagina": 100
+      "pagina": 101
     },
     {
       "nivel": 2,
       "num": "11.6",
       "titulo": "Recibir el turno y traspaso de responsabilidad",
-      "pagina": 101
+      "pagina": 102
     },
     {
       "nivel": 2,
       "num": "11.7",
       "titulo": "Recepción obligatoria al iniciar sesión",
-      "pagina": 102
+      "pagina": 103
     },
     {
       "nivel": 2,
       "num": "11.8",
       "titulo": "Cierre por relevo",
-      "pagina": 103
+      "pagina": 104
     },
     {
       "nivel": 2,
       "num": "11.9",
       "titulo": "Tablero de pendientes",
-      "pagina": 103
+      "pagina": 104
     },
     {
       "nivel": 2,
       "num": "11.10",
       "titulo": "Historial y acta imprimible",
-      "pagina": 105
+      "pagina": 106
     },
     {
       "nivel": 2,
       "num": "11.11",
       "titulo": "Override de supervisor",
-      "pagina": 105
+      "pagina": 106
     },
     {
       "nivel": 2,
       "num": "11.12",
       "titulo": "Variables de entorno explicadas para el usuario",
-      "pagina": 106
+      "pagina": 107
     },
     {
       "nivel": 2,
       "num": "11.13",
       "titulo": "Preguntas frecuentes",
-      "pagina": 107
+      "pagina": 108
     },
     {
       "nivel": 1,
       "num": "12",
       "titulo": "Planner de consulta",
       "parte": "IV",
-      "pagina": 108
+      "pagina": 109
     },
     {
       "nivel": 2,
       "num": "12.1",
       "titulo": "Qué es el planner de consulta",
-      "pagina": 109
+      "pagina": 110
     },
     {
       "nivel": 2,
       "num": "12.2",
       "titulo": "Main Planner y Main Planner +",
-      "pagina": 109
+      "pagina": 110
     },
     {
       "nivel": 2,
       "num": "12.3",
       "titulo": "Solo lectura y solo día actual",
-      "pagina": 111
+      "pagina": 112
     },
     {
       "nivel": 2,
       "num": "12.4",
       "titulo": "Cómo se lee la pantalla",
-      "pagina": 111
+      "pagina": 112
     },
     {
       "nivel": 2,
       "num": "12.5",
       "titulo": "Estados de ausencia y su prioridad",
-      "pagina": 111
+      "pagina": 112
     },
     {
       "nivel": 2,
       "num": "12.6",
       "titulo": "Actualización automática",
-      "pagina": 112
+      "pagina": 113
     },
     {
       "nivel": 2,
       "num": "12.7",
       "titulo": "Limitaciones que debe conocer",
-      "pagina": 112
+      "pagina": 113
     },
     {
       "nivel": 1,
       "num": "13",
       "titulo": "Herramientas: tareas y chat",
       "parte": "IV",
-      "pagina": 113
+      "pagina": 114
     },
     {
       "nivel": 2,
       "num": "13.1",
       "titulo": "Para qué sirven las herramientas",
-      "pagina": 114
+      "pagina": 115
     },
     {
       "nivel": 2,
       "num": "13.2",
       "titulo": "Notas personales: la lista de pendientes",
-      "pagina": 114
+      "pagina": 115
     },
     {
       "nivel": 2,
       "num": "13.3",
       "titulo": "Crear una nota paso a paso",
-      "pagina": 115
+      "pagina": 116
     },
     {
       "nivel": 2,
       "num": "13.4",
       "titulo": "Recordatorios y aviso superior",
-      "pagina": 116
+      "pagina": 117
     },
     {
       "nivel": 2,
       "num": "13.5",
       "titulo": "Detalle, adjuntos y cierre de una nota",
-      "pagina": 116
+      "pagina": 117
     },
     {
       "nivel": 2,
       "num": "13.6",
       "titulo": "Chat corporativo",
-      "pagina": 117
+      "pagina": 118
     },
     {
       "nivel": 2,
       "num": "13.7",
       "titulo": "Buenas prácticas de uso",
-      "pagina": 118
+      "pagina": 119
     },
     {
       "nivel": 1,
       "num": "14",
       "titulo": "Mensajes, errores y solución de problemas",
       "parte": "V",
-      "pagina": 119
+      "pagina": 120
     },
     {
       "nivel": 2,
       "num": "14.1",
       "titulo": "Cómo leer un mensaje del sistema",
-      "pagina": 120
+      "pagina": 121
     },
     {
       "nivel": 2,
       "num": "14.2",
       "titulo": "Mensajes de bloqueo operativo",
-      "pagina": 120
+      "pagina": 121
     },
     {
       "nivel": 2,
       "num": "14.3",
       "titulo": "Mensajes de inventario y custodia",
-      "pagina": 120
+      "pagina": 121
     },
     {
       "nivel": 2,
       "num": "14.4",
       "titulo": "Mantenimiento y placa duplicada",
-      "pagina": 122
+      "pagina": 123
     },
     {
       "nivel": 2,
       "num": "14.5",
       "titulo": "Acceso, sesión y app móvil",
-      "pagina": 122
+      "pagina": 123
     },
     {
       "nivel": 2,
       "num": "14.6",
       "titulo": "Cuando una pantalla no carga o no se actualiza",
-      "pagina": 123
+      "pagina": 124
     },
     {
       "nivel": 2,
       "num": "14.7",
       "titulo": "Checklist diario del almacenista",
-      "pagina": 124
+      "pagina": 125
     },
     {
       "nivel": 2,
       "num": "14.8",
       "titulo": "Buenas prácticas",
-      "pagina": 124
+      "pagina": 125
     },
     {
       "nivel": 1,
       "num": "A",
       "titulo": "Glosario",
       "parte": "",
-      "pagina": 125
+      "pagina": 126
     },
     {
       "nivel": 2,
       "num": "A.1",
       "titulo": "Términos de operación",
-      "pagina": 126
+      "pagina": 127
     },
     {
       "nivel": 1,
       "num": "B",
       "titulo": "Rutas, roles y permisos",
       "parte": "",
-      "pagina": 129
+      "pagina": 130
     },
     {
       "nivel": 2,
       "num": "B.1",
       "titulo": "Mapa de rutas",
-      "pagina": 130
+      "pagina": 131
     },
     {
       "nivel": 2,
       "num": "B.2",
       "titulo": "Matriz de permisos",
-      "pagina": 130
+      "pagina": 131
     },
     {
       "nivel": 1,
       "num": "C",
       "titulo": "Modelo de datos y API",
       "parte": "",
-      "pagina": 132
+      "pagina": 133
     },
     {
       "nivel": 2,
       "num": "C.1",
       "titulo": "Colecciones principales",
-      "pagina": 133
+      "pagina": 134
     },
     {
       "nivel": 2,
       "num": "C.2",
       "titulo": "Endpoints principales",
-      "pagina": 133
+      "pagina": 134
     },
     {
       "nivel": 1,
       "num": "D",
       "titulo": "Buenas prácticas y checklist",
       "parte": "",
-      "pagina": 136
+      "pagina": 137
     },
     {
       "nivel": 2,
       "num": "D.1",
       "titulo": "Apertura del turno",
-      "pagina": 137
+      "pagina": 138
     },
     {
       "nivel": 2,
       "num": "D.2",
       "titulo": "Entrega del turno",
-      "pagina": 137
+      "pagina": 138
     },
     {
       "nivel": 2,
       "num": "D.3",
       "titulo": "Entrega de equipos",
-      "pagina": 137
+      "pagina": 138
     },
     {
       "nivel": 2,
       "num": "D.4",
       "titulo": "Cierre del turno",
-      "pagina": 137
+      "pagina": 138
     },
     {
       "nivel": 2,
       "num": "D.5",
       "titulo": "Mantenimiento",
-      "pagina": 137
+      "pagina": 138
     },
     {
       "nivel": 2,
       "num": "D.6",
       "titulo": "Seguridad del PIN y de la sesión",
-      "pagina": 138
+      "pagina": 139
     },
     {
       "nivel": 2,
       "num": "D.7",
       "titulo": "Convivencia con GM Citytv",
-      "pagina": 138
+      "pagina": 139
     },
     {
       "nivel": 1,
       "num": "E",
       "titulo": "Control de versiones y fuentes",
       "parte": "",
-      "pagina": 139
+      "pagina": 140
     },
     {
       "nivel": 2,
       "num": "E.1",
       "titulo": "Control de versiones",
-      "pagina": 140
+      "pagina": 141
     },
     {
       "nivel": 2,
       "num": "E.2",
       "titulo": "Fuentes documentales",
-      "pagina": 140
+      "pagina": 141
     },
     {
       "nivel": 2,
       "num": "E.3",
       "titulo": "Autoría",
-      "pagina": 141
+      "pagina": 142
     },
     {
       "nivel": 2,
       "num": "E.4",
       "titulo": "Actualización y mantenimiento",
-      "pagina": 141
+      "pagina": 142
     },
     {
       "nivel": 2,
       "num": "E.5",
       "titulo": "Sobre las capturas",
-      "pagina": 142
+      "pagina": 143
     }
   ],
   "pdf": "GM-Activos-Manual-Usuario.pdf"

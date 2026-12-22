@@ -1,11 +1,19 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiRefreshCw, FiSearch, FiSettings, FiPlus } from "react-icons/fi";
+import { toast } from "react-hot-toast";
+import {
+  FiFileText,
+  FiRefreshCw,
+  FiSearch,
+  FiSettings,
+  FiPlus,
+} from "react-icons/fi";
 
 import BaseOperations2 from "../../Components/Body-Section/Bases/BaseOperations2";
-import { imagenEquipoSrc } from "../../api/equipment";
+import { equipmentApi, imagenEquipoSrc } from "../../api/equipment";
 import { useEquipment } from "../../hooks/useEquipment";
 import { useEquipmentCatalogs } from "../../hooks/useEquipmentCatalogs";
+import { getCurrentUserName } from "../../utils/currentUser";
 import {
   claseEstado,
   etiquetaEstado,
@@ -13,6 +21,7 @@ import {
   formatearRangoReserva,
 } from "../../utils/equipmentView";
 import EquipmentDetailModal from "./EquipmentDetailModal";
+import { generarPdfEquipo } from "./equipmentPdf";
 import "./Equipment.css";
 
 const TARJETAS = [
@@ -33,6 +42,7 @@ export default function EquipmentInventory() {
   const [motivoInactivo, setMotivoInactivo] = useState("");
   const [custodia, setCustodia] = useState("");
   const [equipoAbiertoId, setEquipoAbiertoId] = useState(null);
+  const [descargandoPdfId, setDescargandoPdfId] = useState(null);
 
   const { equipos, resumen, cargando, error, recargar } = useEquipment({
     q: busqueda,
@@ -101,6 +111,28 @@ export default function EquipmentInventory() {
     setEstado("");
     setMotivoInactivo("");
     setCustodia("");
+  };
+
+  const descargarPdf = async (equipo) => {
+    if (descargandoPdfId) return;
+
+    setDescargandoPdfId(equipo.id);
+    const aviso = toast.loading(`Generando reporte PDF de ${equipo.placa}…`);
+
+    try {
+      const detalle = await equipmentApi.getById(equipo.id);
+      await generarPdfEquipo(detalle, {
+        generadoPor: getCurrentUserName("GM-Activos"),
+      });
+      toast.success("Reporte PDF descargado", { id: aviso });
+    } catch (err) {
+      console.error("Error al generar el PDF del equipo:", err);
+      toast.error(err?.message || "No se pudo generar el reporte PDF", {
+        id: aviso,
+      });
+    } finally {
+      setDescargandoPdfId(null);
+    }
   };
 
   const contenido = (
@@ -380,13 +412,25 @@ export default function EquipmentInventory() {
                       )}
                     </td>
                     <td>
-                      <button
-                        type="button"
-                        className="equipment-btn equipment-btn--sm"
-                        onClick={() => setEquipoAbiertoId(equipo.id)}
-                      >
-                        Ver
-                      </button>
+                      <div className="equipment-row-actions">
+                        <button
+                          type="button"
+                          className="equipment-btn equipment-btn--sm"
+                          onClick={() => setEquipoAbiertoId(equipo.id)}
+                        >
+                          Ver
+                        </button>
+                        <button
+                          type="button"
+                          className="equipment-btn equipment-btn--sm equipment-btn--ghost"
+                          onClick={() => descargarPdf(equipo)}
+                          disabled={descargandoPdfId === equipo.id}
+                          title={`Descargar reporte PDF de ${equipo.placa}`}
+                        >
+                          <FiFileText aria-hidden="true" />{" "}
+                          {descargandoPdfId === equipo.id ? "PDF…" : "PDF"}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

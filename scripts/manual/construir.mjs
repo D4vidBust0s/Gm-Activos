@@ -534,7 +534,7 @@ function paginadorManual() {
     if (!pagina.nofolio) {
       const foot = document.createElement('footer');
       foot.className = 'page__footer';
-      foot.innerHTML = `<span>GM-Activos · Manual de usuario · v1.6</span><span>Página <span class="num">${offsetPagina + pagina.numero}</span> de ${total}</span>`;
+      foot.innerHTML = `<span>GM-Activos · Manual de usuario · v1.7</span><span>Página <span class="num">${offsetPagina + pagina.numero}</span> de ${total}</span>`;
       frame.appendChild(foot);
     }
 
@@ -558,7 +558,7 @@ function paginadorManual() {
           <div class="cover__title">GM-<span>Activos</span></div>
           <div class="cover__sub">Inventario, custodia de equipos, mantenimiento y operación del almacén, explicados paso a paso.</div>
           <div class="cover__meta">
-            <div><b>Versión</b>1.6</div>
+            <div><b>Versión</b>1.7</div>
             <div><b>Fecha</b>diciembre de 2026</div>
             <div><b>Audiencia</b>Almacenistas del canal</div>
             <div><b>Autor</b>David Bustos Solano</div>
@@ -583,7 +583,7 @@ function paginadorManual() {
         turnos, planner de consulta y herramientas de apoyo.</p>
         <div class="ficha__grid">
           <div class="ficha__item"><small>Título</small><strong>Manual de usuario GM-Activos</strong></div>
-          <div class="ficha__item"><small>Versión</small><strong>1.6</strong></div>
+          <div class="ficha__item"><small>Versión</small><strong>1.7</strong></div>
           <div class="ficha__item"><small>Fecha</small><strong>Diciembre de 2026</strong></div>
           <div class="ficha__item"><small>Audiencia</small><strong>Almacenistas (rol Almacenista)</strong></div>
           <div class="ficha__item"><small>Sistema</small><strong>GM-Activos · GM Citytv</strong></div>

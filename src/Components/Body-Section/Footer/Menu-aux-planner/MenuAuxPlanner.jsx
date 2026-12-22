@@ -9,6 +9,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { groupsApi } from '../../../../api/groups';
 import { noveltiesApi } from '../../../../api/novelties';
 import { useNoveltyRealtime } from '../../../../Custom_Hooks/useNoveltyRealtime';
+import defaultLogo from '../../../../assets/logos/default.svg';
 
 //-------------------------------------------------------------------------------------------------------------
 
@@ -89,7 +90,19 @@ export default function MenuAuxPlanner() {
                 )}
 
                 <Link to={`/group-novelties/${group._id}`}>
-                  <img src={group.logo} alt={group.nombre || "grupo"} className="basecuadro-img"/>
+                  <img
+                    src={group.logo || defaultLogo}
+                    alt={group.nombre || "grupo"}
+                    className="basecuadro-img"
+                    onError={(event) => {
+                      // Si la ruta del logo no existe, mostrar el logo genérico
+                      // en lugar de dejar el círculo vacío.
+                      const img = event.currentTarget;
+                      if (img.dataset.fallback === "1") return;
+                      img.dataset.fallback = "1";
+                      img.src = defaultLogo;
+                    }}
+                  />
                 </Link>
               </div>
             );

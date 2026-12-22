@@ -2876,3 +2876,19 @@
   font-size: 0.75rem;
 }
 
+
+.equipment-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.equipment-row-actions .equipment-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.equipment-row-actions .equipment-btn:disabled:hover {
+  background: inherit;
+}

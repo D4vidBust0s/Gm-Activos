@@ -576,7 +576,18 @@ table.grid tr:nth-child(even) td{ background:#faf9f8; }
     <li><b>Pulse «Limpiar»</b> para volver al listado completo cuando termine.</li>
   </ol>
   <p>Resultado esperado: la tabla muestra solo los equipos que cumplen la búsqueda y los filtros, con un mensaje claro cuando no hay coincidencias. Si un equipo conocido no aparece, limpie los filtros y repita la búsqueda por placa antes de suponer que fue eliminado: en este inventario los equipos no se borran, pasan a Baja.</p>
-  <p>La tabla muestra la imagen heredada, la placa, la categoría con su subcategoría, la ubicación, la descripción, el estado, el número de restricciones, la reserva o el número de observaciones y el botón «Ver». Las filas de equipos dados de baja se distinguen visualmente.</p>
+  <p>La tabla muestra la imagen heredada, la placa, la categoría con su subcategoría, la ubicación, la descripción, el estado, el número de restricciones, la reserva o el número de observaciones y los botones «Ver» y «PDF». Las filas de equipos dados de baja se distinguen visualmente.</p>
+
+  <h2>Reporte PDF del equipo</h2>
+  <p>Cada fila del listado ofrece el botón «PDF», que descarga un reporte completo de la placa en un archivo aparte. Es la forma rápida de compartir la ficha con un técnico, un jefe de área o un auditor sin dar acceso al sistema: el documento reúne en un solo archivo lo que normalmente habría que consultar en varias pestañas.</p>
+  <ol class="steps">
+    <li><b>Pulse «PDF»</b> en la fila del equipo que necesita. Mientras el sistema arma el documento, el botón muestra «PDF…» y aparece un aviso de carga.</li>
+    <li><b>Espere la descarga.</b> Al terminar se muestra el aviso «Reporte PDF descargado» y el archivo queda en la carpeta de descargas del navegador.</li>
+    <li><b>Abra el archivo</b> <b>Reporte_&lt;PLACA&gt;_&lt;FECHA&gt;.pdf</b> y revise la información. Si necesita corregir algo, hágalo en la ficha del equipo y vuelva a generar el reporte.</li>
+  </ol>
+  <p>El documento incluye la imagen del equipo cuando está disponible y organiza la información en secciones: características (placa, estado, categoría, subcategoría, ubicación, descripción, custodia activa, progreso de mantenimiento, fechas y responsables), restricciones de uso con su autor y fecha, observaciones, reservas activas, mantenimientos con técnico, fechas, avance, pasos y resultado, y una hoja de vida resumida con los últimos treinta movimientos. Si tiene más de treinta, el reporte lo advierte e indica el total.</p>
+  <p>El reporte es informativo y de solo lectura: no cambia estados, no crea movimientos en la hoja de vida ni modifica la custodia. Refleja la información vigente en el momento en que se pulsa el botón, así que si otro almacenista actualiza el equipo después, conviene regenerarlo antes de compartirlo.</p>
+  <aside class="callout callout--note"><b>Nota</b> El reporte se genera en el navegador con la ficha completa que entrega la API; no necesita conexión adicional a otros servicios. Si la imagen no se puede cargar, el documento se genera igualmente con el resto de la información.</aside>
 
   <h2>La ficha del equipo</h2>
   <p>La ficha concentra todo lo que se sabe de una placa. Se abre como ventana sobre el listado, se organiza en siete pestañas y en su encabezado repite la imagen, la placa, la descripción y el estado.</p>
@@ -2209,6 +2220,7 @@ table.grid tr:nth-child(even) td{ background:#faf9f8; }
       <tr><td>1.4</td><td>Diciembre de 2026</td><td>La recepción del turno es obligatoria: al iniciar sesión, un almacenista con actas pendientes queda bloqueado hasta recibirlas, con el resumen de la entrega, casilla de revisión y observaciones de recepción. Se actualiza la regla R6 y la solución de problemas.</td></tr>
       <tr><td>1.5</td><td>Diciembre de 2026</td><td>Se documenta qué ocurre cuando un Programmer o Requirement se elimina o modifica en GM Citytv: bloqueo con equipos entregados, liberación de reservas, conservación de Assignments y casos, y reapertura solo por cambios logísticos.</td></tr>
       <tr><td>1.6</td><td>Diciembre de 2026</td><td>Se agregan los <b>adicionales no inventariables</b> a la entrega de una Assignment: insumos o materiales con cantidad y descripción opcional, que no se reservan, no se devuelven y no generan mantenimiento. Se actualizan el capítulo 8, el glosario y la solución de problemas.</td></tr>
+      <tr><td>1.7</td><td>Diciembre de 2026</td><td>Se agrega el <b>reporte PDF por equipo</b> en Inventory: descarga un documento con características, restricciones, observaciones, reservas activas, mantenimientos y hoja de vida resumida. Se actualiza el capítulo 5 y el listado de botones de la tabla.</td></tr>
     </tbody>
   </table>
       </div>
@@ -2600,7 +2612,7 @@ table.grid tr:nth-child(even) td{ background:#faf9f8; }
     if (!pagina.nofolio) {
       const foot = document.createElement('footer');
       foot.className = 'page__footer';
-      foot.innerHTML = `<span>GM-Activos · Manual de usuario · v1.6</span><span>Página <span class="num">${offsetPagina + pagina.numero}</span> de ${total}</span>`;
+      foot.innerHTML = `<span>GM-Activos · Manual de usuario · v1.7</span><span>Página <span class="num">${offsetPagina + pagina.numero}</span> de ${total}</span>`;
       frame.appendChild(foot);
     }
 
@@ -2624,7 +2636,7 @@ table.grid tr:nth-child(even) td{ background:#faf9f8; }
           <div class="cover__title">GM-<span>Activos</span></div>
           <div class="cover__sub">Inventario, custodia de equipos, mantenimiento y operación del almacén, explicados paso a paso.</div>
           <div class="cover__meta">
-            <div><b>Versión</b>1.6</div>
+            <div><b>Versión</b>1.7</div>
             <div><b>Fecha</b>diciembre de 2026</div>
             <div><b>Audiencia</b>Almacenistas del canal</div>
             <div><b>Autor</b>David Bustos Solano</div>
@@ -2649,7 +2661,7 @@ table.grid tr:nth-child(even) td{ background:#faf9f8; }
         turnos, planner de consulta y herramientas de apoyo.</p>
         <div class="ficha__grid">
           <div class="ficha__item"><small>Título</small><strong>Manual de usuario GM-Activos</strong></div>
-          <div class="ficha__item"><small>Versión</small><strong>1.6</strong></div>
+          <div class="ficha__item"><small>Versión</small><strong>1.7</strong></div>
           <div class="ficha__item"><small>Fecha</small><strong>Diciembre de 2026</strong></div>
           <div class="ficha__item"><small>Audiencia</small><strong>Almacenistas (rol Almacenista)</strong></div>
           <div class="ficha__item"><small>Sistema</small><strong>GM-Activos · GM Citytv</strong></div>

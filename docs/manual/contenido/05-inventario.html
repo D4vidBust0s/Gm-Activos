@@ -53,7 +53,18 @@
     <li><b>Pulse «Limpiar»</b> para volver al listado completo cuando termine.</li>
   </ol>
   <p>Resultado esperado: la tabla muestra solo los equipos que cumplen la búsqueda y los filtros, con un mensaje claro cuando no hay coincidencias. Si un equipo conocido no aparece, limpie los filtros y repita la búsqueda por placa antes de suponer que fue eliminado: en este inventario los equipos no se borran, pasan a Baja.</p>
-  <p>La tabla muestra la imagen heredada, la placa, la categoría con su subcategoría, la ubicación, la descripción, el estado, el número de restricciones, la reserva o el número de observaciones y el botón «Ver». Las filas de equipos dados de baja se distinguen visualmente.</p>
+  <p>La tabla muestra la imagen heredada, la placa, la categoría con su subcategoría, la ubicación, la descripción, el estado, el número de restricciones, la reserva o el número de observaciones y los botones «Ver» y «PDF». Las filas de equipos dados de baja se distinguen visualmente.</p>
+
+  <h2>Reporte PDF del equipo</h2>
+  <p>Cada fila del listado ofrece el botón «PDF», que descarga un reporte completo de la placa en un archivo aparte. Es la forma rápida de compartir la ficha con un técnico, un jefe de área o un auditor sin dar acceso al sistema: el documento reúne en un solo archivo lo que normalmente habría que consultar en varias pestañas.</p>
+  <ol class="steps">
+    <li><b>Pulse «PDF»</b> en la fila del equipo que necesita. Mientras el sistema arma el documento, el botón muestra «PDF…» y aparece un aviso de carga.</li>
+    <li><b>Espere la descarga.</b> Al terminar se muestra el aviso «Reporte PDF descargado» y el archivo queda en la carpeta de descargas del navegador.</li>
+    <li><b>Abra el archivo</b> <b>Reporte_&lt;PLACA&gt;_&lt;FECHA&gt;.pdf</b> y revise la información. Si necesita corregir algo, hágalo en la ficha del equipo y vuelva a generar el reporte.</li>
+  </ol>
+  <p>El documento incluye la imagen del equipo cuando está disponible y organiza la información en secciones: características (placa, estado, categoría, subcategoría, ubicación, descripción, custodia activa, progreso de mantenimiento, fechas y responsables), restricciones de uso con su autor y fecha, observaciones, reservas activas, mantenimientos con técnico, fechas, avance, pasos y resultado, y una hoja de vida resumida con los últimos treinta movimientos. Si tiene más de treinta, el reporte lo advierte e indica el total.</p>
+  <p>El reporte es informativo y de solo lectura: no cambia estados, no crea movimientos en la hoja de vida ni modifica la custodia. Refleja la información vigente en el momento en que se pulsa el botón, así que si otro almacenista actualiza el equipo después, conviene regenerarlo antes de compartirlo.</p>
+  <aside class="callout callout--note"><b>Nota</b> El reporte se genera en el navegador con la ficha completa que entrega la API; no necesita conexión adicional a otros servicios. Si la imagen no se puede cargar, el documento se genera igualmente con el resto de la información.</aside>
 
   <h2>La ficha del equipo</h2>
   <p>La ficha concentra todo lo que se sabe de una placa. Se abre como ventana sobre el listado, se organiza en siete pestañas y en su encabezado repite la imagen, la placa, la descripción y el estado.</p>

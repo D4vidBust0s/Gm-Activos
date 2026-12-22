@@ -6,7 +6,7 @@ regenerarlo.
 ## Entregable
 
 - `GM-Activos-Manual-Usuario.pdf`: manual paginado (A4, índice con números de
-  página, figuras y tablas numeradas). Versión actual: **1.6**.
+  página, figuras y tablas numeradas). Versión actual: **1.7**.
 - `manual.html`: versión navegable que se usa como fuente de impresión.
 - `build.json`: resultado de la última compilación (páginas, figuras, tablas,
   entradas del índice).
